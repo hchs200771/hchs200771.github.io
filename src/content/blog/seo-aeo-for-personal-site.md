@@ -2,6 +2,7 @@
 title: 讓 Google 和 AI 都讀得懂你的網站：個人網站的 SEO 與 AEO 實作
 description: 從一次自我健檢開始，替這個 Astro 個人網站補上分享預覽圖、BlogPosting 結構化資料、RSS，以及自動產生的 llms.txt 與 llms-full.txt。每一項都說明為什麼要做、怎麼做、怎麼驗證。
 pubDate: 2026-10-01
+updatedDate: 2026-12-02
 tags: [SEO, AEO, Astro, 網站經營]
 ---
 
@@ -208,6 +209,24 @@ export function toPlainMarkdown(body: string) {
 - **分享預覽**：用 Facebook 的[分享偵錯工具](https://developers.facebook.com/tools/debug/)看卡片長什麼樣子；LINE 可以直接傳給自己看預覽
 - **RSS 與 llms.txt**：直接打開 `/rss.xml`、`/llms.txt`、`/llms-full.txt`，確認新文章有出現、連結都是完整網址
 - **最直接的方法**：把文章網址丟給 AI，問它「這篇文章誰寫的、什麼時候發佈、在講什麼」，看它答不答得出來
+
+## 常見問題
+
+### 用 Astro 做的網站，SEO 還要自己處理嗎？
+
+要。Astro 產生的是靜態 HTML，速度快、爬蟲好讀，但標題、描述、分享圖、結構化資料仍要自己設定。sitemap 和 RSS 有官方的 `@astrojs/sitemap`、`@astrojs/rss` 可以用，其他寫進共用版型，一次設定、每頁自動套用。
+
+### llms.txt 和 sitemap 有什麼不一樣？
+
+sitemap 是給搜尋引擎的網址清單，只列網址。llms.txt 是給 AI 看的網站導覽，用 Markdown 寫出每一頁在講什麼。llms.txt 還不是正式標準，成本低可以做，但 sitemap 仍然是基本功，不能用 llms.txt 取代。
+
+### 怎麼知道 AI 讀不讀得懂我的網站？
+
+最直接的方法是把網址丟給 AI，問它「這篇文章誰寫的、什麼時候發佈、在講什麼」。答得出來，代表內容和結構化資料都有被讀懂。結構化資料本身，則用 Google 的複合式搜尋結果測試確認沒有錯誤。
+
+### 想檢查更多項目，有完整的清單嗎？
+
+有。我把幫 WordPress 電商網站做健檢的經驗，整理成一份 35 項的[網站 SEO／AEO 健檢表](/blog/seo-aeo-checklist/)，涵蓋 SEO 架構、速度、內容與 AEO。
 
 ## 小結：個人網站的 SEO／AEO 檢查清單
 

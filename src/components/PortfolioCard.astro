@@ -16,6 +16,8 @@ const { title, description, url, cover, tags, client } = project.data;
       src={cover}
       alt={`${title} 截圖`}
       format={cover.format === 'svg' ? 'svg' : 'webp'}
+      widths={cover.format === 'svg' ? undefined : [480, 960]}
+      sizes="(max-width: 700px) 100vw, 360px"
       loading="lazy"
     />
     <div class="card-body">

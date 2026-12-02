@@ -2,6 +2,7 @@
 title: 什麼是 GitHub CLI？Vibe Coding 必備的命令列工具
 description: 認識 gh 指令：不用開瀏覽器就能開 PR、管 issue、看 CI，讓你和 AI 協作寫程式時效率翻倍。
 pubDate: 2026-07-19
+updatedDate: 2026-12-02
 tags: [GitHub, 工具， Vibe Coding]
 ---
 
@@ -71,6 +72,24 @@ gh issue create --title "修正手機版排版" --body "在 iPhone 上按鈕跑�
 3. 從 issue 讀需求，做完自動關聯
 
 換句話說，`gh` 就是 AI 和 GitHub 之間的橋樑。裝好它，你的 AI 助手才能真正「一條龍」把事情做完。
+
+## 常見問題
+
+### GitHub CLI 和 Git 有什麼不一樣？
+
+Git 管的是你電腦上的程式碼版本，例如 commit、分支、合併。GitHub CLI（`gh`）管的是 GitHub 網站上的東西，例如 Pull Request、Issue、GitHub Actions。兩個通常一起用：Git 負責存檔，`gh` 負責和 GitHub 協作。
+
+### 用 GitHub CLI 要付費嗎？
+
+不用。GitHub CLI 是 GitHub 官方出的免費開源工具，有 GitHub 帳號就能用。
+
+### Windows 可以用 GitHub CLI 嗎？
+
+可以。Windows 用 `winget install --id GitHub.cli` 安裝，Linux 也有官方套件。裝好之後一樣先執行 `gh auth login` 登入。
+
+### 為什麼 Claude Code 會建議我安裝 gh？
+
+因為 Claude Code 在終端機裡工作，開 PR、看 CI 失敗的 log 都需要 `gh` 當橋樑。裝好並登入之後，AI 才能自己完成「開分支、發 PR、看 CI、修錯」整個流程，不用你開瀏覽器接手。
 
 ## 小結
 

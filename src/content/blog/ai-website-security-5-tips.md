@@ -2,6 +2,7 @@
 title: 用 AI 做網站前，一定要知道的 5 個資安秘訣
 description: 用 AI 做出網站，不等於能安全上線。沒學過程式也看得懂的 5 個資安檢查重點：API Key、Prompt 與 Git 紀錄、密碼雜湊、越權存取、上線後維護。附上上線前資安健檢 Checklist、可以直接貼給 Claude Code 或 Codex 的健檢 Prompt，以及讓 commit 自動擋下金鑰的設定 Prompt。
 pubDate: 2026-11-02
+updatedDate: 2026-12-02
 tags: [資訊安全, Vibe Coding, Claude Code]
 ---
 
@@ -319,6 +320,24 @@ Claude Code 和 Codex 都有「不用互動、跑完就結束」的模式，可�
 - 每次 push 都會用到該工具的額度，修改量大時也要多等一下。
 
 注意：這一層會把你的程式修改內容送給 AI 服務審查。如果是公司的專案，請先確認公司是否允許把程式碼交給外部 AI 服務。
+
+## 常見問題
+
+### 用 AI 做的網站，最常出現哪些資安問題？
+
+最常見的是金鑰外洩和越權存取。金鑰外洩是 API Key 被寫進前端，或被傳上公開的 GitHub；越權存取是登入後改一下網址裡的編號，就看得到別人的資料。這兩項都可以照上面的 Checklist 自己先檢查。
+
+### API Key 不小心傳上 GitHub，刪掉檔案就好了嗎？
+
+不夠。Git 會保留每一次的修改紀錄，刪掉檔案之後，舊版本裡還是找得到那把金鑰。正確做法是立刻到該服務撤銷舊金鑰、換一把新的。
+
+### Supabase 的 anon key 出現在網頁裡，是不是外洩了？
+
+不是。anon key（publishable key）設計上就會放在前端，安全靠的是 RLS 權限規則。真正不能公開的是 service_role key（secret key），它可以繞過所有權限規則。
+
+### 沒學過程式，也能自己做資安檢查嗎？
+
+可以先做一大半。上面的 Checklist 每一項都是白話，也附了可以直接貼給 Claude Code 或 Codex 的健檢 Prompt，讓 AI 幫你掃整個專案。但 RLS 這類設定在後台的項目，AI 掃程式碼不一定看得到，要自己進後台確認。
 
 ## 結語
 
