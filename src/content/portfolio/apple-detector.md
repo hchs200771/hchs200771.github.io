@@ -3,7 +3,7 @@ title: Apple 偵測器・591 撿便宜雷達
 description: 自動監控 591 新刊登與降價物件，跟實價登錄比對，夠便宜就寄信通知你。
 url: https://hchs200771.github.io/apple-detector/
 repo: https://github.com/hchs200771/apple-detector
-cover: /images/apple-detector.jpg
+cover: ../../assets/portfolio/apple-detector.jpg
 tags: [房地產, 爬蟲, 自動化]
 order: 4
 ---

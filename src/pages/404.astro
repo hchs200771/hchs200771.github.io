@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<Base title="找不到這個頁面" description="找不到這個頁面。可以回首頁、看看作品集，或閱讀最新文章。">
+  <div class="page-head">
+    <h1>找不到這個頁面</h1>
+    <div class="cta-row">
+      <a class="btn primary" href="/">首頁</a>
+      <a class="btn" href="/portfolio/">作品集</a>
+    </div>
+  </div>
+  <section class="prose">
+    <h2>最新文章</h2>
+    <ul>
+      {posts.map((post) => <li><a href={`/blog/${post.id}/`}>{post.data.title}</a></li>)}
+    </ul>
+  </section>
+</Base>

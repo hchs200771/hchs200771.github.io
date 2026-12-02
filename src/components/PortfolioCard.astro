@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -11,7 +12,12 @@ const { title, description, url, cover, tags, client } = project.data;
 
 <article class="card">
   <a class="card-link" href={`/portfolio/${project.id}/`}>
-    <img src={cover} alt={`${title} 截圖`} loading="lazy" />
+    <Image
+      src={cover}
+      alt={`${title} 截圖`}
+      format={cover.format === 'svg' ? 'svg' : 'webp'}
+      loading="lazy"
+    />
     <div class="card-body">
       <h3>{title}</h3>
       <p>{description}</p>

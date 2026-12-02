@@ -1,7 +1,7 @@
 ---
 title: 音樂教室獎勵系統
 description: 為鋼琴老師量身打造的學生獎勵管理系統，發金幣、開商店，把練琴變成一場遊戲。
-cover: /images/reward-studio.svg
+cover: ../../assets/portfolio/reward-studio.svg
 tags: [接案作品, 教育, Web App]
 client: true
 order: 5

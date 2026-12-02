@@ -1,3 +1,5 @@
+import lineQr from './assets/line-qr.png';
+
 // 全站設定:個人資訊與連結都集中在這裡改
 export const SITE = {
   title: 'Max',
@@ -8,8 +10,8 @@ export const SITE = {
   locale: 'zh-TW',
   author: 'Max',
   email: 'hchs200771@gmail.com',
-  // LINE 官方帳號 QR Code（public/images/ 底下），桌機版顯示給訪客用手機掃
-  lineQr: '/images/line-qr.png',
+  // LINE 官方帳號 QR Code，桌機版顯示給訪客用手機掃
+  lineQr,
   // 社群分享預覽圖的預設值（1200×630），文章或作品沒有自己的圖時使用
   ogImage: '/images/og-default.png',
   social: {

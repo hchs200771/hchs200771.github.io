@@ -3,7 +3,7 @@ title: 端午龍舟・救屈原
 description: 純前端的端午節小遊戲，操控龍舟救屈原、撈粽子、閃楚王，手機電腦都能玩。
 url: https://hchs200771.github.io/dragon-boat-game/
 repo: https://github.com/hchs200771/dragon-boat-game
-cover: /images/dragon-boat-game.png
+cover: ../../assets/portfolio/dragon-boat-game.png
 tags: [遊戲, 前端, 節慶企劃]
 order: 6
 ---

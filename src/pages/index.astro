@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PortfolioCard from '../components/PortfolioCard.astro';
@@ -146,7 +147,7 @@ const websiteLd = {
             <a class="btn" href="/contact/">其他聯絡方式</a>
             {SITE.lineQr && (
               <figure class="cta-qr">
-                <img class="line-qr" src={SITE.lineQr} alt="LINE 官方帳號 QR Code" width="128" height="128" loading="lazy" />
+                <Image class="line-qr" src={SITE.lineQr} alt="LINE 官方帳號 QR Code" width={128} height={128} format="webp" quality="max" loading="lazy" />
                 <figcaption>或用手機掃描加好友</figcaption>
               </figure>
             )}

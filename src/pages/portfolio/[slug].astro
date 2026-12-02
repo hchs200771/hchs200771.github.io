@@ -1,4 +1,5 @@
 ---
+import { Image, getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../consts';
@@ -19,7 +20,9 @@ const { Content } = await render(project);
 const site = Astro.site!;
 const pageUrl = new URL(Astro.url.pathname, site).toString();
 // 有封面才當分享圖；SVG 社群平台大多不支援，改用預設圖
-const shareImage = cover.endsWith('.svg') ? SITE.ogImage : cover;
+const shareImage = cover.format === 'svg'
+  ? SITE.ogImage
+  : (await getImage({ src: cover, format: cover.format === 'png' ? 'png' : 'jpg' })).src;
 
 const projectLd = {
   '@context': 'https://schema.org',
@@ -28,7 +31,7 @@ const projectLd = {
   name: title,
   description,
   url: pageUrl,
-  image: new URL(cover, site).toString(),
+  image: new URL(shareImage, site).toString(),
   keywords: tags.join(', '),
   creator: authorRef(site),
   inLanguage: SITE.locale,
@@ -67,7 +70,13 @@ const crumbs = breadcrumbLd(site, [
       {!url && !client && <span class="badge-offline">開發中・尚未上線</span>}
     </div>
 
-    <img class="project-cover" src={cover} alt={`${title} 截圖`} />
+    <Image
+      class="project-cover"
+      src={cover}
+      alt={`${title} 截圖`}
+      format={cover.format === 'svg' ? 'svg' : 'webp'}
+      priority
+    />
 
     <Content />
   </article>

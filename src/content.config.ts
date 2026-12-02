@@ -18,7 +18,7 @@ const blog = defineCollection({
 
 const portfolio = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/portfolio' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     // 已上線的作品填網址;還沒部署的留空,只放截圖
@@ -27,8 +27,8 @@ const portfolio = defineCollection({
     repo: z.string().url().optional(),
     // 私人接案:不放 Demo 與 repo,顯示「私人接案」標示
     client: z.boolean().default(false),
-    // 放在 public/images/ 下的截圖路徑,例如 /images/project-a.svg
-    cover: z.string(),
+    // 從作品檔案指向 src/assets/portfolio/ 的相對路徑
+    cover: image(),
     tags: z.array(z.string()).default([]),
     // 數字越小排越前面
     order: z.number().default(99),
