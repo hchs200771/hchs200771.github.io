@@ -1,10 +1,12 @@
 ---
 title: 用 AI 做網站前，一定要知道的 5 個資安秘訣
-description: 用 AI 做出網站，不等於能安全上線。沒學過程式也看得懂的 5 個資安檢查重點：API Key、Prompt 與 Git 紀錄、密碼雜湊、越權存取、上線後維護。附上上線前資安健檢 Checklist、可以直接貼給 Claude Code 或 Codex 的健檢 Prompt，以及讓 commit 自動擋下金鑰的設定 Prompt。
+description: 用 AI 做網站前，先查 API Key、Prompt 與 Git 紀錄、密碼雜湊、越權存取和上線維護。附上線前清單、Claude Code／Codex 健檢 Prompt，以及在 commit 前攔下金鑰的設定。
 pubDate: 2026-11-02
 updatedDate: 2026-12-02
-tags: [資訊安全, Vibe Coding, Claude Code]
+tags: [資訊安全, Vibe Coding, Claude Code, 網站經營]
 ---
+
+**用 AI 做出網站，不等於能安全上線。就算沒學過程式，也能先從 API Key、Git 紀錄、密碼雜湊、越權存取和上線後維護這五件事檢查起。**
 
 最近 PHP、Java、Go 接連發布緊急安全更新。PHP 這次出現可能讓駭客遠端執行程式的漏洞，Java、Go 則因為 HTTPS 憑證信任的問題緊急更新。
 

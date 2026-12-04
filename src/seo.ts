@@ -23,3 +23,14 @@ export function breadcrumbLd(site: URL, items: { name: string; path: string }[])
     })),
   };
 }
+
+export function collectionPageLd(site: URL, path: string, name: string, description: string, modified?: Date) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    url: new URL(path, site).href,
+    name,
+    description,
+    ...(modified && { dateModified: modified.toISOString() }),
+  };
+}

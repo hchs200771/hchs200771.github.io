@@ -1,5 +1,6 @@
 // 給 AI 看的網站導覽：列出每篇文章與作品的網址與一句話摘要
 import type { APIContext } from 'astro';
+import { formatDate, markdownPath, postPath } from '../blog';
 import { absolute, header, loadContent } from '../llms';
 
 export async function GET(context: APIContext) {
@@ -17,7 +18,7 @@ export async function GET(context: APIContext) {
     '',
     ...posts.map(
       (p) =>
-        `- [${p.data.title}](${absolute(`/blog/${p.id}/`, site)})（${p.data.pubDate.toISOString().slice(0, 10)}）：${p.data.description}`,
+        `- [${p.data.title}](${absolute(markdownPath(p.id), site)})（[HTML](${absolute(postPath(p.id), site)}), ${formatDate(p.data.pubDate)}）：${p.data.description}`,
     ),
     '',
   ].join('\n');

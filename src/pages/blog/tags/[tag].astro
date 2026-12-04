@@ -1,0 +1,42 @@
+---
+import PostList from '../../../components/PostList.astro';
+import Base from '../../../layouts/Base.astro';
+import { getTagGroups, latestPostDate, tagPath, tagSlug, type Post } from '../../../blog';
+import { breadcrumbLd, collectionPageLd } from '../../../seo';
+
+interface Props {
+  tag: string;
+  posts: Post[];
+}
+
+export async function getStaticPaths() {
+  return (await getTagGroups()).map(([tag, posts]) => ({
+    params: { tag: tagSlug(tag) },
+    props: { tag, posts },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+const site = Astro.site!;
+const path = tagPath(tag);
+const title = `${tag} 文章`;
+const featured = posts[0]!.data.title;
+const description = `閱讀 Max 的 ${tag} 文章，收錄〈${featured}〉${posts.length > 1 ? '等文章' : ''}。`;
+const dateModified = latestPostDate(posts);
+const collectionLd = collectionPageLd(site, path, title, description, dateModified);
+const crumbs = breadcrumbLd(site, [
+  { name: '首頁', path: '/' },
+  { name: '部落格', path: '/blog/' },
+  { name: '文章標籤', path: '/blog/tags/' },
+  { name: tag, path },
+]);
+---
+
+<Base title={title} description={description} jsonLd={[collectionLd, crumbs]}>
+  <div class="page-head">
+    <h1>{title}</h1>
+    <p>{description}</p>
+    <a href="/blog/tags/">瀏覽所有標籤</a>
+  </div>
+  <PostList posts={posts} />
+</Base>

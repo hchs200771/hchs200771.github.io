@@ -1,9 +1,10 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../consts';
 import { authorRef, breadcrumbLd } from '../../seo';
+import { getShareImage } from '../../og';
 
 export async function getStaticPaths() {
   const projects = await getCollection('portfolio');
@@ -19,10 +20,7 @@ const { Content } = await render(project);
 
 const site = Astro.site!;
 const pageUrl = new URL(Astro.url.pathname, site).toString();
-// 有封面才當分享圖；SVG 社群平台大多不支援，改用預設圖
-const shareImage = cover.format === 'svg'
-  ? SITE.ogImage
-  : (await getImage({ src: cover, format: cover.format === 'png' ? 'png' : 'jpg' })).src;
+const shareImage = await getShareImage(cover, site);
 
 const projectLd = {
   '@context': 'https://schema.org',
@@ -31,7 +29,7 @@ const projectLd = {
   name: title,
   description,
   url: pageUrl,
-  image: new URL(shareImage, site).toString(),
+  image: new URL(shareImage.src, site).toString(),
   keywords: tags.join(', '),
   creator: authorRef(site),
   inLanguage: SITE.locale,
@@ -75,7 +73,10 @@ const crumbs = breadcrumbLd(site, [
       src={cover}
       alt={`${title} 截圖`}
       format={cover.format === 'svg' ? 'svg' : 'webp'}
-      priority
+      widths={cover.format === 'svg' ? undefined : [480, 768, 1200, cover.width]}
+      sizes="(max-width: 752px) calc(100vw - 3rem), 704px"
+      loading="eager"
+      fetchpriority="high"
     />
 
     <Content />

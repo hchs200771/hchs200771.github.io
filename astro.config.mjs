@@ -23,14 +23,16 @@ export default defineConfig({
       },
     },
     sitemap({
+      filter: (url) => !/^\/404(?:\.html|\/)?$/.test(new URL(url).pathname),
       async serialize(item) {
         const { pathname } = new URL(item.url);
         if (!/^\/blog\/.+\/$/.test(pathname)) return item;
 
-        // 文章頁的 meta 日期來自 blog collection 的 updatedDate 和 pubDate。
+        // 文章頁使用文章日期，標籤頁使用該標籤下最新的文章日期。
         const html = await readFile(new URL(`.${pathname}index.html`, buildDir), 'utf8');
         const lastmod = html.match(/<meta property="article:modified_time" content="([^"]+)"/)?.[1]
-          ?? html.match(/<meta property="article:published_time" content="([^"]+)"/)?.[1];
+          ?? html.match(/<meta property="article:published_time" content="([^"]+)"/)?.[1]
+          ?? html.match(/"dateModified":"([^"]+)"/)?.[1];
         return lastmod ? { ...item, lastmod } : item;
       },
     }),

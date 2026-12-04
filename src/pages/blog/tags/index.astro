@@ -1,0 +1,50 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getPosts, getTagGroups, latestPostDate, tagPath } from '../../../blog';
+import { breadcrumbLd, collectionPageLd } from '../../../seo';
+
+const groups = new Map(await getTagGroups());
+const topics = [
+  { title: 'AI 工作流', tags: ['AI Agent', 'Claude Code', 'Token', 'Vibe Coding'] },
+  { title: '開發工具與架構', tags: ['開發工具', '架構設計', 'GitHub', '工具', '終端機', 'zsh', '投資工具'] },
+  { title: '電商網站', tags: ['電商', 'Cloudflare'] },
+  { title: '網站資安', tags: ['資訊安全'] },
+  { title: 'SEO 與 AEO', tags: ['SEO', 'AEO', '網站經營', 'WordPress'] },
+];
+const assigned = new Set(topics.flatMap(({ tags }) => tags));
+const unassigned = [...groups.keys()].filter((tag) => !assigned.has(tag));
+if (unassigned.length > 0) topics.push({ title: '其他主題', tags: unassigned });
+const title = '文章標籤';
+const description = '依標籤查找 Max 的技術文章，探索 Claude Code、AI Agent、電商開發、網站資安與 SEO 等主題。';
+const site = Astro.site!;
+const collectionLd = collectionPageLd(site, '/blog/tags/', title, description, latestPostDate(await getPosts()));
+const crumbs = breadcrumbLd(site, [
+  { name: '首頁', path: '/' },
+  { name: '部落格', path: '/blog/' },
+  { name: title, path: '/blog/tags/' },
+]);
+---
+
+<Base title={title} description={description} jsonLd={[collectionLd, crumbs]}>
+  <div class="page-head">
+    <h1>{title}</h1>
+    <p>{description}</p>
+  </div>
+  {topics.map(({ title, tags }) => {
+    const activeTags = tags.filter((tag) => groups.has(tag));
+    return activeTags.length > 0 && (
+      <section class="prose tag-topic">
+        <h2>{title}</h2>
+        <div class="tag-row">
+          {activeTags.map((tag) => <a class="tag" href={tagPath(tag)}>{tag}（{groups.get(tag)?.length}）</a>)}
+        </div>
+      </section>
+    );
+  })}
+</Base>
+
+<style>
+  .tag-topic {
+    max-width: none;
+  }
+</style>

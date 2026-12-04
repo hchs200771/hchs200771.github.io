@@ -1,12 +1,11 @@
 // llms.txt／llms-full.txt 的共用邏輯（格式參考 https://llmstxt.org/）。
 // 由內容集合自動產生，新增文章或作品不用另外維護。
 import { getCollection } from 'astro:content';
+import { getPosts } from './blog';
 import { SITE } from './consts';
 
 export async function loadContent() {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-  );
+  const posts = await getPosts();
   const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
   return { posts, projects };
 }

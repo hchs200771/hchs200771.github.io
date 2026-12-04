@@ -2,8 +2,10 @@
 title: 別再把 Agent 當 Chatbot 用：控制 Token 的 7 個架構思維
 description: 從精簡輸出、檔案記憶到模型分工，整理七個讓 AI Agent 更有效使用 Token 的工作方法。
 pubDate: 2026-10-24
-tags: [Claude Code, Token, AI Agent]
+tags: [Claude Code, Token, AI Agent, 開發工具]
 ---
+
+**想讓 AI Agent 少花 Token，光把提示詞寫短還不夠，得從工作流程下手。我會讓輸出精簡一點、把該記住的事存成檔案，再把不同任務交給合適的模型。**
 
 用 Claude Code 或 Codex 開發時，你是不是也遇過：聊到一半，上下文快滿了，AI 開始忘記前面說過什麼，還得花時間重新解釋？
 

@@ -1,16 +1,14 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import avatar from '../../assets/max-avatar.png';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../consts';
 import { authorRef, breadcrumbLd } from '../../seo';
+import { formatDate, getPostPaths, getRelatedPosts, markdownPath, ogPath, postPath, tagPath } from '../../blog';
+import { getShareImage, ogSize } from '../../og';
 
-export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
-}
+export const getStaticPaths = getPostPaths;
 
 const { post } = Astro.props;
 const { Content } = await render(post);
@@ -18,7 +16,11 @@ const { title, description, pubDate, updatedDate, cover, tags } = post.data;
 
 const site = Astro.site!;
 const url = new URL(Astro.url.pathname, site).toString();
-const image = cover ?? SITE.ogImage;
+const customCover = cover ?? post.data.image;
+const image = customCover
+  ? await getShareImage(customCover, site)
+  : { src: ogPath(post.id), ...ogSize };
+const related = await getRelatedPosts(post);
 
 const postingLd = {
   '@context': 'https://schema.org',
@@ -28,7 +30,7 @@ const postingLd = {
   description,
   url,
   mainEntityOfPage: url,
-  image: new URL(image, site).toString(),
+  image: new URL(image.src, site).toString(),
   datePublished: pubDate.toISOString(),
   dateModified: (updatedDate ?? pubDate).toISOString(),
   author: authorRef(site),
@@ -42,14 +44,13 @@ const crumbs = breadcrumbLd(site, [
   { name: '部落格', path: '/blog/' },
   { name: title, path: Astro.url.pathname },
 ]);
-
-const formatDate = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <Base
   title={title}
   description={description}
   image={image}
+  markdown={markdownPath(post.id)}
   type="article"
   publishedTime={pubDate}
   modifiedTime={updatedDate}
@@ -68,8 +69,27 @@ const formatDate = (d: Date) => d.toISOString().slice(0, 10);
           {'）'}
         </>
       )}
-      {tags.length > 0 && ` · ${tags.join(' / ')}`}
     </p>
+    {tags.length > 0 && (
+      <div class="tag-row">
+        {tags.map((tag: string) => <a class="tag" href={tagPath(tag)}>{tag}</a>)}
+      </div>
+    )}
     <Content />
+    <aside class="author-box" aria-label="作者介紹">
+      <h2>關於作者</h2>
+      <div class="author-body">
+        <Image class="author-avatar" src={avatar} alt={`${SITE.author} 的照片`} width={72} height={72} format="webp" loading="lazy" />
+        <p><a href="/about/" rel="author">{SITE.author}</a>。{SITE.authorDescription}</p>
+      </div>
+    </aside>
+    {related.length > 0 && (
+      <section>
+        <h2>延伸閱讀</h2>
+        <ul>
+          {related.map((entry) => <li><a href={postPath(entry.id)}>{entry.data.title}</a></li>)}
+        </ul>
+      </section>
+    )}
   </article>
 </Base>

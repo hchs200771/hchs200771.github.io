@@ -7,7 +7,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .slice(0, 3);
 ---
 
-<Base title="找不到這個頁面" description="找不到這個頁面。可以回首頁、看看作品集，或閱讀最新文章。">
+<Base noindex canonicalPath="/404.html" title="找不到這個頁面" description="找不到這個頁面。可以回首頁、看看作品集，或閱讀最新文章。">
   <article class="prose">
     <h1>找不到這個頁面</h1>
     <div class="cta-row">
