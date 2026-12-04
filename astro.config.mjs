@@ -10,6 +10,11 @@ let buildDir;
 // TODO: 買好網域後，把 site 換成你的正式網址（sitemap 與 canonical 都依賴它）
 export default defineConfig({
   site: 'https://hchs200771.github.io',
+  // 舊的健檢文章已併入 SEO／AEO 健檢表，舊網址導向新文章
+  redirects: {
+    '/blog/seo-aeo-for-personal-site/': '/blog/seo-aeo-checklist/',
+    '/blog/seo-aeo-second-audit/': '/blog/seo-aeo-checklist/',
+  },
   integrations: [
     {
       name: 'sitemap-build-dir',
