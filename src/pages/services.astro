@@ -1,0 +1,134 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PortfolioCard from '../components/PortfolioCard.astro';
+import { SITE } from '../consts';
+
+const projects = (
+  await getCollection('portfolio', ({ data }) => data.tags.includes('電商') || data.client)
+).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="接案服務"
+  description="電商網站建置、金流串接、技術 SEO 與資安健檢。後端工程師直接開發，架構正確、上線後好維護。"
+>
+  <section class="hero">
+    <p class="kicker">接案服務</p>
+    <h1>你要的不只是網站，<br />是能幫你賺錢的系統。</h1>
+    <p class="lede">
+      我在電商產業做了多年後端工程，熟悉會員、購物車、金流、訂單到後台的每個環節。用 AI 加速開發，但架構、資安和維護用正式工程的標準來做。
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">預約需求諮詢</a>
+      <a class="btn" href="/portfolio/">看作品</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>這些狀況，你熟嗎？</h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <p class="pain-q">「開店平台月費、抽成越來越高，版型和流程又被綁死。」</p>
+        <p class="pain-a">→ 做一個自己能掌控的電商網站，功能照你的流程走。</p>
+      </div>
+      <div class="pain-card">
+        <p class="pain-q">「網站做好了，但 Google 上就是搜不到。」</p>
+        <p class="pain-a">→ 從技術面檢查結構、速度與標記，讓搜尋引擎看得懂你的網站。</p>
+      </div>
+      <div class="pain-card">
+        <p class="pain-q">「自己用 AI 做了網站，但不確定安不安全。」</p>
+        <p class="pain-a">→ 幫你健檢金鑰外洩、權限、輸入驗證等常見漏洞。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>我能幫你做什麼</h2>
+    </div>
+    <div class="services-grid split-grid">
+      <div class="service-card">
+        <h3>電商網站建置</h3>
+        <p>會員登入、購物車、庫存、金流、訂單與後台，從規劃到上線一次完成。</p>
+      </div>
+      <div class="service-card">
+        <h3>金流與第三方串接</h3>
+        <p>綠界等金流、Google 登入、簡訊驗證、Email 通知，串接好也處理好例外狀況。</p>
+      </div>
+      <div class="service-card">
+        <h3>技術 SEO</h3>
+        <p>網站結構、速度、結構化資料與 Search Console 設定，讓網站被搜尋得到。</p>
+      </div>
+      <div class="service-card">
+        <h3>網站健檢與救援</h3>
+        <p>資安、效能、架構檢查；自己用 AI 做到一半卡住的專案，也能幫你接手。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>案例</h2>
+      <a href="/portfolio/">全部作品 →</a>
+    </div>
+    <div class="gallery">
+      {projects.map((project) => <PortfolioCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>合作流程</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>需求訪談</h3>
+        <p>先聊你的生意和目標，確認真正要解決的問題。</p>
+      </li>
+      <li>
+        <h3>提案報價</h3>
+        <p>列清楚交付範圍、時程與費用，沒寫的不會變成追加。</p>
+      </li>
+      <li>
+        <h3>開發與驗收</h3>
+        <p>分階段交付，每一階段都能看到可以操作的版本。</p>
+      </li>
+      <li>
+        <h3>上線與維護</h3>
+        <p>協助部署上線，維護範圍事先講好。</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>常見問題</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>費用怎麼算？</summary>
+        <p>依功能範圍報價。先免費聊需求，確認範圍後再給正式報價。</p>
+      </details>
+      <details>
+        <summary>用開店平台不就好了，為什麼要自己做？</summary>
+        <p>剛起步用平台通常比較划算。當你在意月費抽成、需要平台做不到的流程，或想完全掌控資料時，自己的網站才值得投資。我會依你的狀況給建議，不會硬推。</p>
+      </details>
+      <details>
+        <summary>上線後有問題找誰？</summary>
+        <p>找我。維護內容和回應方式會在合作前寫清楚。</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>聊聊你的網站需求</h2>
+    <p>加 LINE 簡單說明狀況，我會先幫你評估適合的做法。</p>
+    <div class="cta-row">
+      <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">預約需求諮詢</a>
+      <a class="btn" href="/contact/">其他聯絡方式</a>
+    </div>
+  </section>
+</Base>

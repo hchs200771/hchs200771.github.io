@@ -39,13 +39,15 @@ const personLd = {
   '@id': personId(Astro.site!),
   name: SITE.author,
   description: SITE.description,
-  jobTitle: 'AI Coding Coach',
+  jobTitle: 'AI Coding 教練・電商網站工程師',
   url: Astro.site?.toString(),
   sameAs: Object.values(SITE.social).filter(Boolean),
 };
 
 const navItems = [
   { href: '/', label: '首頁' },
+  { href: '/courses/', label: '課程' },
+  { href: '/services/', label: '接案服務' },
   { href: '/portfolio/', label: '作品集' },
   { href: '/blog/', label: '部落格' },
   { href: '/about/', label: '關於我' },

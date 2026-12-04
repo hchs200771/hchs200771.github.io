@@ -803,3 +803,100 @@ main.container {
     display: none;
   }
 }
+
+/* ---- homepage, courses, and services ---- */
+.hero.split-hero {
+  padding-bottom: 2rem;
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.split-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.split-card h2 {
+  line-height: 1.35;
+}
+
+.split-card .btn {
+  margin-top: auto;
+}
+
+.steps {
+  padding-left: 1.5rem;
+}
+
+.steps li + li {
+  margin-top: 1.25rem;
+}
+
+.steps li::marker {
+  color: var(--accent-dim);
+  font-weight: 700;
+}
+
+.faq details {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.faq details + details {
+  margin-top: 0.75rem;
+}
+
+.faq summary {
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.faq p {
+  padding: 0 1.25rem 1rem;
+}
+
+.instructor-bio {
+  max-width: 44rem;
+}
+
+@media (max-width: 640px) {
+  .site-header nav {
+    flex-direction: column;
+    gap: 0.25rem;
+    height: auto;
+    padding: 0.5rem 1rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.6rem;
+  }
+
+  .nav-links a {
+    white-space: nowrap;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.5rem, 7vw, 2.5rem);
+  }
+
+  .cta-band h2 {
+    font-size: 1.75rem;
+  }
+
+  .split-grid,
+  .services-grid,
+  .pain-grid,
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../consts';
+---
+
+<Base
+  title="AI 課程"
+  description="給非工程師的 AI 實作課。不用會寫程式，從安裝 Claude 開始，做出每天自動幫你做事的 AI 小幫手。"
+>
+  <section class="hero">
+    <p class="kicker">AI 實作課</p>
+    <h1>不用會寫程式，<br />講一次，AI 每天自己跑。</h1>
+    <p class="lede">
+      從安裝 Claude 開始，用真實的生活與工作案例，做出每天自動幫你整理資訊、處理雜事的 AI 小幫手。
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">詢問課程</a>
+      <a class="btn" href="/blog/">先看教學文章</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>適合誰</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>想省時間的上班族</h3>
+        <p>每天花時間整理資料、回信、追新聞，想交給 AI 處理。</p>
+      </div>
+      <div class="service-card">
+        <h3>小店老闆與接案者</h3>
+        <p>一個人顧很多事，想要一個幫手處理重複工作。</p>
+      </div>
+      <div class="service-card">
+        <h3>想自己做出東西的人</h3>
+        <p>有想法但不會寫程式，想學會用 AI 把它做出來。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>上完課你能做出什麼</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>個人形象網站</h3>
+        <p>一個能分享給別人的網址。</p>
+      </div>
+      <div class="service-card">
+        <h3>每日自動報告</h3>
+        <p>股票、新聞每天自動整理好送到你面前。</p>
+      </div>
+      <div class="service-card">
+        <h3>生活小幫手</h3>
+        <p>回信、整理會議重點、看懂健檢報告。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>上課方式</h2>
+    </div>
+    <div class="services-grid split-grid">
+      <div class="service-card">
+        <h3>實作工作坊</h3>
+        <p>小班實作，從安裝到做出第一個 AI 小幫手，帶走能馬上用的成果。</p>
+      </div>
+      <div class="service-card">
+        <h3>一對一陪跑</h3>
+        <p>依你的工作和目標客製內容，卡住時有人直接幫你排除。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>講師</h2>
+      <a href="/about/">更多關於我 →</a>
+    </div>
+    <p class="instructor-bio">
+      我是 Max，後端工程師出身，做過多年電商系統。我自己每天用 AI 處理股票報告、整理資訊，以前一檔股票報告要 1 小時，現在設定一次就自動完成。課程內容都是我實際在用的做法。
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>常見問題</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>完全沒寫過程式可以嗎？</summary>
+        <p>可以。課程從安裝工具開始，不需要程式基礎。但需要願意動手操作電腦。</p>
+      </details>
+      <details>
+        <summary>需要準備什麼？</summary>
+        <p>一台筆電。需要的工具和帳號會在課前告訴你。</p>
+      </details>
+      <details>
+        <summary>費用和時間？</summary>
+        <p>依課程形式不同，歡迎加 LINE 詢問最新開課資訊。</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>想知道下一次開課？</h2>
+    <p>加 LINE 詢問課程，或告訴我你想用 AI 解決什麼問題。</p>
+    <div class="cta-row">
+      <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">詢問課程</a>
+      <a class="btn" href="/contact/">其他聯絡方式</a>
+    </div>
+  </section>
+</Base>

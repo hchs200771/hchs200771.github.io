@@ -4,9 +4,9 @@ import lineQr from './assets/line-qr.png';
 export const SITE = {
   title: 'Max',
   // 顯示在瀏覽器分頁與 OG 的網站名稱
-  name: 'Max | AI Coding 教練',
+  name: 'Max | AI 教練 × 電商網站工程師',
   description:
-    'Max 的作品集與部落格。後端工程師出身的 AI Coding 教練,提供接案開發服務,分享 Vibe Coding 實戰工具與教學。',
+    'Max 的個人網站。教一般人用 AI 打造自己的自動化小幫手，也為品牌打造安全、好維護、搜尋得到的電商網站。',
   locale: 'zh-TW',
   author: 'Max',
   email: 'hchs200771@gmail.com',
