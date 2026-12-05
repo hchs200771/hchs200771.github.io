@@ -976,3 +976,32 @@ main.container {
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
 }
+
+/* ---- 文章目錄 ---- */
+.toc {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin: 0 0 2rem;
+}
+
+.toc .toc-title {
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+.toc li + li {
+  margin-top: 0.3rem;
+}
+
+/* 點目錄跳轉時，標題不要被固定的導覽列擋住 */
+.prose h2 {
+  scroll-margin-top: 5rem;
+}

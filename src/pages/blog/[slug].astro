@@ -11,7 +11,9 @@ import { getShareImage, ogSize } from '../../og';
 export const getStaticPaths = getPostPaths;
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+// 文章目錄：列出所有 H2，讓讀者直接跳到想看的章節
+const tocHeadings = headings.filter((h) => h.depth === 2);
 const { title, description, pubDate, updatedDate, cover, tags } = post.data;
 
 const site = Astro.site!;
@@ -74,6 +76,14 @@ const crumbs = breadcrumbLd(site, [
       <div class="tag-row">
         {tags.map((tag: string) => <a class="tag" href={tagPath(tag)}>{tag}</a>)}
       </div>
+    )}
+    {tocHeadings.length >= 3 && (
+      <nav class="toc" aria-label="文章目錄">
+        <p class="toc-title">這篇文章會看到</p>
+        <ol>
+          {tocHeadings.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ol>
+      </nav>
     )}
     <Content />
     <aside class="author-box" aria-label="作者介紹">

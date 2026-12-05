@@ -8,6 +8,53 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## 網站規格（每次修改前先讀）
+
+### 定位與受眾
+- 一個品牌、一個網域、兩條事業線，受眾不重疊，用頁面分流：
+  - 教學線 `/courses/`：教非工程師用 AI 打造自動化小幫手（校友會工作坊、一對一陪跑）。
+  - 接案線 `/services/`：電商網站建置、金流串接、技術 SEO、資安健檢。賣點是正式工程能力，不是「很會架站」。
+- 首頁只做分流：一句定位＋兩張入口卡。導覽列：首頁、課程、接案服務、作品集、部落格、關於我、聯絡。
+- 對外形象是 SEO 專家，**網站本身必須是範本**：不公開「自己網站還沒做到」的健檢或待辦清單。發現缺口就直接修好；要寫就寫成「已完成＋實測數據」的案例。
+
+### 內容規則
+- 不編造任何見證、客戶名、學員數、價格、排名、證照或數據。沒有真實資料的區塊就不放（不留佔位文字）。
+- 價格一律「洽詢」，CTA 導到 LINE（`SITE.social.line`）或 `/contact/`。
+- 作品集只放主導、從零做的專案；只參與部分的大型專案（誠品線上、CYBERBIZ）不放。
+- 部落格文章：
+  - 開頭 2–3 句粗體結論。
+  - 每段都能獨立看懂：段首不用「這／它／那次」等跨段指代，寫出主詞；但不要在每段重複同一個長修飾語。
+  - H2 小標寫具體內容；文章目錄由版型自動從 H2 產生（3 個以上才顯示）。
+  - 適合的文章結尾加「常見問題」，問題當 H3、第一句直接回答。
+  - `description` ≤ 120 字，重點在前 80 字；全站不重複。
+  - 只有內容實質修改才填 `updatedDate`（sitemap `<lastmod>` 依此產生）。
+  - 標籤沿用既有標籤，延伸閱讀依共同標籤自動產生。
+- 文案用繁體中文、全形標點；中英文之間留半形空格。
+
+### SEO／AEO 技術要求
+`src/content/blog/seo-aeo-checklist.md` 的 43 項健檢表，本站適用的項目必須全部通過。重點：
+- 每頁剛好一個 H1、有 canonical、`lang="zh-TW"`、不重複的 description。
+- 分享圖：文章在建置時自動產生 1200×630（`src/pages/og/[slug].png.ts`），作品頁用作品截圖；`og:image` 附寬高。
+- 結構化資料：全站 Person 用固定 `@id`（含 knowsAbout、照片 `/images/max.jpg`），文章 BlogPosting＋BreadcrumbList，關於頁 ProfilePage，首頁 WebSite。
+- `llms.txt`、`llms-full.txt`、單篇 `/blog/<slug>.md`、RSS、sitemap 都自動產生，不手寫。
+- 圖片放 `src/assets/`，用 `astro:assets` 輸出 WebP 並標寬高；首屏主圖 eager＋`fetchpriority="high"`，其餘 lazy。
+- 刪除或合併文章時，在 `astro.config.mjs` 的 `redirects` 把舊網址導向新文章。
+
+### 無障礙（Lighthouse 必須 100）
+- 文字對比至少 4.5:1。顏色只用 `global.css` 的 CSS 變數，新增顏色前先算對比。主按鈕是深色字配品牌橘底。
+- 內文連結要有底線，不能只靠顏色區分。
+- 標題層級不跳號（H1 → H2 → H3）。`PortfolioCard` 直接接在 H1 下時用 `headingLevel={2}`。
+- Astro 7 預設 Markdown 處理器不支援 rehype 外掛；要改 Markdown 輸出的 HTML，用 `astro.config.mjs` 的 `astro:build:done` hook 後處理（例：健檢表打勾框的 aria-label）。
+
+### 驗收流程
+1. 開工前先 `git pull`：其他 session 或電腦可能已經推了新 commit。
+2. `npx astro build` 0 錯誤。
+3. 部署後用 Lighthouse 實測**正式站**（行動版＋桌機版），四項維持 100；結構化資料用 validator.schema.org 驗證 0 錯誤。
+4. 截圖檢查 375px 與 1280px。整頁截圖前要等淡入動畫跑完，或設定 `reducedMotion: 'reduce'`；headless Chrome 視窗最小 500px，手機寬度要用 Playwright 的 viewport。
+
+### 需要站主自己處理（帳號層級）
+- Google Search Console 提交 `sitemap-index.xml`、Bing Webmaster Tools、自有網域（換網域時同步更新 `astro.config.mjs` 的 `site` 與 `public/robots.txt`）。
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
