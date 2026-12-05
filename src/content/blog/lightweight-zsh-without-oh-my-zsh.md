@@ -67,7 +67,7 @@ setopt PROMPT_SUBST
 PROMPT='%F{blue}%~%f%F{green}${vcs_info_msg_0_}%f %# '
 ```
 
-這組設定會在提示字元顯示目前路徑，進入 Git 專案時，再顯示所在的分支。
+`vcs_info` 設定會在提示字元顯示目前路徑，進入 Git 專案時，再顯示所在的分支。
 
 存檔後，重新載入設定：
 

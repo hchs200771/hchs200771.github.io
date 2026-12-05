@@ -36,7 +36,7 @@ import FactCheckDemo from '../../components/demo/FactCheckDemo.astro';
 
 ## 二、能用程式做的，就不要叫 AI 做
 
-這是整個專案最值得學的一點。
+把能機械化的工作交給程式，是整個專案最值得學的一點。
 
 Finalizer 一開始實測要跑 688 秒，佔全流程 34%。拆開一看，大部分時間都花在「讀 150 個檔案、依規則搬字串、算分數加總」——這些工作根本不需要模型，而每讀一個檔都是一次 API 來回。
 
@@ -85,7 +85,7 @@ export function revenueMonthPublished(month: number, asOf: Date): boolean {
 
 ## 四、每天自動跑的流程，要能自己爬起來
 
-這份報告是排程在平日晚上自動跑的，沒人盯著。所以流程韌性被設計得很仔細：
+台股盤後報告是排程在平日晚上自動跑的，沒人盯著。所以流程韌性被設計得很仔細：
 
 - **斷點續跑**：流程分成 fetch → classify → research → finalize → send → publish，用 `CODEX_REPORT_START_STAGE=finalize` 就能從任一階段接回，不用整條重跑
 - **快照保護**：controller 切完 task 就先備份一份，worker 和 finalizer 都以快照為準，避免中途被覆寫
@@ -131,7 +131,7 @@ AI 每天說某個族群「正在擴散」，那它說得準嗎？
 
 ## 八、寫給 AI 看的專案文件
 
-這個專案本身也是用 Claude Code、Codex 這類 AI 工具開發與維護的，所以文件有一大部分是寫給 AI 看的：
+台股報告專案本身也是用 Claude Code、Codex 這類 AI 工具開發與維護的，所以文件有一大部分是寫給 AI 看的：
 
 - `AGENTS.md` 開頭就是一張「任務速查表」：使用者說「跑今天的報告」就只執行 `npm run report`；說「改分類」就去看哪幾個檔案、用哪個 skill
 - 明確寫出「不要做什麼」：不要動 `data/` 底下的產出檔、不要改使用者已安裝的排程設定、不要做大範圍重構

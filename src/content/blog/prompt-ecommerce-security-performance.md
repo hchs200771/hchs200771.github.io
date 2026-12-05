@@ -61,7 +61,7 @@ tags: [Vibe Coding, Claude Code, 電商, 資訊安全, Cloudflare, 網站經營]
 平台有限制時，先告訴我取捨，不要默默降低安全條件。
 ```
 
-這次有三個具體成果：
+登入防護有三個具體成果：
 
 - **密碼用 PBKDF2-SHA256 加鹽**：AI 說明 bcrypt／argon2 的 CPU 成本不適合這個 Workers 執行模型，改採平台原生支援的方式。這是本專案的取捨，不是所有網站的通用答案。
 - **KV 只存 Session token 的 SHA-256**：KV 是 Cloudflare 的鍵值儲存服務；外洩時不會直接拿到可登入的原始代碼。
@@ -126,7 +126,7 @@ AI 先查綠界開發者文件，整理成 `apps/api/src/modules/payment/README.
 
 結果是 `PaymentProvider` 介面，位於 `apps/api/src/modules/payment/provider.ts`。介面是各家金流都要遵守的共同約定；綠界專屬欄位的轉換留在 `ecpay/`，訂單核心只看共通資料。
 
-這四個方法都有約定，但不代表退款已完成；M3 只開放信用卡付款，退款仍排在下一階段。
+金流介面的四個方法都有約定，但不代表退款已完成；M3 只開放信用卡付款，退款仍排在下一階段。
 
 付款通知（webhook）是金流伺服器主動告訴商店付款結果，處理時還有幾道檢查：
 
