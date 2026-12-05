@@ -3,6 +3,7 @@
 import { getCollection } from 'astro:content';
 import { getPosts } from './blog';
 import { SITE } from './consts';
+import { podcastPath, podcastTitle } from './post-audio';
 
 export async function loadContent() {
   const posts = await getPosts();
@@ -30,6 +31,7 @@ export function header(site: URL) {
     `- [關於我](${absolute('/about/', site)})：技術背景與服務項目`,
     `- [聯絡](${absolute('/contact/', site)})：LINE 官方帳號、Email 與社群媒體連結`,
     `- [RSS](${absolute('/rss.xml', site)})：部落格文章訂閱`,
+    `- [${podcastTitle}](${absolute(podcastPath, site)})：Podcast RSS 訂閱`,
     `- [完整內容](${absolute('/llms-full.txt', site)})：所有文章與作品的全文，適合一次讀取`,
   ].join('\n');
 }

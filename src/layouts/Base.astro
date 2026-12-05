@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import { SITE } from '../consts';
 import { personId } from '../seo';
 import type { ShareImage } from '../og';
+import { podcastPath, podcastTitle } from '../post-audio';
 import '../styles/global.css';
 
 interface Props {
@@ -77,6 +78,7 @@ const currentPath = Astro.url.pathname;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={podcastTitle} href={podcastPath} />
     <meta name="author" content={SITE.author} />
 
     <meta property="og:type" content={type} />

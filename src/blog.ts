@@ -1,6 +1,12 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { articleText, countArticleText } from './article-text';
 
 export type Post = CollectionEntry<'blog'>;
+
+export function readingMinutes(body: string): number {
+  const { cjk, latin } = countArticleText(articleText(body));
+  return Math.max(1, Math.ceil(cjk / 400 + latin / 200));
+}
 
 export async function getPosts() {
   return (await getCollection('blog', ({ data }) => !data.draft))

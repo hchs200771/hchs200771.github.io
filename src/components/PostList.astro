@@ -1,5 +1,5 @@
 ---
-import { formatDate, postPath, tagPath, type Post } from '../blog';
+import { formatDate, postPath, readingMinutes, tagPath, type Post } from '../blog';
 
 interface Props {
   posts: Post[];
@@ -11,7 +11,10 @@ const { posts } = Astro.props;
 <ul class="post-list">
   {posts.map((post) => (
     <li class="post-item">
-      <p class="meta"><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time></p>
+      <p class="meta">
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        {' · '}閱讀約 {readingMinutes(post.body ?? '')} 分鐘
+      </p>
       <h2><a href={postPath(post.id)}>{post.data.title}</a></h2>
       <p>{post.data.description}</p>
       {post.data.tags.length > 0 && (

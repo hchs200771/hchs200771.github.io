@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "audio": "tsx scripts/build-post-audio.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.2",
@@ -19,5 +20,11 @@
     "astro": "^7.1.1",
     "satori": "^0.64.3",
     "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@astrojs/internal-helpers": "0.11.0",
+    "github-slugger": "^2.0.0",
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.2"
   }
 }

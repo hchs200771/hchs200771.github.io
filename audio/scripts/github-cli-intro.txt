@@ -1,0 +1,21 @@
+這裡是 Max 的部落格語音版。今天這篇是《什麼是 GitHub CLI？Vibe Coding 必備的命令列工具》。
+
+用 AI 寫程式，也就是 Vibe Coding，可以認識一下 GitHub CLI。這是 GitHub 官方的命令列工具，指令叫 g h。你和 AI 助手都能留在終端機完成大部分 GitHub 操作。以前得開瀏覽器點來點去，現在開 Pull Request、看 Issue、查 CI 狀態，各用一行指令就能完成。
+
+先談安裝。macOS 用 Homebrew 安裝。裝好後，用指令啟動登入流程。跟著提示選 GitHub 點 com，再用瀏覽器授權，一分鐘搞定。
+
+接下來看幾個常用操作。一行就能建立公開的 Repo，把本機專案推上 GitHub，省下到網頁點 New repository 的步驟。也能直接開 Pull Request，例如標題寫「新增登入功能」，內文寫「實作 email 登入流程」。
+
+要查 CI，可以即時看 GitHub Actions 跑到哪裡。失敗了，就用另一個指令看失敗的 log。管理 Issue 時，可以列出現有的 Issue，也能開一張「修正手機版排版」，在內文寫「在 iPhone 上按鈕跑版」。
+
+為什麼 Vibe Coding 特別需要它？Claude Code 這類 AI 工具在終端機裡工作。每次都要你開瀏覽器接手，流程就會中斷。有了 g h，AI 能開分支、發 PR、寫好描述，也能盯著 CI 跑完，失敗就自己讀 log 修好。AI 還能從 Issue 讀需求，做完自動關聯。g h 就是 AI 和 GitHub 之間的橋樑。
+
+接下來是常見問題。Git 和 GitHub CLI 有什麼差別？Git 管本機的程式碼版本，像是 commit、分支和合併。GitHub CLI 管 GitHub 上的 Pull Request、Issue 和 GitHub Actions。兩個通常一起用，Git 負責存檔，g h 負責和 GitHub 協作。
+
+要付費嗎？不用。GitHub CLI 免費開源，有 GitHub 帳號就能用。Windows 可以用嗎？可以，用 winget 安裝。Linux 也有官方套件，裝好一樣先登入。
+
+為什麼 Claude Code 會建議裝 g h？Claude Code 在終端機裡開 PR、看 CI 失敗的 log，都靠 g h。裝好並登入後，AI 就能自己從開分支一路做到修錯。
+
+最後，GitHub CLI 好上手，開發流程也會明顯加快。先登入，接著在日常開 PR 和追 CI 時，刻意用指令取代開瀏覽器。一兩週後，你就回不去了。有問題歡迎透過聯絡頁找我聊。
+
+以上是這篇文章的語音版，完整內容、程式碼與連結，請到 Max 的部落格閱讀。
