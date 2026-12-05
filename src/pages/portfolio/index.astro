@@ -23,6 +23,6 @@ const crumbs = breadcrumbLd(site, [
     <p>已上線的作品可以直接點進去玩；開發中的作品先以截圖呈現。</p>
   </div>
   <div class="gallery">
-    {projects.map((p) => <PortfolioCard project={p} />)}
+    {projects.map((p) => <PortfolioCard project={p} headingLevel={2} />)}
   </div>
 </Base>

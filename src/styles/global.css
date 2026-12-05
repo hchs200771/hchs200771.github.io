@@ -3,9 +3,9 @@
   --bg-soft: #ffffff;
   --border: #f3e3cc;
   --text: #3d2f1e;
-  --text-muted: #93805f;
+  --text-muted: #75644a;
   --accent: #f59e0b;
-  --accent-dim: #d97706;
+  --accent-dim: #a64b08;
   --accent-soft: #fff1d6;
   --radius: 12px;
   --font-sans: 'Noto Sans TC', -apple-system, 'PingFang TC', 'Microsoft JhengHei',
@@ -151,13 +151,14 @@ main.container {
 .btn.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--text);
   font-weight: 600;
 }
 
 .btn.primary:hover {
   background: var(--accent-dim);
   border-color: var(--accent-dim);
+  color: #fff;
 }
 
 /* ---- section ---- */
@@ -333,6 +334,7 @@ main.container {
   padding: 1.1rem 1.25rem 1.25rem;
 }
 
+.card-body h2,
 .card-body h3 {
   font-size: 1.3rem;
   margin-bottom: 0.35rem;
@@ -569,7 +571,7 @@ main.container {
   border-color: var(--accent);
 }
 
-.contact-card h3 {
+.contact-card h2 {
   margin-bottom: 0.4rem;
 }
 
@@ -963,4 +965,14 @@ main.container {
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
+}
+
+/* 內文連結加底線，不只靠顏色和一般文字區分（無障礙） */
+.prose p a,
+.prose li a,
+.prose td a,
+.prose aside a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
 }

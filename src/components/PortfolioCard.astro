@@ -3,10 +3,13 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
+  /** 標題層級：頁面上方已有 H2 時用預設的 3，直接接在 H1 下面時用 2 */
+  headingLevel?: 2 | 3;
   project: CollectionEntry<'portfolio'>;
 }
 
-const { project } = Astro.props;
+const { project, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
 const { title, description, url, cover, tags, client } = project.data;
 ---
 
@@ -21,7 +24,7 @@ const { title, description, url, cover, tags, client } = project.data;
       loading="lazy"
     />
     <div class="card-body">
-      <h3>{title}</h3>
+      <Heading>{title}</Heading>
       <p>{description}</p>
       <div class="tag-row">
         {tags.map((t) => <span class="tag">{t}</span>)}

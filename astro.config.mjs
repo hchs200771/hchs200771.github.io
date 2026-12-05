@@ -1,5 +1,5 @@
 // @ts-check
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
@@ -16,6 +16,24 @@ export default defineConfig({
     '/blog/seo-aeo-second-audit/': '/blog/seo-aeo-checklist/',
   },
   integrations: [
+    {
+      // 健檢表的打勾框（GFM task list）沒有文字標籤，build 後補上 aria-label，讓螢幕閱讀器讀得懂
+      name: 'task-list-labels',
+      hooks: {
+        'astro:build:done': async ({ dir }) => {
+          const files = await readdir(dir, { recursive: true });
+          for (const file of files.filter((f) => f.endsWith('.html'))) {
+            const url = new URL(file, dir);
+            const html = await readFile(url, 'utf8');
+            if (!html.includes('type="checkbox"')) continue;
+            const labeled = html
+              .replace(/<input type="checkbox" checked disabled>/g, '<input type="checkbox" checked disabled aria-label="已完成的檢查項目">')
+              .replace(/<input type="checkbox" disabled>/g, '<input type="checkbox" disabled aria-label="待檢查項目">');
+            if (labeled !== html) await writeFile(url, labeled);
+          }
+        },
+      },
+    },
     {
       name: 'sitemap-build-dir',
       hooks: {
