@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import { getCollection } from 'astro:content';
 import { SITE } from '../consts';
 import { personId } from '../seo';
 import type { ShareImage } from '../og';
@@ -53,11 +54,37 @@ const personLd = {
   sameAs: Object.values(SITE.social).filter(Boolean),
 };
 
-const navItems = [
+// 作品集子選單：依 order 排序，名稱取「・」前的短名
+const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+
+type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
+const navItems: NavItem[] = [
   { href: '/', label: '首頁' },
-  { href: '/courses/', label: '課程' },
-  { href: '/services/', label: '接案服務' },
-  { href: '/portfolio/', label: '作品集' },
+  {
+    href: '/courses/',
+    label: '課程',
+    children: [
+      { href: '/courses/#who', label: '適合誰' },
+      { href: '/courses/#outcomes', label: '上完課你能做出什麼' },
+      { href: '/courses/#format', label: '上課方式' },
+      { href: '/courses/#faq', label: '常見問題' },
+    ],
+  },
+  {
+    href: '/services/',
+    label: '接案服務',
+    children: [
+      { href: '/services/#services', label: '服務項目' },
+      { href: '/services/#cases', label: '案例' },
+      { href: '/services/#process', label: '合作流程' },
+      { href: '/services/#faq', label: '常見問題' },
+    ],
+  },
+  {
+    href: '/portfolio/',
+    label: '作品集',
+    children: projects.map((p) => ({ href: `/portfolio/${p.id}/`, label: p.data.title.split('・')[0] })),
+  },
   { href: '/blog/', label: '部落格' },
   { href: '/about/', label: '關於我' },
   { href: '/contact/', label: '聯絡我' },
@@ -110,7 +137,7 @@ const currentPath = Astro.url.pathname;
         <ul class="nav-links">
           {
             navItems.map((item) => (
-              <li>
+              <li class:list={{ 'has-drop': item.children }}>
                 <a
                   href={item.href}
                   class:list={{
@@ -122,6 +149,15 @@ const currentPath = Astro.url.pathname;
                 >
                   {item.label}
                 </a>
+                {item.children && (
+                  <ul class="nav-drop">
+                    {item.children.map((c) => (
+                      <li>
+                        <a href={c.href}>{c.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))
           }

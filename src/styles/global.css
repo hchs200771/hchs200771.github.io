@@ -101,6 +101,80 @@ a:hover {
   color: var(--accent-dim);
 }
 
+/* ---- 導覽列子選單：滑過時像翻蓋一樣從上緣往下翻開 ---- */
+.nav-links > li {
+  position: relative;
+}
+
+.nav-links > li.has-drop > a {
+  display: inline-block;
+  padding: 0.3rem 0.55rem;
+  margin: -0.3rem -0.55rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: border-color 0.2s;
+}
+
+.nav-links > li.has-drop:hover > a,
+.nav-links > li.has-drop:focus-within > a {
+  border-color: var(--accent);
+}
+
+.nav-drop {
+  position: absolute;
+  top: 100%;
+  left: -0.75rem;
+  min-width: 13rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  list-style: none;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(61, 47, 30, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: perspective(400px) rotateX(-90deg);
+  transform-origin: center top;
+  transition: transform 0.35s, opacity 0.35s, visibility 0.35s;
+}
+
+/* 補滿選單和子選單之間的空隙，滑鼠往下移時不會中斷 hover */
+.nav-drop::before {
+  content: '';
+  position: absolute;
+  inset: -0.85rem 0 auto;
+  height: 0.85rem;
+}
+
+.nav-links > li.has-drop:hover > .nav-drop,
+.nav-links > li.has-drop:focus-within > .nav-drop {
+  opacity: 1;
+  visibility: visible;
+  transform: perspective(400px) rotateX(0deg);
+}
+
+.nav-drop li {
+  border-left: 2px solid var(--accent);
+  padding-left: 0.6rem;
+}
+
+.nav-drop li + li {
+  margin-top: 0.45rem;
+}
+
+.nav-drop a {
+  display: block;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-drop {
+    transition: none;
+  }
+}
+
 main.container {
   min-height: calc(100vh - 64px - 90px);
   padding-top: 3rem;
@@ -377,6 +451,24 @@ main.container {
 }
 
 /* ---- blog list ---- */
+.blog-list-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 960px) {
+  .blog-list-layout {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    align-items: start;
+    column-gap: 2rem;
+  }
+
+  .blog-list-layout > .post-list {
+    grid-area: 1 / 1;
+  }
+}
+
 .post-list {
   list-style: none;
   display: flex;
@@ -938,6 +1030,10 @@ main.container {
     white-space: nowrap;
   }
 
+  .nav-drop {
+    display: none;
+  }
+
   .hero h1 {
     font-size: clamp(1.5rem, 7vw, 2.5rem);
   }
@@ -1039,6 +1135,7 @@ main.container {
 }
 
 /* 點目錄跳轉時，標題不要被固定的導覽列擋住 */
-.prose h2 {
+.prose h2,
+.section h2[id] {
   scroll-margin-top: 5rem;
 }

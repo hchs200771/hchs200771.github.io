@@ -1,5 +1,6 @@
 ---
 import PostList from '../../../components/PostList.astro';
+import TagSidebar from '../../../components/TagSidebar.astro';
 import Base from '../../../layouts/Base.astro';
 import { getTagGroups, latestPostDate, tagPath, tagSlug, type Post } from '../../../blog';
 import { breadcrumbLd, collectionPageLd } from '../../../seo';
@@ -36,7 +37,17 @@ const crumbs = breadcrumbLd(site, [
   <div class="page-head">
     <h1>{title}</h1>
     <p>{description}</p>
-    <a href="/blog/tags/">瀏覽所有標籤</a>
   </div>
-  <PostList posts={posts} />
+  <div class="blog-list-layout">
+    <TagSidebar current={tag} />
+    <PostList posts={posts} />
+  </div>
 </Base>
+
+<style>
+  @media (width < 960px) {
+    h1 {
+      font-size: clamp(2rem, 9vw, 2.6rem);
+    }
+  }
+</style>

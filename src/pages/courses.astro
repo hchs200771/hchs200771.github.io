@@ -21,7 +21,7 @@ import { SITE } from '../consts';
 
   <section class="section">
     <div class="section-head">
-      <h2>適合誰</h2>
+      <h2 id="who">適合誰</h2>
     </div>
     <div class="services-grid">
       <div class="service-card">
@@ -41,27 +41,84 @@ import { SITE } from '../consts';
 
   <section class="section">
     <div class="section-head">
-      <h2>上完課你能做出什麼</h2>
+      <h2 id="outcomes">上完課你能做出什麼</h2>
     </div>
-    <div class="services-grid">
-      <div class="service-card">
-        <h3>個人形象網站</h3>
-        <p>一個能分享給別人的網址。</p>
-      </div>
-      <div class="service-card">
-        <h3>每日自動報告</h3>
-        <p>股票、新聞每天自動整理好送到你面前。</p>
-      </div>
-      <div class="service-card">
-        <h3>生活小幫手</h3>
-        <p>回信、整理會議重點、看懂健檢報告。</p>
+    <div class="course-stage">
+      <h3>第一步：把工具裝好</h3>
+      <p>先備好開發環境，再練習保存和還原修改。</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <h4>安裝 VS Code 與 Claude Code</h4>
+          <p>從零裝好開發環境，第一次跟 AI 對話就請它幫你建立檔案。</p>
+        </div>
+        <div class="service-card">
+          <h4>Git 與 GitHub 入門</h4>
+          <p>學會保存版本，AI 改壞了也能回到上一版。</p>
+        </div>
       </div>
     </div>
+    <div class="course-stage">
+      <h3>做出看得到的成果</h3>
+      <p>把網站和表單上線，讓別人也能使用。</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <h4>個人形象網站</h4>
+          <p>做出自己的網站並免費上線，拿到一個能分享的網址。</p>
+        </div>
+        <div class="service-card">
+          <h4>報名表單＋試算表</h4>
+          <p>網頁表單送出後，資料會寫進 Google 試算表，並寄信通知你。</p>
+        </div>
+      </div>
+    </div>
+    <div class="course-stage">
+      <h3>讓 AI 幫你處理資料</h3>
+      <p>用手邊的表格、明細或文件練習整理資料。</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <h4>Excel 資料處理</h4>
+          <p>把多份 Excel 檔案合併、清理並算出報表，省下手動複製貼上的時間。</p>
+        </div>
+        <div class="service-card">
+          <h4>記帳與對帳小工具</h4>
+          <p>上傳明細就能自動分類、加總，數字對不上時會提醒你。</p>
+        </div>
+        <div class="service-card">
+          <h4>會議與文件整理</h4>
+          <p>把錄音或長文件交給 AI，自動整理出重點與待辦。</p>
+        </div>
+      </div>
+    </div>
+    <div class="course-stage">
+      <h3>每天自動跑的小幫手</h3>
+      <p>設定執行時間和通知條件，讓小工具自動運作。</p>
+      <div class="services-grid split-grid">
+        <div class="service-card">
+          <h4>每日股票報告</h4>
+          <p>收盤後自動整理行情與新聞，寄到你的信箱。</p>
+          <p><a href="/portfolio/up-down-stocks/">實際作品：台股盤後自動分析報告</a></p>
+        </div>
+        <div class="service-card">
+          <h4>每日信件整合電子報</h4>
+          <p>把一天收到的電子報和通知信，整理成一封摘要。</p>
+        </div>
+        <div class="service-card">
+          <h4>降價與新物件通知</h4>
+          <p>自動查看購物或租屋網站，找到符合條件的商品或物件就通知你。</p>
+          <p><a href="/portfolio/apple-detector/">實際作品：Apple 偵測器・591 撿便宜雷達</a></p>
+        </div>
+        <div class="service-card">
+          <h4>LINE 提醒推播</h4>
+          <p>用 LINE 官方帳號（Messaging API）把重要事項推播給自己或客戶。</p>
+        </div>
+      </div>
+    </div>
+    <p class="course-note">實際上課會依你的工作挑選案例，不用每個都做。</p>
   </section>
 
   <section class="section">
     <div class="section-head">
-      <h2>上課方式</h2>
+      <h2 id="format">上課方式</h2>
     </div>
     <div class="services-grid split-grid">
       <div class="service-card">
@@ -87,7 +144,7 @@ import { SITE } from '../consts';
 
   <section class="section">
     <div class="section-head">
-      <h2>常見問題</h2>
+      <h2 id="faq">常見問題</h2>
     </div>
     <div class="faq">
       <details>
@@ -114,3 +171,41 @@ import { SITE } from '../consts';
     </div>
   </section>
 </Base>
+
+<style>
+  .course-stage + .course-stage {
+    margin-top: 2rem;
+  }
+
+  .course-stage > p,
+  .course-note {
+    color: var(--text-muted);
+  }
+
+  .course-stage > p {
+    margin: 0.25rem 0 0.8rem;
+  }
+
+  .course-stage h4 {
+    margin-bottom: 0.4rem;
+  }
+
+  .course-stage .service-card p + p {
+    margin-top: 0.5rem;
+  }
+
+  .course-stage a {
+    text-decoration: underline;
+  }
+
+  .course-note {
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 640px) {
+    #outcomes {
+      scroll-margin-top: 7rem;
+    }
+  }
+</style>

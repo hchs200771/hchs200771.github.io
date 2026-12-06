@@ -1,0 +1,111 @@
+---
+import { getTagGroups, tagPath } from '../blog';
+
+interface Props {
+  current?: string;
+}
+
+const { current } = Astro.props;
+const groups = (await getTagGroups()).sort(
+  ([a, aPosts], [b, bPosts]) => bPosts.length - aPosts.length || a.localeCompare(b, 'zh-TW'),
+);
+---
+
+<aside class="tag-sidebar" aria-label="文章標籤">
+  <h2>文章標籤</h2>
+  <ul class="sidebar-tags">
+    {groups.map(([tag]) => (
+      <li>
+        <a class="tag" href={tagPath(tag)} aria-current={current === tag ? 'page' : undefined}>{tag}</a>
+      </li>
+    ))}
+  </ul>
+  <div class="sidebar-links">
+    {current && <a href="/blog/">← 所有文章</a>}
+    <a href="/blog/tags/">依主題瀏覽 →</a>
+  </div>
+</aside>
+
+<style>
+  .tag-sidebar {
+    min-width: 0;
+  }
+
+  .tag-sidebar h2 {
+    font-size: 1.125rem;
+  }
+
+  .sidebar-tags {
+    display: flex;
+    gap: 0.375rem;
+    list-style: none;
+    padding: 0.25rem;
+  }
+
+  .sidebar-tags .tag {
+    display: inline-block;
+    white-space: nowrap;
+    border-color: var(--border-strong);
+    font-family: inherit;
+    font-size: 0.875rem;
+    padding: 0.25rem 0.65rem;
+  }
+
+  .sidebar-tags [aria-current='page'] {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+    color: var(--teal-dim);
+    font-weight: 700;
+  }
+
+  .sidebar-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .sidebar-links a {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 960px) {
+    .tag-sidebar {
+      position: sticky;
+      top: 88px;
+      display: grid;
+      gap: 0.625rem;
+      padding: 1rem;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .sidebar-tags {
+      flex-wrap: wrap;
+      padding: 0;
+    }
+  }
+
+  @media (width < 960px) {
+    .tag-sidebar h2 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .sidebar-tags {
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .sidebar-links {
+      margin-top: 0.5rem;
+    }
+  }
+</style>
