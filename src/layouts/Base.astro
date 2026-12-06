@@ -48,7 +48,7 @@ const personLd = {
   description: SITE.authorDescription,
   knowsAbout: ['AI Coding', 'Claude Code', 'AI Agent', '電商網站開發', '技術 SEO', 'AEO', '網站資安', '後端開發'],
   image: new URL(SITE.authorImage, Astro.site).href,
-  jobTitle: 'AI Coding 教練・電商網站工程師',
+  jobTitle: 'AI Coding 教練・網站製作',
   url: new URL('/about/', Astro.site).href,
   sameAs: Object.values(SITE.social).filter(Boolean),
 };
@@ -60,7 +60,7 @@ const navItems = [
   { href: '/portfolio/', label: '作品集' },
   { href: '/blog/', label: '部落格' },
   { href: '/about/', label: '關於我' },
-  { href: '/contact/', label: '聯絡' },
+  { href: '/contact/', label: '聯絡我' },
 ];
 const currentPath = Astro.url.pathname;
 ---

@@ -4,13 +4,18 @@ import lineQr from './assets/line-qr.png';
 export const SITE = {
   title: 'Max',
   // 顯示在瀏覽器分頁與 OG 的網站名稱
-  name: 'Max | AI 教練 × 電商網站工程師',
+  name: 'Max | AI 教練 × 網站製作',
   description:
-    'AI Coding 課程、電商網站開發與技術 SEO。Max 教非工程師用 AI 打造自動化小幫手，也為品牌提供電商開發與網站資安服務。',
+    'AI Coding 課程與網站製作。Max 教非工程師用 AI 打造自動化小幫手，也為品牌製作形象網站與電商網站，處理金流串接、技術 SEO 與資安。',
   locale: 'zh-TW',
   author: 'Max',
-  authorDescription: '後端工程師出身的 AI Coding 教練，多年電商系統開發經驗，教一般人用 AI 打造自動化小幫手，也為品牌打造電商網站、處理技術 SEO 與資安。',
+  authorDescription: '後端工程師出身的 AI Coding 教練，多年電商系統開發經驗，教大家用 AI 打造自動化小幫手，也為品牌製作形象網站與電商網站、處理技術 SEO 與資安。',
   email: 'hchs200771@gmail.com',
+  // 表單後端（Google Apps Script，原始碼在 apps-script/forms.gs）
+  formEndpoint:
+    'https://script.google.com/macros/s/AKfycbwQBDml7d0yOAOTfItoykw1ktFi5UYb42rUv7OzYZ5vDW9O5y1vHSoa1lc0_j4NIX7_yA/exec',
+  // LINE 官方帳號 Basic ID，用來產生「預先填好訊息」的連結
+  lineBasicId: '@067apohv',
   // LINE 官方帳號 QR Code，桌機版顯示給訪客用手機掃
   lineQr,
   // 作者照片（結構化資料用的固定網址）
