@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import { getCollection } from 'astro:content';
+import SocialIcon from '../components/SocialIcon.astro';
 import { SITE } from '../consts';
 import { personId } from '../seo';
 import type { ShareImage } from '../og';
@@ -9,6 +10,7 @@ import '../styles/global.css';
 
 interface Props {
   title?: string;
+  bodyClass?: string;
   description?: string;
   image?: ShareImage;
   canonicalPath?: string;
@@ -25,6 +27,7 @@ interface Props {
 
 const {
   title,
+  bodyClass,
   description = SITE.description,
   image = SITE.ogImage,
   canonicalPath = Astro.url.pathname,
@@ -90,6 +93,12 @@ const navItems: NavItem[] = [
   { href: '/contact/', label: '聯絡我' },
 ];
 const currentPath = Astro.url.pathname;
+const footerSocialLinks = [
+  { name: 'github', label: 'GitHub' },
+  { name: 'facebook', label: 'Facebook' },
+  { name: 'instagram', label: 'Instagram' },
+  { name: 'line', label: 'LINE' },
+] as const;
 ---
 
 <!doctype html>
@@ -129,7 +138,7 @@ const currentPath = Astro.url.pathname;
     {extraLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />)}
     <ClientRouter />
   </head>
-  <body>
+  <body class={bodyClass}>
     <div class="read-progress" aria-hidden="true" transition:persist></div>
     <header class="site-header">
       <nav class="container">
@@ -173,10 +182,14 @@ const currentPath = Astro.url.pathname;
       <div class="container footer-inner">
         <p>© {new Date().getFullYear()} {SITE.author}</p>
         <div class="footer-links">
-          <a href={SITE.social.github} target="_blank" rel="noopener">GitHub</a>
-          <a href={SITE.social.facebook} target="_blank" rel="noopener">Facebook</a>
-          <a href={SITE.social.instagram} target="_blank" rel="noopener">Instagram</a>
-          {SITE.social.line && <a href={SITE.social.line} target="_blank" rel="noopener">LINE</a>}
+          {footerSocialLinks.map(({ name, label }) => {
+            const href = SITE.social[name];
+            return href && (
+              <a href={href} target="_blank" rel="noopener" aria-label={label}>
+                <SocialIcon name={name} />
+              </a>
+            );
+          })}
         </div>
       </div>
     </footer>

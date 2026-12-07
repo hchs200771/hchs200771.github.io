@@ -73,23 +73,18 @@ const groups = [
     column-gap: 0.5rem;
     align-items: center;
     padding: 0.6rem 0.75rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-border, var(--border));
     border-radius: 10px;
-    background: var(--bg);
-    transition:
-      border-color 0.3s,
-      background 0.3s,
-      box-shadow 0.3s;
+    background: var(--card-tint, var(--bg));
   }
 
   .pl-stage.active {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    outline: 2px solid var(--accent-dim);
   }
 
   .pl-stage.done .pl-badge {
-    background: #16a34a;
+    background: var(--teal);
+    color: var(--bg-soft);
   }
 
   .pl-badge {
@@ -100,7 +95,7 @@ const groups = [
     display: grid;
     place-items: center;
     background: var(--accent);
-    color: #fff;
+    color: var(--text);
     font-size: 0.8rem;
     font-weight: 700;
     transition: background 0.3s;
@@ -162,15 +157,14 @@ const groups = [
     font-size: 0.78rem;
     line-height: 1.35;
     padding: 0.4rem 0.55rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-border, var(--border));
     border-radius: 8px;
-    background: var(--bg);
+    background: var(--card-tint, var(--bg));
     color: var(--text-muted);
     animation: pl-pop 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     transition:
       border-color 0.25s,
-      color 0.25s,
-      background 0.25s;
+      color 0.25s;
   }
 
   .pl-group .bar {
@@ -179,19 +173,17 @@ const groups = [
     bottom: 0;
     height: 3px;
     width: 0;
-    background: var(--accent);
+    background: var(--accent-dim);
   }
 
   .pl-group.running {
-    border-color: var(--accent);
+    border-color: var(--accent-dim);
     color: var(--text);
-    background: var(--accent-soft);
   }
 
   .pl-group.done {
-    border-color: #86efac;
-    color: #166534;
-    background: #f0fdf4;
+    border-color: var(--teal-dim);
+    color: var(--teal-dim);
   }
 
   .pl-group.done .bar {
@@ -207,10 +199,12 @@ const groups = [
   }
 
   .pl-group.merged {
-    opacity: 0.35;
+    border-color: var(--card-border, var(--border));
+    color: var(--text-muted);
     transform: scale(0.96);
     transition:
-      opacity 0.5s,
+      border-color 0.5s,
+      color 0.5s,
       transform 0.5s;
   }
 

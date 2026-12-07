@@ -44,6 +44,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - 刪除或合併文章時，在 `astro.config.mjs` 的 `redirects` 把舊網址導向新文章。
 
 ### 無障礙（Lighthouse 必須 100）
+- 左右並排的卡片（一行 2 或 3 張）要用不同的淡底色（`--tint-*` 變數）區分，不要全部同色。
 - 文字對比至少 4.5:1。顏色只用 `global.css` 的 CSS 變數，新增顏色前先算對比。主按鈕是深色字配品牌橘底。
 - 內文連結要有底線，不能只靠顏色區分。
 - 標題層級不跳號（H1 → H2 → H3）。`PortfolioCard` 直接接在 H1 下時用 `headingLevel={2}`。

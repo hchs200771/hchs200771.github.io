@@ -1,7 +1,14 @@
 ---
 import { Image } from 'astro:assets';
+import SocialIcon from '../components/SocialIcon.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../consts';
+
+const socialLinks = [
+  { name: 'facebook', label: 'Facebook' },
+  { name: 'instagram', label: 'Instagram' },
+  { name: 'github', label: 'GitHub' },
+] as const;
 ---
 
 <Base
@@ -23,7 +30,7 @@ import { SITE } from '../consts';
             <Image class="line-qr" src={SITE.lineQr} alt="LINE 官方帳號 QR Code，用手機掃描加好友" width={160} height={160} format="webp" quality="max" loading="lazy" />
           )}
           <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">
-            加入好友
+            點擊加入 LINE 好友
           </a>
         </div>
       )
@@ -32,23 +39,76 @@ import { SITE } from '../consts';
     <div class="contact-card">
       <h2>Email</h2>
       <p>正式的合作邀約或詳細需求，歡迎寄信給我。</p>
-      <a class="btn" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a class="contact-email" href={`mailto:${SITE.email}`}>
+        <SocialIcon name="email" size={56} />
+        <span>{SITE.email}</span>
+      </a>
     </div>
 
     <div class="contact-card">
       <h2>社群媒體</h2>
       <p>想先認識我是誰，可以從這裡開始。</p>
-      <div class="tag-row">
-        <a class="btn" href={SITE.social.facebook} target="_blank" rel="noopener"
-          >Facebook</a
-        >
-        <a class="btn" href={SITE.social.instagram} target="_blank" rel="noopener"
-          >Instagram</a
-        >
-        <a class="btn" href={SITE.social.github} target="_blank" rel="noopener"
-          >GitHub</a
-        >
+      <div class="contact-social">
+        {socialLinks.map(({ name, label }) => (
+          <a class:list={['contact-social-link', name]} href={SITE.social[name]} target="_blank" rel="noopener">
+            <SocialIcon name={name} size={32} />
+            <span>{label}</span>
+          </a>
+        ))}
       </div>
     </div>
   </div>
 </Base>
+
+<style>
+  .contact-email {
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-social {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
+  .contact-social-link {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.35rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.65rem 0;
+    border-radius: var(--radius);
+    color: var(--text);
+    font-size: 0.82rem;
+    text-underline-offset: 0.2em;
+  }
+
+  .contact-social-link:is(:hover, :focus-visible) {
+    background: var(--bg-soft);
+    text-decoration: underline;
+  }
+
+  .facebook :global(svg) {
+    color: var(--brand-facebook);
+  }
+
+  .instagram :global(svg) {
+    color: var(--brand-instagram);
+  }
+
+  .github :global(svg) {
+    color: var(--brand-github);
+  }
+</style>
