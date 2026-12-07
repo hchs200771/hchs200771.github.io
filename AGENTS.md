@@ -39,6 +39,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - 分享圖：文章在建置時自動產生 1200×630（`src/pages/og/[slug].png.ts`），作品頁用作品截圖；`og:image` 附寬高。
 - 結構化資料：全站 Person 用固定 `@id`（含 knowsAbout、照片 `/images/max.jpg`），文章 BlogPosting＋BreadcrumbList，關於頁 ProfilePage，首頁 WebSite。
 - `llms.txt`、`llms-full.txt`、單篇 `/blog/<slug>.md`、RSS、sitemap 都自動產生，不手寫。
+- 部署後 workflow 會用 IndexNow 通知 Bing 有改動的網址（`scripts/indexnow.mjs`）；Google 不支援 IndexNow，靠 sitemap 的 lastmod。
 - 圖片放 `src/assets/`，用 `astro:assets` 輸出 WebP 並標寬高；首屏主圖 eager＋`fetchpriority="high"`，其餘 lazy。
 - 刪除或合併文章時，在 `astro.config.mjs` 的 `redirects` 把舊網址導向新文章。
 

@@ -30,3 +30,31 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: deploy
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wait for the IndexNow key on GitHub Pages
+        run: |
+          key_url=$(node scripts/indexnow.mjs --key-location)
+          for attempt in {1..7}; do
+            if curl --fail --silent --max-time 4 --output /dev/null "$key_url"; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 7 ]; then
+              sleep 5
+            fi
+          done
+          echo '::warning::IndexNow key file is not yet reachable. Continuing with submission.'
+      - name: Submit changed URLs to IndexNow
+        run: node scripts/indexnow.mjs "${{ github.event.before }}" "${{ github.sha }}"

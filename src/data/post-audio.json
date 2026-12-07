@@ -1,4 +1,12 @@
 {
+  "cloudflare-domain-github-pages": {
+    "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/cloudflare-domain-github-pages.mp3",
+    "durationSec": 1055,
+    "bytes": 6329808,
+    "hash": "9bb38fea8cd72a817f5b2e2ac2fcb9d011402ebbaf75e5f377a7f7c9810c1e37",
+    "voice": "zh-TW-HsiaoChenNeural",
+    "generatedAt": "2026-12-07T16:29:20.718Z"
+  },
   "github-cli-intro": {
     "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/github-cli-intro.mp3",
     "durationSec": 160,
@@ -6,5 +14,13 @@
     "hash": "6deeb392e507c580e5cb0f993d5a0b39b1f8da3c01065b4e624c3636e1d45be8",
     "voice": "zh-TW-HsiaoChenNeural",
     "generatedAt": "2026-12-05T11:32:32.325Z"
+  },
+  "where-to-buy-domain": {
+    "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/where-to-buy-domain.mp3",
+    "durationSec": 557,
+    "bytes": 3340512,
+    "hash": "2649a3e31e37a737abb8a50a761f73738d06ab11dd882c2424cf92f05bd4831c",
+    "voice": "zh-TW-HsiaoChenNeural",
+    "generatedAt": "2026-12-07T16:32:21.083Z"
   }
 }

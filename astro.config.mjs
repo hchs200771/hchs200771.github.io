@@ -7,7 +7,6 @@ import mdx from '@astrojs/mdx';
 /** @type {URL} */
 let buildDir;
 
-// TODO: 買好網域後，把 site 換成你的正式網址（sitemap 與 canonical 都依賴它）
 export default defineConfig({
   site: 'https://maxdoit.com',
   // 舊的健檢文章已併入 SEO／AEO 健檢表，舊網址導向新文章
