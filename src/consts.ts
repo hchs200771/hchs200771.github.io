@@ -11,6 +11,7 @@ export const SITE = {
   author: 'Max',
   authorDescription: '後端工程師出身的 AI Coding 教練，多年電商系統開發經驗，教大家用 AI 打造自動化小幫手，也為品牌製作形象網站與電商網站、處理技術 SEO 與資安。',
   email: 'hchs200771@gmail.com',
+  ga4Id: 'G-XQ2DBTLCMW',
   // 表單後端（Google Apps Script，原始碼在 apps-script/forms.gs）
   formEndpoint:
     'https://script.google.com/macros/s/AKfycbwQBDml7d0yOAOTfItoykw1ktFi5UYb42rUv7OzYZ5vDW9O5y1vHSoa1lc0_j4NIX7_yA/exec',

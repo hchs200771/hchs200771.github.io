@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import { getCollection } from 'astro:content';
 import SocialIcon from '../components/SocialIcon.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import { SITE } from '../consts';
 import { personId } from '../seo';
 import type { ShareImage } from '../og';
@@ -140,7 +141,7 @@ const footerSocialLinks = [
   </head>
   <body class={bodyClass}>
     <div class="read-progress" aria-hidden="true" transition:persist></div>
-    <header class="site-header">
+    <header class="site-header" data-track-location={SITE.ga4Id ? 'header' : undefined}>
       <nav class="container">
         <a href="/" class="logo">{SITE.title}<span class="logo-dot">.</span></a>
         <ul class="nav-links">
@@ -178,9 +179,13 @@ const footerSocialLinks = [
       <slot />
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" data-track-location={SITE.ga4Id ? 'footer' : undefined}>
       <div class="container footer-inner">
         <p>© {new Date().getFullYear()} {SITE.author}</p>
+        <div class="footer-policy">
+          <a href="/privacy/">隱私權政策</a>
+          {SITE.ga4Id && <button type="button" data-cookie-settings aria-controls="consent-banner">Cookie 設定</button>}
+        </div>
         <div class="footer-links">
           {footerSocialLinks.map(({ name, label }) => {
             const href = SITE.social[name];
@@ -193,6 +198,7 @@ const footerSocialLinks = [
         </div>
       </div>
     </footer>
+    {SITE.ga4Id && <ConsentBanner />}
 
     <script>
       // 全站動態：捲動進場、文章閱讀進度條。

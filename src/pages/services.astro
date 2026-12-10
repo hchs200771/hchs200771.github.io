@@ -14,7 +14,7 @@ const projects = (
   bodyClass="theme-services"
   description="網站製作、電商網站架設、金流串接、技術 SEO 與資安健檢。後端工程師直接開發，網站和原始碼都歸你，架構正確、上線後好維護。"
 >
-  <section class="hero">
+  <section class="hero" data-track-location={SITE.ga4Id ? 'hero' : undefined}>
     <p class="kicker">網站製作・電商網站架設</p>
     <h1>你要的不只是網站，<br /><span>是能幫你賺錢的系統。</span></h1>
     <p class="lede">
@@ -141,7 +141,7 @@ const projects = (
     </div>
   </section>
 
-  <section class="cta-band">
+  <section class="cta-band" data-track-location={SITE.ga4Id ? 'cta' : undefined}>
     <h2>聊聊你的網站需求</h2>
     <p>加 LINE 簡單說明狀況，我會先幫你評估適合的做法。</p>
     <div class="cta-row">

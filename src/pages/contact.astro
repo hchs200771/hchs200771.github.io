@@ -20,7 +20,7 @@ const socialLinks = [
     <p>不管是接案合作、AI Coding 問題，還是單純想聊聊，都歡迎找我。</p>
   </div>
 
-  <div class="contact-grid">
+  <div class="contact-grid" data-track-location={SITE.ga4Id ? 'contact' : undefined}>
     {
       SITE.social.line && (
         <div class="contact-card">

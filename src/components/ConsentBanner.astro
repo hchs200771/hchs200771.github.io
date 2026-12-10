@@ -1,0 +1,199 @@
+---
+import { SITE } from '../consts';
+
+const { ga4Id, social } = SITE;
+---
+
+<div id="consent-banner" role="region" aria-label="Cookie 同意" hidden transition:persist="consent-banner">
+  <div class="container consent-inner">
+    <p>這個網站使用 Google Analytics 了解哪些文章對讀者有幫助，資料不會用來辨識你個人。詳情見<a href="/privacy/">〈隱私權政策〉</a>。</p>
+    <div class="consent-actions">
+      <button type="button" class="btn primary" data-analytics-consent="granted">同意</button>
+      <button type="button" class="btn" data-analytics-consent="denied">不同意</button>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ ga4Id, social }}>
+  const banner = document.getElementById('consent-banner');
+  const storageKey = 'consent-analytics';
+  const disableKey = `ga-disable-${ga4Id}`;
+  const socialNetworks = ['facebook', 'instagram', 'github'];
+  let consent;
+  let lastPage;
+  let settingsButton;
+  let tagStarted = false;
+
+  try {
+    consent = localStorage.getItem(storageKey);
+  } catch {
+    // 儲存空間受限時，仍可在目前瀏覽期間選擇。
+  }
+
+  function pageWithoutHash() {
+    const url = new URL(location.href);
+    url.hash = '';
+    return url.href;
+  }
+
+  function trackPage() {
+    const page = pageWithoutHash();
+    if (page === lastPage) return;
+    if (consent !== 'granted' || !window.gtag) {
+      lastPage = undefined;
+      return;
+    }
+    lastPage = page;
+    window.gtag('event', 'page_view', { page_location: location.href, page_title: document.title });
+  }
+
+  function enableAnalytics() {
+    window[disableKey] = false;
+    if (tagStarted) {
+      window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      trackPage();
+      return;
+    }
+
+    tagStarted = true;
+    lastPage = pageWithoutHash();
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'granted',
+    });
+    window.gtag('js', new Date());
+    window.gtag('config', ga4Id, {
+      // 首頁面由 config 記錄。換頁由 astro:page-load 記錄，GA4 須關閉瀏覽記錄追蹤。
+      send_page_view: true,
+      allow_google_signals: false,
+    });
+
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`;
+    // ClientRouter 會重新執行未標記的動態指令碼，即使它在保留的提示條內。
+    tag.dataset.astroExec = '';
+    banner.append(tag);
+  }
+
+  function deleteAnalyticsCookies() {
+    const names = document.cookie.split(';').map((cookie) => cookie.trim().split('=')[0]);
+    const domainParts = location.hostname.split('.');
+    for (const name of names.filter((name) => name.startsWith('_ga'))) {
+      const expired = `${name}=; Max-Age=0; Path=/`;
+      document.cookie = expired;
+      for (let i = 0; i < domainParts.length - 1; i++) {
+        document.cookie = `${expired}; Domain=${domainParts.slice(i).join('.')}`;
+      }
+    }
+  }
+
+  function chooseConsent(choice) {
+    const previous = consent;
+    consent = choice;
+    try {
+      localStorage.setItem(storageKey, choice);
+    } catch {
+      // 仍以記憶體中的選擇為準。
+    }
+
+    banner.hidden = true;
+    settingsButton?.focus();
+    settingsButton = undefined;
+    if (choice === 'granted' && previous !== 'granted') {
+      enableAnalytics();
+    } else if (choice === 'denied') {
+      window[disableKey] = true;
+      if (tagStarted) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      deleteAnalyticsCookies();
+    }
+  }
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest('button');
+    if (button?.hasAttribute('data-cookie-settings')) {
+      settingsButton = button;
+      banner.hidden = false;
+      banner.querySelector('button').focus();
+      return;
+    }
+    if (button && banner.contains(button) && button.dataset.analyticsConsent) {
+      chooseConsent(button.dataset.analyticsConsent);
+      return;
+    }
+
+    if (consent !== 'granted' || !window.gtag) return;
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    const link_location = link.closest('[data-track-location]')?.dataset.trackLocation || 'page';
+    if (href === social.line) {
+      window.gtag('event', 'contact_line', { link_location });
+    } else if (link.protocol === 'mailto:') {
+      window.gtag('event', 'contact_email', { link_location });
+    } else {
+      const network = socialNetworks.find((name) => href === social[name]);
+      if (network) window.gtag('event', 'social_click', { network });
+    }
+  });
+
+  document.addEventListener('astro:page-load', trackPage);
+  if (consent === 'granted') enableAnalytics();
+  else if (consent !== 'denied') banner.hidden = false;
+</script>
+
+<style>
+  #consent-banner {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    background: var(--bg-soft);
+    color: var(--text);
+    border-top: 1px solid var(--border-strong);
+    padding: 0.65rem 0 max(0.65rem, env(safe-area-inset-bottom));
+  }
+
+  .consent-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .consent-inner a {
+    white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .consent-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+
+  .consent-actions button {
+    min-width: 44px;
+    min-height: 44px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .consent-actions button:not(.primary) {
+    border-color: var(--text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .consent-inner {
+      padding-inline: 1rem;
+    }
+  }
+</style>

@@ -728,6 +728,28 @@ main.container {
   gap: 0.25rem;
 }
 
+.footer-policy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-policy :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer-policy button {
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
 .footer-links a {
   display: grid;
   place-items: center;

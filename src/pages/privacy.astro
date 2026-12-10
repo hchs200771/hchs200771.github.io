@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../consts';
+---
+
+<Base title="隱私權政策" description="了解本站在你同意後會收集哪些網站分析資料、如何使用，以及如何更改 Cookie 設定。">
+  <div class="prose">
+    <h1>隱私權政策</h1>
+    <p class="meta">最後更新日期：<time datetime="2026-12-09">2026 年 12 月 9 日</time></p>
+
+    <h2>網站會收集哪些資料？</h2>
+    <p>
+      在你同意後，本站會透過 Google Analytics 4 收集你瀏覽的頁面、來源網站、裝置與瀏覽器類型、大略地區，以及點擊聯絡按鈕等使用行為。網站分析不收集姓名、Email 等可辨識個人的資料。
+    </p>
+
+    <h2>收集資料的用途</h2>
+    <p>本站使用這些資料了解哪些內容對讀者有幫助，並改善網站。</p>
+
+    <h2>如何更改 Cookie 設定？</h2>
+    <p>即使不同意，你仍可正常使用網站。你可以隨時透過頁尾的「Cookie 設定」更改選擇。</p>
+
+    <h2>Google 如何處理資料？</h2>
+    <p>詳情請參閱 <a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW">Google 如何運用來自採用 Google 服務的網站和應用程式的資訊</a>。</p>
+
+    <h2>聯絡方式</h2>
+    <p>如對隱私權政策有疑問，歡迎來信 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>。</p>
+  </div>
+</Base>

@@ -30,6 +30,7 @@ export function header(site: URL) {
     '',
     `- [關於我](${absolute('/about/', site)})：技術背景與服務項目`,
     `- [聯絡](${absolute('/contact/', site)})：LINE 官方帳號、Email 與社群媒體連結`,
+    `- [隱私權政策](${absolute('/privacy/', site)})：網站分析資料與 Cookie 選擇`,
     `- [RSS](${absolute('/rss.xml', site)})：部落格文章訂閱`,
     `- [${podcastTitle}](${absolute(podcastPath, site)})：Podcast RSS 訂閱`,
     `- [完整內容](${absolute('/llms-full.txt', site)})：所有文章與作品的全文，適合一次讀取`,

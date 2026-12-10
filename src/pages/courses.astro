@@ -7,7 +7,7 @@ import { SITE } from '../consts';
   title="AI 課程"
   description="給非工程師的 AI 實作課。不用會寫程式，從安裝 Claude 開始，做出每天自動幫你做事的 AI 小幫手。"
 >
-  <section class="hero">
+  <section class="hero" data-track-location={SITE.ga4Id ? 'hero' : undefined}>
     <p class="kicker">AI 實作課</p>
     <h1>不用會寫程式，<br />講一次，AI 每天自己跑。</h1>
     <p class="lede">
@@ -162,7 +162,7 @@ import { SITE } from '../consts';
     </div>
   </section>
 
-  <section class="cta-band">
+  <section class="cta-band" data-track-location={SITE.ga4Id ? 'cta' : undefined}>
     <h2>想知道下一次開課？</h2>
     <p>加 LINE 詢問課程，或告訴我你想用 AI 解決什麼問題。</p>
     <div class="cta-row">

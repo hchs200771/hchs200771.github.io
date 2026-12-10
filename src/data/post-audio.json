@@ -7,6 +7,14 @@
     "voice": "zh-TW-HsiaoChenNeural",
     "generatedAt": "2026-12-07T16:29:20.718Z"
   },
+  "ga4-setup": {
+    "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/ga4-setup.mp3",
+    "durationSec": 576,
+    "bytes": 3457296,
+    "hash": "f3cd027ae3f94b8c0cdddce0cea15802e573bb343e7670b7d021c3dede5d3a64",
+    "voice": "zh-TW-HsiaoChenNeural",
+    "generatedAt": "2026-12-10T14:19:38.639Z"
+  },
   "github-cli-intro": {
     "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/github-cli-intro.mp3",
     "durationSec": 160,
