@@ -2,12 +2,15 @@
 title: 網域要在哪裡買？6 家 .com 價格比較
 description: 同一個 .com 網域，五家註冊商的續約價從 US$11 到 NT$880 不等。比較 Cloudflare、Namecheap、GoDaddy、HiNet、捕夢網的首年價、續約價、隱私保護與中文客服，附官網價格截圖。
 pubDate: 2026-12-07
-updatedDate: 2026-12-09
+updatedDate: 2026-12-10
+cover: /images/where-to-buy-domain-cover.webp
 tags: [Cloudflare, 網站經營]
 draft: false
 ---
 
 **買網域最該看的不是第一年價格，而是續約價：第二年起每年都要付。以 .com 來說，Cloudflare 每年 US$11.17、首年和續約同價，是這次比較中最便宜的；台灣的捕夢網、HiNet 貴一些，但有中文電話客服，也能買 .tw 網域。**
+
+![網域要在哪裡買？一位女士在桌前用筆電搜尋網域名稱，桌上有三張價格標籤：Cloudflare US$11.17、Namecheap 續約 US$19.98、HiNet NT$880](/images/where-to-buy-domain-cover.webp)
 
 這個網站的網域 `maxdoit.com` 是在 Cloudflare 買的。這篇整理我選 Cloudflare 的原因，也把台灣常用的 HiNet、捕夢網一起放進來比較。價格都是 2026 年 12 月 7 日在各家官網查到的 .com 牌價，每張價格都附上官網截圖。
 
