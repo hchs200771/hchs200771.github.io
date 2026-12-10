@@ -31,7 +31,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
   - 標籤沿用既有標籤，延伸閱讀依共同標籤自動產生。
   - 預估閱讀時間由建置自動計算。
   - 新增或實質修改文章後，執行 `npm run audio -- --slug <slug>` 產生語音版（需本機 edge-tts、codex、gh 登入），review `audio/scripts/<slug>.txt` 後 commit `src/data/post-audio.json` 與稿子。
-- 文案用繁體中文、全形標點；中英文之間留半形空格。
+- 文案用繁體中文、全形標點；中英文之間留半形空格。要計算或比較的數字（價格、百分比、倍數、天數）與 10 以上的數字用阿拉伯數字；10 以下不涉及計算的、步驟序數「第一步」、成語可用國字（細則見 `blog-post` skill）。
 
 ### SEO／AEO 技術要求
 `src/content/blog/seo-aeo-checklist.md` 的 43 項健檢表，本站適用的項目必須全部通過。重點：
