@@ -1,11 +1,15 @@
 ---
-import { formatDate, postPath, readingMinutes, tagPath, type Post } from '../blog';
+import { formatDate, postPath, postPathEn, readingMinutes, tagPath, tagPathEn, type AnyPost } from '../blog';
+import type { Lang } from '../i18n';
 
 interface Props {
-  posts: Post[];
+  posts: AnyPost[];
+  lang?: Lang;
 }
 
-const { posts } = Astro.props;
+const { posts, lang = 'zh' } = Astro.props;
+const toPost = lang === 'en' ? postPathEn : postPath;
+const toTag = lang === 'en' ? tagPathEn : tagPath;
 ---
 
 <ul class="post-list">
@@ -13,13 +17,13 @@ const { posts } = Astro.props;
     <li class="post-item">
       <p class="meta">
         <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-        {' · '}閱讀約 {readingMinutes(post.body ?? '')} 分鐘
+        {' · '}{lang === 'en' ? `${readingMinutes(post.body ?? '')} min read` : `閱讀約 ${readingMinutes(post.body ?? '')} 分鐘`}
       </p>
-      <h2><a href={postPath(post.id)}>{post.data.title}</a></h2>
+      <h2><a href={toPost(post.id)}>{post.data.title}</a></h2>
       <p>{post.data.description}</p>
       {post.data.tags.length > 0 && (
         <div class="tag-row">
-          {post.data.tags.map((tag) => <a class="tag" href={tagPath(tag)}>{tag}</a>)}
+          {post.data.tags.map((tag) => <a class="tag" href={toTag(tag)}>{tag}</a>)}
         </div>
       )}
     </li>

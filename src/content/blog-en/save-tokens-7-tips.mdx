@@ -1,0 +1,124 @@
+---
+title: "7 Ways to Save Tokens You Need to Know: Stop Waiting for the Five-Hour Reset"
+description: Building with Claude Code or Codex and burning through quota? Learn how to save tokens with shorter output, prompt cache, files, and subagents.
+pubDate: 2026-09-30
+updatedDate: 2026-12-02
+tags: [Claude Code, Token, Vibe Coding, Developer Tools]
+---
+
+**To make Claude Code or Codex use fewer tokens, you have to work on the whole workflow. I shorten output, reuse the cache, and manage context with files and subagents.**
+
+import CacheCostDemo from '../../components/demo/CacheCostDemo.astro';
+
+Does your AI agent also keep getting stuck "waiting for the five-hour reset"? Building with Claude Code or Codex, the bill explodes, the quota runs out and you wait for the cooldown to end — and the AI seems to get dumber the longer you chat.
+
+Token management is not just a prompting problem; it is a **system architecture** problem. Do these seven things and you can save a substantial number of tokens.
+
+## 1. Beware the "Verbosity Compound Interest"
+
+Output tokens cost roughly 5 times as much per token as input. Worse, **this turn's output becomes part of the input for every later turn**.
+
+One extra sentence of small talk, and the next ten turns all pay for it.
+
+**What to do**: add concise-output rules to your config file — no small talk, no restating what was done, no reprinting code that did not change.
+
+## 2. Use Disk as Memory, Not Context as Memory
+
+Change your workflow to this:
+
+```text
+Plan → 寫入 task.md → /clear → 照 task.md 實作 → 驗證 → Commit → /clear
+```
+
+Leave progress-keeping to Git and the filesystem, and the context can keep the highest possible signal-to-noise ratio.
+
+## 3. What Does /compact Actually Do? How Is It Different from /clear?
+
+First, how the cache works. The API is stateless, so on every turn Claude Code sends the whole package: "system prompt + tools + the entire conversation." Anthropic compares token by token from the first one; the leading portion that is completely identical hits the cache (reads cost only 0.1x), and from the first differing token onward, everything is recomputed at full price.
+
+So with each new turn, the earlier content all hits the cache and only the newly added part pays full price. That is why multi-turn agent conversations are affordable at all.
+
+**/compact does three things:**
+
+1. It makes one extra API call, sending the whole conversation to the model to write a summary — that call has to read the entire context, and that is the main cost
+2. It deletes the conversation history and replaces it with that summary
+3. The system prompt + tools portion is untouched, so it still hits the cache next turn; the summary is new content, and after paying the write fee once, it hits the cache too
+
+**/clear does only one thing:** it deletes the conversation history.
+
+So as far as the cache is concerned, `/compact` and `/clear` cost the same: "the conversation part starts over, the prefix part stays as is." There is only one difference: compact pays one extra summarization fee in exchange for not losing the thread of the task. **Which one to choose depends on "do I still need the earlier context," not on the cache.**
+
+- Halfway through a task and the context is nearly full → use `/compact`, with an instruction, e.g. `/compact keep the conclusions about X`
+- Task finished and you are starting something unrelated → use `/clear`
+- Do not keep switching models within the same session: the cache is tied to the model, and every switch means paying for the full prefix again
+
+## 4. Divide Work by the Nature of the Task, Not by "Thinking vs. Doing"
+
+I built a [Taiwan stock after-hours report tool](/en/portfolio/up-down-stocks/), and its workflow has two kinds of tasks:
+
+- Classifying 100 stocks by the day's themes — requires judgment and trade-offs
+- Fetching news summaries for each stock from the web — follows a fixed procedure
+
+At first I threw everything at Haiku (the entry-level model) to save money, and the classification quality collapsed — it could not recognize new themes at all. But the news-fetching part was completely fine.
+
+- **Work that needs judgment, classification, and trade-offs**: use a strong model
+- **Fetching data and running fixed procedures**: use a light model, dispatched to a subagent in an isolated environment
+
+The ideal division of labor is: the strong model writes `SPEC.md`, the light model implements to the SPEC, and the main conversation only receives conclusions. For how this project actually divides the work, see [Breaking Down the Taiwan Stock After-Hours Report](/en/blog/up-down-stocks-engineering/).
+
+## 5. CLAUDE.md Should Be Lazy-Loaded
+
+Always-on config does get a cache discount, but it eats context space, triggers compaction earlier, and dilutes the model's attention.
+
+- Keep the main file under 1,000 tokens
+- Split detailed rules into Skills: only the description stays resident, and the content loads on demand
+- `.claude/rules/*.md` files need a `paths:` field so they load only when matching files are touched — I have one myself where I forgot to add it, and it loads pointlessly in every session
+
+## 6. The Cache Is a 12.5x Difference, So Ask Questions Back to Back
+
+Anthropic's prompt cache charges only 0.1x on a hit, while a miss costs 1.25x to write — **a 12.5x difference**.
+
+The cache lives for 5 minutes by default, and each hit resets the countdown (the API also offers a 1-hour option, where writes cost 2x; which one applies depends on your tool and plan). In a continuous back-and-forth, each turn pays only for the new part; come back after the cache has expired, and that turn has to pay for the entire context all over again.
+
+The little tool below lets you switch between the two scenarios and see how much a 10-turn conversation costs in each:
+
+<CacheCostDemo />
+
+- **Batch your questions instead of asking one at a time**: three small questions across three turns means three outputs plus three incremental inputs; combined into one turn, you pay once
+- **Think it through before sending, instead of asking as you think**: in the 10 minutes you spend thinking, the cache has long since expired
+
+## 7. Before You Leave, Decide Who Remembers for You
+
+Before stopping, ask yourself one question — "do I still need this context?" — and pick one of three:
+
+1. **No** → `/clear`. The cache will expire anyway; there is nothing to mourn
+2. **Yes, and I know what the key points are** → write the conclusions into `task.md` yourself, then `/clear`. When you return, restart from `task.md` — this is the cheapest option
+3. **Yes, but the context is messy and I cannot be bothered to tidy it** → use `/compact` with an instruction and let the model summarize for you. Pay one summarization fee in exchange for not doing it yourself
+
+## Frequently Asked Questions
+
+### Should I use /compact or /clear?
+
+It depends on whether you still need the earlier context. Halfway through a task with the context nearly full, use `/compact` and say what to keep; when a task is done and you are starting something unrelated, use `/clear`. For the prompt cache the two cost about the same — `/compact` just adds the one-time fee for writing the summary.
+
+### Why does the AI seem to get dumber the longer the conversation goes?
+
+The longer the conversation, the more content unrelated to the task at hand sits in the context, diluting the model's attention and triggering automatic summarization earlier. Writing progress into `task.md` and then running `/clear`, so the new conversation carries only the necessary information, is usually more accurate — and cheaper — than pushing through one long conversation.
+
+### Is switching everything to the cheapest model the most economical option?
+
+Not necessarily. Handing work that needs judgment, classification, and trade-offs to a cheap model drops quality, and redoing it costs more. My approach: light models for fetching data and running fixed procedures, strong models for work that requires judgment.
+
+### How long before the prompt cache expires?
+
+Anthropic's prompt cache lasts about 5 minutes by default, with each hit resetting the countdown; the API also offers a 1-hour option. So ask questions about the same task back to back — if you stop for too long and come back, the entire context has to be paid for again.
+
+## Conclusion
+
+Writing `task.md` yourself is a "hard-disk cache"; `/compact` is "asking the model to make a cache for you." The former is free but takes effort; the latter costs money but saves effort.
+
+The most expensive option is the fourth one: **doing nothing, and letting a huge context sit there until it expires.**
+
+> Context is a scratch space, not a hard disk.
+
+How do you usually save tokens? Feel free to share via the [contact page](/en/contact/).

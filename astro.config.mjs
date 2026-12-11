@@ -13,6 +13,8 @@ export default defineConfig({
   redirects: {
     '/blog/seo-aeo-for-personal-site/': '/blog/seo-aeo-checklist/',
     '/blog/seo-aeo-second-audit/': '/blog/seo-aeo-checklist/',
+    '/en/blog/seo-aeo-for-personal-site/': '/en/blog/seo-aeo-checklist/',
+    '/en/blog/seo-aeo-second-audit/': '/en/blog/seo-aeo-checklist/',
   },
   integrations: [
     {
@@ -25,9 +27,10 @@ export default defineConfig({
             const url = new URL(file, dir);
             const html = await readFile(url, 'utf8');
             if (!html.includes('type="checkbox"')) continue;
+            const en = file.startsWith('en/');
             const labeled = html
-              .replace(/<input type="checkbox" checked disabled>/g, '<input type="checkbox" checked disabled aria-label="已完成的檢查項目">')
-              .replace(/<input type="checkbox" disabled>/g, '<input type="checkbox" disabled aria-label="待檢查項目">');
+              .replace(/<input type="checkbox" checked disabled>/g, `<input type="checkbox" checked disabled aria-label="${en ? 'Completed check item' : '已完成的檢查項目'}">`)
+              .replace(/<input type="checkbox" disabled>/g, `<input type="checkbox" disabled aria-label="${en ? 'Pending check item' : '待檢查項目'}">`);
             if (labeled !== html) await writeFile(url, labeled);
           }
         },
@@ -43,7 +46,7 @@ export default defineConfig({
       filter: (url) => !/^\/404(?:\.html|\/)?$/.test(new URL(url).pathname),
       async serialize(item) {
         const { pathname } = new URL(item.url);
-        if (!/^\/blog\/.+\/$/.test(pathname)) return item;
+        if (!/^\/(en\/)?blog\/.+\/$/.test(pathname)) return item;
 
         // 文章頁使用文章日期，標籤頁使用該標籤下最新的文章日期。
         const html = await readFile(new URL(`.${pathname}index.html`, buildDir), 'utf8');

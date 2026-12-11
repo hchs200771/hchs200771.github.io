@@ -1250,3 +1250,12 @@ main.container {
 .section h2[id] {
   scroll-margin-top: 5rem;
 }
+
+/* 語言切換器 */
+.nav-links .lang-switch {
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}

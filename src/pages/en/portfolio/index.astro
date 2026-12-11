@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { breadcrumbLd, collectionPageLd } from '../../../seo';
+import PortfolioCard from '../../../components/PortfolioCard.astro';
+
+const projects = (await getCollection('portfolioEn')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const title = 'Portfolio';
+const description = 'Client work and side projects: websites, tools, and real-world AI Coding results.';
+const site = Astro.site!;
+const collectionLd = collectionPageLd(site, '/en/portfolio/', title, description);
+const crumbs = breadcrumbLd(site, [
+  { name: 'Home', path: '/en/' },
+  { name: title, path: '/en/portfolio/' },
+]);
+---
+
+<Base title={title} description={description} jsonLd={[collectionLd, crumbs]}>
+  <div class="page-head">
+    <h1>{title}</h1>
+    <p>Live projects are ready to click and try; projects still in development are shown as screenshots for now.</p>
+  </div>
+  <div class="gallery">
+    {projects.map((p) => <PortfolioCard project={p} headingLevel={2} lang="en" />)}
+  </div>
+</Base>

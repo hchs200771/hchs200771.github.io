@@ -1,0 +1,154 @@
+---
+title: Dissecting a Taiwan Stock Market After-Hours Report — Let AI Analyze, but Don't Let It Decide
+description: How a Taiwan stock market report uses an AI analyst pipeline — task splitting, hallucination checks, and resilience for daily automation.
+pubDate: 2026-09-30
+tags: [Vibe Coding, AI Agent, Architecture Design, Investing Tools]
+---
+
+**A Taiwan stock market after-hours report (an end-of-day report published after the market closes) gives AI only the work that requires judgment, and leaves everything else to deterministic code. I use a large model to split up the work and pull it back together, small models to research in parallel, and code to fact-check the result.**
+
+import PipelineDemo from '../../components/demo/PipelineDemo.astro';
+import FactCheckDemo from '../../components/demo/FactCheckDemo.astro';
+
+The portfolio page for the [automated Taiwan stock after-hours analysis report](/en/portfolio/up-down-stocks/) covers "what it can do": strong and weak stock groups, RRG (Relative Rotation Graph) money rotation, and signal interpretation. This article covers the other side — **how it was built**, and the design choices I think are worth borrowing.
+
+The conclusion first: the most impressive thing about this project is not that it uses AI, but that it is **very clear about which jobs belong to AI and which ones absolutely must not**. The repo has more than 40 scripts and 162 tests, yet the daily main pipeline needs AI in only three roles. Everything else is deterministic code.
+
+## 1. A Three-Layer Division of Labor: Large Model Splits, Small Models Research in Parallel, Large Model Concludes
+
+After the Taiwan market closes each day, the system has to process the top 100 gainers and top 100 losers. Handing all 200 stocks to a single AI and telling it to "write a report" would be slow, expensive, and unstable. Instead, the project splits the work into three roles:
+
+1. **Controller (large model, 1 run)**: groups the 200 stocks into 20–30 sector/theme groups, and writes each group up as an independent task file
+2. **Workers (small models, N in parallel)**: one subprocess per group, each searching the web for news from the past 3 days and writing the group's story
+3. **Finalizer (large model, 1 run)**: reads all the results and writes the summary, the longer-term strategy, and the historical memory
+
+<PipelineDemo />
+
+The key to this division of labor is that **each layer gets a very narrow task**. The worker prompt states explicitly:
+
+- Handle only your own task; **do not read other groups' results**
+- Search at most 2 rounds; if you cannot find anything, stop and fill in from industry knowledge instead
+- Do not output news sources or explanations of your process
+
+The rule "give a search agent an explicit search budget and stopping conditions" was later written into the project's `AGENTS.md` as a general principle. An agent without stopping conditions will keep searching forever, and both time and cost will spiral out of control.
+
+The research stage runs 10 workers concurrently by default: group research is bottlenecked on waiting for APIs and barely uses local CPU, so 20–30 groups finish in roughly two rounds.
+
+## 2. If Code Can Do It, Don't Ask AI to Do It
+
+Handing mechanizable work to code is the single most valuable lesson in this project.
+
+In early measurements, the finalizer took 688 seconds, 34% of the whole pipeline. Breaking that down, most of the time went to "reading 150 files, moving strings around according to rules, and adding up scores" — none of which needs a model, yet every file read is an API round trip.
+
+So a new script, `build-analysis-skeleton.ts`, was added to do everything mechanizable up front:
+
+- Pair tasks with worker results by group, with a three-layer fallback when a story is missing
+- For weak groups, keep only the top 3 plus groups that were "strong yesterday, weak today"; merge the rest into "other weak groups"
+- Determine each group's stage (day 1, day 2, day 3+, or returning) mechanically from historical snapshots
+- Compute three of the four entry-score axes — timing, investor positioning, and risk — directly from lookup tables
+- Mark stories containing banned template phrases as `needsRewrite`
+
+The finalizer now reads just **1 file** and does only the work that truly requires judgment: trend scoring, entry rationale, the summary, and rewriting flagged stories. For unflagged stories, the prompt says outright "copy them verbatim, do not polish" — that one sentence saves a huge amount of time.
+
+The commit record for that change: the finalizer dropped from 957 seconds to 284 seconds (the number of groups differs each day, so runtimes naturally fluctuate; this was not the same measurement as the 688 seconds above).
+
+The same thinking shows up in group classification. AI classification makes consistent mistakes — for example, putting Compeq (2313) in general PCB instead of low-earth-orbit satellites, or lumping memory modules and silicon wafers into one group. Rather than hoping the AI figures it out on its own every day, a script called `refine-group-tasks.ts` runs after the controller and uses deterministic rules to split known misclassifications back apart. Group names also have a `taxonomy.json` (currently 99 canonical names and aliases), ensuring that "CPO silicon photonics" and "CPO silicon photonics (diverging)" count as the same group in historical comparisons.
+
+## 3. Block AI Hallucinations With Code
+
+`check-story-facts.ts` is my favorite file in the project, because its comments record a real incident.
+
+Taiwan-listed companies are required to publish monthly revenue **by the 10th of the following month**, so an after-hours report dated August 28 cannot possibly mention "August revenue." Yet one day's report wrote:
+
+> King Yuan Electronics, the leading semiconductor testing provider, saw August revenue break through NT$3.1 billion, up 31.9% year over year, hitting another record high after July's strong NT$3.991 billion, up 36.75% year over year.
+
+The July half of that sentence was true; the August half was entirely made up — and self-contradictory, since NT$3.1 billion is less than NT$3.991 billion, so it could hardly be "another record high."
+
+The comments put it bluntly: the prompt already said "don't force-fit news," yet the model still filled in a plausible-looking number when it could not find data. **This kind of error reads perfectly normally** — it has a company, a number, a year-over-year growth rate — and no human can catch it paragraph by paragraph every day. Only mechanical rules can stop it.
+
+```ts
+// N 月營收最晚在 (N+1) 月 10 日公布；跨年也要對
+export function revenueMonthPublished(month: number, asOf: Date): boolean {
+  const y = asOf.getFullYear();
+  const m = asOf.getMonth() + 1;
+  const year = month <= m ? y : y - 1;
+  const deadline = new Date(year + (month === 12 ? 1 : 0), month === 12 ? 0 : month, 10);
+  return deadline <= asOf;
+}
+```
+
+The handling is just as deliberate: **delete the whole sentence; do not rewrite it**. Rewriting means letting the AI make something up again. A story missing one sentence is far better than a fake revenue figure.
+
+The little tool below uses the same rule. Drag the report date forward from August 28 and watch on which day the August and September revenue sentences each become "allowed to write":
+
+<FactCheckDemo />
+
+## 4. A Pipeline That Runs Automatically Every Day Has to Pick Itself Back Up
+
+The Taiwan stock after-hours report is scheduled to run automatically on weekday evenings, with nobody watching. So pipeline resilience is designed carefully:
+
+- **Resume from a checkpoint**: the pipeline is split into fetch → classify → research → finalize → send → publish, and `CODEX_REPORT_START_STAGE=finalize` resumes from any stage instead of rerunning everything
+- **Snapshot protection**: as soon as the controller finishes splitting tasks, it saves a backup snapshot; workers and the finalizer treat the snapshot as authoritative, so nothing gets overwritten mid-run
+- **Judge by results, not exit codes**: an AI CLI occasionally exits non-zero even though the files were actually produced. In that case, "does the file exist?" decides whether to continue, rather than failing the whole chain
+- **Kill on timeout**: every worker has a timeout and a retry limit; stuck subprocesses are cleaned up so they cannot drag down the whole pipeline
+- **Automatic engine switching**: if the Codex CLI is available, the pipeline runs the Codex version; otherwise it falls back automatically to the Claude Code version. Both paths run the same 5-stage pipeline
+- **Catch-up runs and notifications**: if the Mac was asleep at the scheduled time, it catches up automatically on waking; if the network has not come back, it waits up to 15 minutes, and on failure it pops a system notification
+
+Even the shell scripts carry scars from past pitfalls: when a variable is followed by a full-width parenthesis, bash treats `$rc）` — Chinese bytes and all — as the variable name, so the scripts always write `${rc}`. Comments like that are extremely valuable to the next person (or AI) who takes over.
+
+## 5. Performance Optimization: Measure First, Don't Go by Feel
+
+Every step of the main pipeline is wrapped in a `timed` function. When a run finishes, it prints a timing table with "slowest at the top" and saves it as JSON for cross-day comparison. The script comments say it plainly: **before optimizing, look at this table; don't guess by feel.**
+
+Looking at the table revealed a few things:
+
+- RRG needs two years of prices for 245 constituent stocks. Originally it fetched them one by one, sleeping 250ms after each. That changed to a **bounded-concurrency request pool** (6 at a time) rather than an unbounded `Promise.all`, out of concern that firing hundreds of requests at once would get blocked by Yahoo
+- Auxiliary data like RRG and credit spreads depends only on market data and is only needed when the email is finally sent, so it is kicked off in the background as soon as market data is fetched, **hidden entirely underneath the research stage** and off the critical path (the slowest part, RRG, measured about 6.5 minutes)
+- The finalizer slimming described earlier also came from this table
+
+## 6. Knowing Financial Data's "False Signals"
+
+The scariest thing about building investing tools is not buggy code — it is **data that looks right but is actually wrong**. This project anticipates that in several places:
+
+- **RRG group baskets are deliberately fixed**: constituents are maintained separately from each day's AI classification. If the basket changes, the trajectory loses its cross-day comparability
+- **Basket ticker reconciliation**: if a ticker is mistyped and happens to be another existing stock, the code will not error — it will quietly count it into the wrong group. So `verify-baskets.ts` exists specifically to look up company names from tickers and cross-check them
+- **TDCC large holders use cumulative thresholds**: TDCC is Taiwan's central depository, which publishes shareholding distribution data. A large holder with 900 lots (1 lot = 1,000 shares in Taiwan) who adds up to 1,100 lots crosses into a higher tier; looking at a single tier alone misjudges the direction (the measured correlation between the two tiers' changes was -0.43). Using a cumulative threshold — "sum everything at ≥400 lots" — makes cross-tier moves cancel out inside the threshold
+- **Dilution from ex-dividend/ex-rights and cash capital increases**: if a holding percentage rises but the number of large holders does not move, it is flagged as possibly dilution rather than buying, and its ranking weight is lowered
+- **Index contribution calibration**: individual stock contribution points computed from public share counts sum to a few percentage points off the exchange's published figure. A single overall coefficient aligns them: relative weights between stocks stay unchanged, and the total exactly equals the official number
+- **Credit risk uses OAS instead of CDS**: real CDS quotes are a paid product, so the project uses the high-yield, investment-grade, and AAA spreads that FRED provides for free, which move in close alignment with CDX
+
+Every one of these is explained in the comments at the top of its file, including "why not the other approach."
+
+## 7. Let the System Grade Itself
+
+The AI says every day that some group is "spreading." Is it actually right?
+
+Every day, `score-report.ts` compares the previous day's analysis against subsequent actual stock prices, computing each group's and each stage judgment's average return and win rate at T+1 and T+5, and saves the results to `scorecard.json`. The finalizer reads this scorecard as a self-calibration reference — for example, how groups labeled "spreading" in the past actually performed five days later.
+
+Another script, `build-stock-picks.ts`, takes the opposite route: **pure rules, zero AI**. It integrates signals from group rotation, institutional investor positioning, TDCC large holders, and price-making by company-affiliated parties, and requires that a stock making the list have positive signals from at least two independent data sources at the same time — if only institutions are buying while large holders are dumping or the group is weakening, it stays out. Each day's results are saved as a historical snapshot, so the weights can be backtested and adjusted later.
+
+One uses AI to write the narrative; the other uses rules to pick stocks. They serve as a cross-check on each other.
+
+## 8. Project Documentation Written for AI Readers
+
+The Taiwan stock report project itself is developed and maintained with AI tools like Claude Code and Codex, so a large part of its documentation is written for AI readers:
+
+- `AGENTS.md` opens with a "task lookup table": if the user says "run today's report," just execute `npm run report`; if they say "change the classification," look at these files and use that skill
+- It spells out "what not to do": don't touch output files under `data/`, don't change the user's installed schedule settings, don't do large-scale refactoring
+- Maintenance work is packaged as Claude Code Skills, such as `stock-report-maintenance`, so an AI taking over does not have to rediscover everything each time
+
+On top of that, as mentioned earlier, nearly every script opens with a comment explaining "why it works this way and what pitfalls were hit." That makes it much less likely that an AI, while making changes, will "fix" a deliberate design as if it were a bug.
+
+## Summary: Principles Worth Taking With You
+
+If you also use AI to build automation tools, several principles from this project are worth borrowing:
+
+1. **AI handles judgment and narrative; code handles everything else.** Pairing, scoring, sorting, and format conversion should not be given to a model
+2. **Cut tasks narrow, then parallelize**, and give every agent an explicit budget and stopping conditions
+3. **Block hallucinations with rules, and delete what gets blocked** — don't ask the AI to rewrite it
+4. **Unattended pipelines must resume from checkpoints**, and success or failure should be judged by actual output
+5. **Measure before optimizing**, and move slow but independent steps off the critical path
+6. **Have the system record its own accuracy**, so you know whether the AI's judgment is actually worth trusting
+7. **Write comments that explain "why"** — for the next person who takes over, and for the next AI that takes over
+
+The web version of the report is available [here](https://maxdoit.com/100-up-and-down-stocks/), and the source code is on [GitHub](https://github.com/hchs200771/100-up-and-down-stocks). If you are interested in this kind of AI automation workflow, feel free to reach me through the [contact page](/en/contact/).

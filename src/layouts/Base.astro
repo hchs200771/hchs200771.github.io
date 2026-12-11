@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import SocialIcon from '../components/SocialIcon.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import { SITE } from '../consts';
+import { UI, alternatePath, langOfPath, localizedPath } from '../i18n';
 import { personId } from '../seo';
 import type { ShareImage } from '../og';
 import { podcastPath, podcastTitle } from '../post-audio';
@@ -24,23 +25,36 @@ interface Props {
   modifiedTime?: Date;
   /** 額外的 JSON-LD 結構化資料（例如文章頁的 BlogPosting、麵包屑） */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** 語言切換器指向的對應頁（預設自動推算；標籤頁等無對應頁時指定） */
+  alternatePathOverride?: string;
+  /** 此頁沒有另一語言的對應頁時，不輸出 hreflang */
+  noAlternate?: boolean;
 }
 
+const lang = langOfPath(Astro.url.pathname);
+const t = UI[lang];
+const otherLang = lang === 'en' ? 'zh' : 'en';
 const {
   title,
   bodyClass,
-  description = SITE.description,
+  description = t.siteDescription,
   image = SITE.ogImage,
   canonicalPath = Astro.url.pathname,
   markdown,
   noindex,
-  imageAlt = title ?? SITE.name,
+  imageAlt = title ?? t.siteName,
   type = 'website',
   publishedTime,
   modifiedTime,
   jsonLd,
+  alternatePathOverride,
+  noAlternate = Astro.url.pathname.startsWith('/404'),
 } = Astro.props;
-const pageTitle = title ? `${title} | ${SITE.title}` : SITE.name;
+const pageTitle = title ? `${title} | ${SITE.title}` : t.siteName;
+// hreflang：中英文同 slug 配對，x-default 指中文版
+const zhPath = lang === 'zh' ? Astro.url.pathname : alternatePath(Astro.url.pathname);
+const enPath = lang === 'en' ? Astro.url.pathname : alternatePath(Astro.url.pathname);
+const switchHref = alternatePathOverride ?? alternatePath(Astro.url.pathname);
 const canonical = new URL(canonicalPath, Astro.site);
 const imageUrl = new URL(image.src, Astro.site);
 const extraLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
@@ -50,48 +64,50 @@ const personLd = {
   '@type': 'Person',
   '@id': personId(Astro.site!),
   name: SITE.author,
-  description: SITE.authorDescription,
-  knowsAbout: ['AI Coding', 'Claude Code', 'AI Agent', '電商網站開發', '技術 SEO', 'AEO', '網站資安', '後端開發'],
+  description: t.authorDescription,
+  knowsAbout: [...t.knowsAbout],
   image: new URL(SITE.authorImage, Astro.site).href,
-  jobTitle: 'AI Coding 教練・網站製作',
-  url: new URL('/about/', Astro.site).href,
+  jobTitle: t.jobTitle,
+  url: new URL(localizedPath('/about/', lang), Astro.site).href,
   sameAs: Object.values(SITE.social).filter(Boolean),
 };
 
 // 作品集子選單：依 order 排序，名稱取「・」前的短名
-const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection(lang === 'en' ? 'portfolioEn' : 'portfolio')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const lp = (path: string) => localizedPath(path, lang);
 
 type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
 const navItems: NavItem[] = [
-  { href: '/', label: '首頁' },
+  { href: lp('/'), label: t.nav.home },
   {
-    href: '/courses/',
-    label: '課程',
-    children: [
-      { href: '/courses/#who', label: '適合誰' },
-      { href: '/courses/#outcomes', label: '上完課你能做出什麼' },
-      { href: '/courses/#format', label: '上課方式' },
-      { href: '/courses/#faq', label: '常見問題' },
-    ],
+    href: lp('/courses/'),
+    label: t.nav.courses,
+    children: ['who', 'outcomes', 'format', 'faq'].map((id, i) => ({
+      href: `${lp('/courses/')}#${id}`,
+      label: t.nav.coursesChildren[i],
+    })),
   },
   {
-    href: '/services/',
-    label: '接案服務',
-    children: [
-      { href: '/services/#services', label: '服務項目' },
-      { href: '/services/#cases', label: '案例' },
-      { href: '/services/#process', label: '合作流程' },
-      { href: '/services/#faq', label: '常見問題' },
-    ],
+    href: lp('/services/'),
+    label: t.nav.services,
+    children: ['services', 'cases', 'process', 'faq'].map((id, i) => ({
+      href: `${lp('/services/')}#${id}`,
+      label: t.nav.servicesChildren[i],
+    })),
   },
   {
-    href: '/portfolio/',
-    label: '作品集',
-    children: projects.map((p) => ({ href: `/portfolio/${p.id}/`, label: p.data.title.split('・')[0] })),
+    href: lp('/portfolio/'),
+    label: t.nav.portfolio,
+    children: projects.map((p) => ({
+      href: lp(`/portfolio/${p.id}/`),
+      label: p.data.title.split(/[・·]/)[0].trim(),
+    })),
   },
-  { href: '/blog/', label: '部落格' },
-  { href: '/about/', label: '關於我' },
-  { href: '/contact/', label: '聯絡我' },
+  { href: lp('/blog/'), label: t.nav.blog },
+  { href: lp('/about/'), label: t.nav.about },
+  { href: lp('/contact/'), label: t.nav.contact },
 ];
 const currentPath = Astro.url.pathname;
 const footerSocialLinks = [
@@ -103,18 +119,45 @@ const footerSocialLinks = [
 ---
 
 <!doctype html>
-<html lang="zh-TW">
+<html lang={t.htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      // 語系偵測：第一次進站、尚無儲存偏好、瀏覽器主要語言是英文時，導向英文版對應頁。
+      // 已用切換器選過語言、或搜尋引擎 bot，一律不強制導向。
+      (function () {
+        try {
+          var p = location.pathname;
+          if (p === '/en' || p.indexOf('/en/') === 0) return;
+          if (localStorage.getItem('lang-pref')) return;
+          if (!/^en\b/i.test(navigator.language || '')) return;
+          if (/bot|crawl|spider|slurp|bingpreview|facebookexternalhit/i.test(navigator.userAgent)) return;
+          var ok =
+            p === '/' ||
+            /^\/(courses|services|portfolio|blog|about|contact|privacy)\/$/.test(p) ||
+            (/^\/(blog|portfolio)\/[^/]+\/$/.test(p) && p.indexOf('/blog/tags/') !== 0);
+          if (!ok) return;
+          localStorage.setItem('lang-pref', 'en');
+          location.replace('/en' + (p === '/' ? '/' : p) + location.search + location.hash);
+        } catch (e) {}
+      })();
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {!noAlternate && (
+      <>
+        <link rel="alternate" hreflang="zh-Hant" href={new URL(zhPath, Astro.site)} />
+        <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(zhPath, Astro.site)} />
+      </>
+    )}
     {noindex && <meta name="robots" content="noindex" />}
     {markdown && <link rel="alternate" type="text/markdown" href={new URL(markdown, Astro.site)} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={t.siteName} href="/rss.xml" />
     <link rel="alternate" type="application/rss+xml" title={podcastTitle} href={podcastPath} />
     <meta name="author" content={SITE.author} />
 
@@ -122,8 +165,8 @@ const footerSocialLinks = [
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content={t.siteName} />
+    <meta property="og:locale" content={t.ogLocale} />
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content={image.width} />
     <meta property="og:image:height" content={image.height} />
@@ -143,7 +186,7 @@ const footerSocialLinks = [
     <div class="read-progress" aria-hidden="true" transition:persist></div>
     <header class="site-header" data-track-location={SITE.ga4Id ? 'header' : undefined}>
       <nav class="container">
-        <a href="/" class="logo">{SITE.title}<span class="logo-dot">.</span></a>
+        <a href={lp('/')} class="logo">{SITE.title}<span class="logo-dot">.</span></a>
         <ul class="nav-links">
           {
             navItems.map((item) => (
@@ -152,8 +195,8 @@ const footerSocialLinks = [
                   href={item.href}
                   class:list={{
                     active:
-                      item.href === '/'
-                        ? currentPath === '/'
+                      item.href === lp('/')
+                        ? currentPath === lp('/')
                         : currentPath.startsWith(item.href),
                   }}
                 >
@@ -171,6 +214,17 @@ const footerSocialLinks = [
               </li>
             ))
           }
+          <li>
+            <a
+              href={switchHref}
+              class="lang-switch"
+              data-lang-switch={otherLang}
+              hreflang={otherLang === 'en' ? 'en' : 'zh-Hant'}
+              aria-label={t.switchAria}
+            >
+              {t.switchLabel}
+            </a>
+          </li>
         </ul>
       </nav>
     </header>
@@ -183,8 +237,8 @@ const footerSocialLinks = [
       <div class="container footer-inner">
         <p>© {new Date().getFullYear()} {SITE.author}</p>
         <div class="footer-policy">
-          <a href="/privacy/">隱私權政策</a>
-          {SITE.ga4Id && <button type="button" data-cookie-settings aria-controls="consent-banner">Cookie 設定</button>}
+          <a href={lp('/privacy/')}>{t.privacy}</a>
+          {SITE.ga4Id && <button type="button" data-cookie-settings aria-controls="consent-banner">{t.cookieSettings}</button>}
         </div>
         <div class="footer-links">
           {footerSocialLinks.map(({ name, label }) => {
@@ -198,7 +252,7 @@ const footerSocialLinks = [
         </div>
       </div>
     </footer>
-    {SITE.ga4Id && <ConsentBanner />}
+    {SITE.ga4Id && <ConsentBanner lang={lang} />}
 
     <script>
       // 全站動態：捲動進場、文章閱讀進度條。
@@ -258,6 +312,15 @@ const footerSocialLinks = [
         const ratio = total > 0 ? Math.min(Math.max(-rect.top / total, 0), 1) : 1;
         bar.style.transform = `scaleX(${ratio})`;
       }
+
+      // 語言切換器：記住選擇，之後不再被語系偵測強制導向
+      document.addEventListener('click', (event) => {
+        const link = (event.target as HTMLElement).closest<HTMLElement>('[data-lang-switch]');
+        if (!link) return;
+        try {
+          localStorage.setItem('lang-pref', link.dataset.langSwitch ?? '');
+        } catch {}
+      });
 
       document.addEventListener('astro:page-load', () => {
         setupReveal();

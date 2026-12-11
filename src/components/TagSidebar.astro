@@ -1,28 +1,36 @@
 ---
-import { getTagGroups, tagPath } from '../blog';
+import { getTagGroups, getTagGroupsEn, tagPath, tagPathEn } from '../blog';
+import type { Lang } from '../i18n';
 
 interface Props {
   current?: string;
+  lang?: Lang;
 }
 
-const { current } = Astro.props;
-const groups = (await getTagGroups()).sort(
-  ([a, aPosts], [b, bPosts]) => bPosts.length - aPosts.length || a.localeCompare(b, 'zh-TW'),
+const { current, lang = 'zh' } = Astro.props;
+const toTag = lang === 'en' ? tagPathEn : tagPath;
+const groups = (lang === 'en' ? await getTagGroupsEn() : await getTagGroups()).sort(
+  ([a, aPosts], [b, bPosts]) =>
+    bPosts.length - aPosts.length || a.localeCompare(b, lang === 'en' ? 'en' : 'zh-TW'),
 );
+const labels =
+  lang === 'en'
+    ? { aria: 'Article tags', heading: 'Tags', all: '← All articles', browse: 'Browse by topic →', blog: '/en/blog/', tags: '/en/blog/tags/' }
+    : { aria: '文章標籤', heading: '文章標籤', all: '← 所有文章', browse: '依主題瀏覽 →', blog: '/blog/', tags: '/blog/tags/' };
 ---
 
-<aside class="tag-sidebar" aria-label="文章標籤">
-  <h2>文章標籤</h2>
+<aside class="tag-sidebar" aria-label={labels.aria}>
+  <h2>{labels.heading}</h2>
   <ul class="sidebar-tags">
     {groups.map(([tag]) => (
       <li>
-        <a class="tag" href={tagPath(tag)} aria-current={current === tag ? 'page' : undefined}>{tag}</a>
+        <a class="tag" href={toTag(tag)} aria-current={current === tag ? 'page' : undefined}>{tag}</a>
       </li>
     ))}
   </ul>
   <div class="sidebar-links">
-    {current && <a href="/blog/">← 所有文章</a>}
-    <a href="/blog/tags/">依主題瀏覽 →</a>
+    {current && <a href={labels.blog}>{labels.all}</a>}
+    <a href={labels.tags}>{labels.browse}</a>
   </div>
 </aside>
 

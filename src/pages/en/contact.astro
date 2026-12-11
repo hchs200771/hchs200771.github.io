@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import SocialIcon from '../../components/SocialIcon.astro';
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../consts';
+
+const socialLinks = [
+  { name: 'facebook', label: 'Facebook' },
+  { name: 'instagram', label: 'Instagram' },
+  { name: 'github', label: 'GitHub' },
+] as const;
+---
+
+<Base
+  title="Contact"
+  description={`Interested in working together or learning AI Coding? Reach me via${SITE.social.line ? ' LINE,' : ''} email, or social media.`}
+>
+  <div class="page-head">
+    <h1>Contact</h1>
+    <p>Whether it's a project collaboration, an AI Coding question, or just a chat, you're welcome to reach out.</p>
+  </div>
+
+  <div class="contact-grid" data-track-location={SITE.ga4Id ? 'contact' : undefined}>
+    {
+      SITE.social.line && (
+        <div class="contact-card">
+          <h2>LINE Official Account</h2>
+          <p>LINE is Taiwan's most popular messaging app, and it's the fastest way to reach me one-on-one.</p>
+          {SITE.lineQr && (
+            <Image class="line-qr" src={SITE.lineQr} alt="QR code for my LINE official account — scan with your phone to add me" width={160} height={160} format="webp" quality="max" loading="lazy" />
+          )}
+          <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">
+            Add me on LINE
+          </a>
+        </div>
+      )
+    }
+
+    <div class="contact-card">
+      <h2>Email</h2>
+      <p>For formal project inquiries or detailed requirements, feel free to send me an email.</p>
+      <a class="contact-email" href={`mailto:${SITE.email}`}>
+        <SocialIcon name="email" size={56} />
+        <span>{SITE.email}</span>
+      </a>
+    </div>
+
+    <div class="contact-card">
+      <h2>Social Media</h2>
+      <p>Want to get to know me first? Start here.</p>
+      <div class="contact-social">
+        {socialLinks.map(({ name, label }) => (
+          <a class:list={['contact-social-link', name]} href={SITE.social[name]} target="_blank" rel="noopener">
+            <SocialIcon name={name} size={32} />
+            <span>{label}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .contact-email {
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-social {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
+  .contact-social-link {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.35rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.65rem 0;
+    border-radius: var(--radius);
+    color: var(--text);
+    font-size: 0.82rem;
+    text-underline-offset: 0.2em;
+  }
+
+  .contact-social-link:is(:hover, :focus-visible) {
+    background: var(--bg-soft);
+    text-decoration: underline;
+  }
+
+  .facebook :global(svg) {
+    color: var(--brand-facebook);
+  }
+
+  .instagram :global(svg) {
+    color: var(--brand-instagram);
+  }
+
+  .github :global(svg) {
+    color: var(--brand-github);
+  }
+</style>

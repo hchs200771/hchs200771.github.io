@@ -5,19 +5,20 @@ import type { CollectionEntry } from 'astro:content';
 interface Props {
   /** 標題層級：頁面上方已有 H2 時用預設的 3，直接接在 H1 下面時用 2 */
   headingLevel?: 2 | 3;
-  project: CollectionEntry<'portfolio'>;
+  project: CollectionEntry<'portfolio'> | CollectionEntry<'portfolioEn'>;
+  lang?: 'zh' | 'en';
 }
 
-const { project, headingLevel = 3 } = Astro.props;
+const { project, headingLevel = 3, lang = 'zh' } = Astro.props;
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
 const { title, description, url, cover, tags, client } = project.data;
 ---
 
 <article class="card">
-  <a class="card-link" href={`/portfolio/${project.id}/`}>
+  <a class="card-link" href={`${lang === 'en' ? '/en' : ''}/portfolio/${project.id}/`}>
     <Image
       src={cover}
-      alt={`${title} 截圖`}
+      alt={lang === 'en' ? `${title} screenshot` : `${title} 截圖`}
       format={cover.format === 'svg' ? 'svg' : 'webp'}
       widths={cover.format === 'svg' ? undefined : [480, 680, 960]}
       sizes="(max-width: 640px) calc(100vw - 3rem), (max-width: 935px) calc((100vw - 4.5rem) / 2), 315px"
@@ -28,8 +29,8 @@ const { title, description, url, cover, tags, client } = project.data;
       <p>{description}</p>
       <div class="tag-row">
         {tags.map((t) => <span class="tag">{t}</span>)}
-        {client && <span class="badge-offline">私人接案</span>}
-        {!url && !client && <span class="badge-offline">開發中・尚未上線</span>}
+        {client && <span class="badge-offline">{lang === 'en' ? 'Private client project' : '私人接案'}</span>}
+        {!url && !client && <span class="badge-offline">{lang === 'en' ? 'In development' : '開發中・尚未上線'}</span>}
       </div>
     </div>
   </a>

@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { authorRef, breadcrumbLd } from '../../../seo';
+import { getShareImage } from '../../../og';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('portfolioEn');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { title, description, url, repo, cover, tags, client } = project.data;
+const { Content } = await render(project);
+
+const site = Astro.site!;
+const pageUrl = new URL(Astro.url.pathname, site).toString();
+const shareImage = await getShareImage(cover, site);
+
+const projectLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  '@id': `${pageUrl}#project`,
+  name: title,
+  description,
+  url: pageUrl,
+  image: new URL(shareImage.src, site).toString(),
+  keywords: tags.join(', '),
+  creator: authorRef(site),
+  inLanguage: 'en',
+  // For live projects, link to the actual site and source code
+  ...(url && { sameAs: [url, ...(repo ? [repo] : [])] }),
+};
+
+const crumbs = breadcrumbLd(site, [
+  { name: 'Home', path: '/en/' },
+  { name: 'Portfolio', path: '/en/portfolio/' },
+  { name: title, path: Astro.url.pathname },
+]);
+---
+
+<Base title={title} description={description} image={shareImage} imageAlt={`${title} screenshot`} jsonLd={[projectLd, crumbs]}>
+  <article class="prose project-detail">
+    <h1>{title}</h1>
+    <p class="meta">{tags.join(' / ')}</p>
+
+    <div class="cta-row project-links">
+      {
+        url && (
+          <a class="btn primary" href={url} target="_blank" rel="noopener">
+            Visit website ↗
+          </a>
+        )
+      }
+      {
+        repo && (
+          <a class="btn" href={repo} target="_blank" rel="noopener">
+            GitHub Repo
+          </a>
+        )
+      }
+      {client && <span class="badge-offline">Private client project · Not publicly available</span>}
+      {!url && !client && <span class="badge-offline">In development · Not yet live</span>}
+    </div>
+
+    <Image
+      class="project-cover"
+      src={cover}
+      alt={`${title} screenshot`}
+      format={cover.format === 'svg' ? 'svg' : 'webp'}
+      widths={cover.format === 'svg' ? undefined : [480, 768, 1200, cover.width]}
+      sizes="(max-width: 752px) calc(100vw - 3rem), 704px"
+      loading="eager"
+      fetchpriority="high"
+    />
+
+    <Content />
+  </article>
+</Base>

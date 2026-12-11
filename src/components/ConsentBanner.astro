@@ -1,15 +1,41 @@
 ---
 import { SITE } from '../consts';
+import type { Lang } from '../i18n';
 
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
 const { ga4Id, social } = SITE;
+const text =
+  lang === 'en'
+    ? {
+        aria: 'Cookie consent',
+        body: 'This site uses Google Analytics to see which articles help readers.',
+        body2: 'No personally identifiable data such as names or emails is collected. See the ',
+        policy: 'Privacy Policy',
+        policyHref: '/en/privacy/',
+        accept: 'Accept',
+        decline: 'Decline',
+      }
+    : {
+        aria: 'Cookie 同意',
+        body: '這個網站使用 Google Analytics 了解哪些文章對讀者有幫助',
+        body2: '不收集姓名、Email 等可辨識個人的資料。詳情見',
+        policy: '〈隱私權政策〉',
+        policyHref: '/privacy/',
+        accept: '同意',
+        decline: '不同意',
+      };
 ---
 
-<div id="consent-banner" role="region" aria-label="Cookie 同意" hidden transition:persist="consent-banner">
+<div id="consent-banner" role="region" aria-label={text.aria} hidden transition:persist="consent-banner">
   <div class="container consent-inner">
-    <p>這個網站使用 Google Analytics 了解哪些文章對讀者有幫助<br />不收集姓名、Email 等可辨識個人的資料。詳情見<a href="/privacy/">〈隱私權政策〉</a>。</p>
+    <p>{text.body}<br />{text.body2}<a href={text.policyHref}>{text.policy}</a>{lang === 'en' ? '.' : '。'}</p>
     <div class="consent-actions">
-      <button type="button" class="btn primary" data-analytics-consent="granted">同意</button>
-      <button type="button" class="btn" data-analytics-consent="denied">不同意</button>
+      <button type="button" class="btn primary" data-analytics-consent="granted">{text.accept}</button>
+      <button type="button" class="btn" data-analytics-consent="denied">{text.decline}</button>
     </div>
   </div>
 </div>

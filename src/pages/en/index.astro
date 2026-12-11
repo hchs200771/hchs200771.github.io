@@ -1,0 +1,116 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PortfolioCard from '../../components/PortfolioCard.astro';
+import { SITE } from '../../consts';
+import { authorRef } from '../../seo';
+
+const projects = (await getCollection('portfolioEn'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const posts = (await getCollection('blogEn', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const site = Astro.site!;
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': new URL('/en/#website', site).toString(),
+  name: 'Max | AI Coaching × Website Development',
+  description:
+    'AI coding courses and website development. Max teaches non-engineers to build AI automation assistants, and builds brand and e-commerce websites for businesses, handling payment integration, technical SEO, and security.',
+  url: new URL('/en/', site).toString(),
+  inLanguage: 'en',
+  author: authorRef(site),
+};
+---
+
+<Base
+  jsonLd={websiteLd}
+  title="AI Coaching × Website Development"
+  description="AI coding courses and website development by Max. Learn to build your own AI automation assistants, or hire an experienced backend engineer to build brand and e-commerce websites with payment integration, technical SEO, and security."
+>
+  <section class="hero split-hero">
+    <p class="kicker">AI Coaching × Website Development</p>
+    <h1>Let technology work for you,<br />instead of working for technology.</h1>
+    <p class="lede">
+      I'm {SITE.author}, a backend engineer with years of e-commerce experience. I teach students to build their own AI automation assistants.<br />
+      I also build secure, maintainable, search-friendly brand and e-commerce websites.
+    </p>
+  </section>
+
+  <div class="split-grid">
+    <article class="service-card split-card">
+      <div class="tag-row"><span class="tag">I want to learn AI</span></div>
+      <h2>Hand repetitive work to AI, and take your time back</h2>
+      <p>No coding experience needed. Starting from installing the tools, you'll build an AI assistant that organizes information and handles everyday tasks for you automatically.</p>
+      <a class="btn primary" href="/en/courses/">See AI courses →</a>
+    </article>
+    <article class="service-card split-card alt">
+      <div class="tag-row"><span class="tag">I need technical services</span></div>
+      <h2>You don't just need a website — you need a system that makes money</h2>
+      <p>Brand websites, e-commerce website development, payment integration, SEO, and security audits. Built by an engineer directly, with someone you can still reach for maintenance after launch.</p>
+      <a class="btn primary" href="/en/services/">See development services →</a>
+    </article>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Featured work</h2>
+      <a href="/en/portfolio/">All work →</a>
+    </div>
+    <div class="gallery">
+      {projects.map((p) => <PortfolioCard project={p} lang="en" />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Latest articles</h2>
+      <a href="/en/blog/">All articles →</a>
+    </div>
+    <ul class="post-list">
+      {
+        posts.map((post) => (
+          <li class="post-item">
+            <a href={`/en/blog/${post.id}/`}>
+              <p class="meta">
+                {post.data.pubDate.toISOString().slice(0, 10)}
+              </p>
+              <h3>{post.data.title}</h3>
+              <p>{post.data.description}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="cta-band" data-track-location={SITE.ga4Id ? 'cta' : undefined}>
+    <h2>Not sure where to start?</h2>
+    <p>{SITE.social.line ? 'Message me on LINE (the messaging app most people in Taiwan use) and tell me about your situation' : 'Tell me about your situation'}, and I'll help you decide whether to learn it yourself or have it built.</p>
+    <div class="cta-row">
+      {
+        SITE.social.line ? (
+          <>
+            <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">
+              Chat on LINE
+            </a>
+            <a class="btn" href="/en/contact/">Other ways to contact me</a>
+            {SITE.lineQr && (
+              <figure class="cta-qr">
+                <Image class="line-qr" src={SITE.lineQr} alt="QR code for my official LINE account" width={128} height={128} format="webp" quality="max" loading="lazy" />
+                <figcaption>Or scan with your phone to add me</figcaption>
+              </figure>
+            )}
+          </>
+        ) : (
+          <a class="btn primary" href="/en/contact/">Contact me</a>
+        )
+      }
+    </div>
+  </section>
+</Base>

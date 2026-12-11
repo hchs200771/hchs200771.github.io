@@ -25,7 +25,7 @@ const crumbs = breadcrumbLd(site, [
 ]);
 ---
 
-<Base title={title} description={description} jsonLd={[collectionLd, crumbs]}>
+<Base title={title} description={description} jsonLd={[collectionLd, crumbs]} noAlternate alternatePathOverride="/en/blog/tags/">
   <div class="page-head">
     <h1>{title}</h1>
     <p>{description}</p>

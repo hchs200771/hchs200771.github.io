@@ -1,0 +1,211 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../consts';
+---
+
+<Base
+  title="AI Courses"
+  description="A hands-on AI coding course and AI automation class for non-engineers. Starting with installing Claude, build an AI assistant that gets things done for you every day."
+>
+  <section class="hero" data-track-location={SITE.ga4Id ? 'hero' : undefined}>
+    <p class="kicker">Hands-On AI Course</p>
+    <h1>No coding experience needed.<br />Explain it once, and AI runs it every day.</h1>
+    <p class="lede">
+      Starting with installing Claude, use real examples from life and work to build an AI assistant that automatically organizes information and handles everyday tasks for you.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">Ask About the Course</a>
+      <a class="btn" href="/en/blog/">Read the Tutorials First</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 id="who">Who It's For</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Professionals Who Want to Save Time</h3>
+        <p>You spend time every day organizing data, replying to email, and keeping up with the news, and you want AI to handle it.</p>
+      </div>
+      <div class="service-card">
+        <h3>Small Business Owners and Freelancers</h3>
+        <p>You juggle a lot on your own and want a helper to take care of repetitive work.</p>
+      </div>
+      <div class="service-card">
+        <h3>People Who Want to Build Things Themselves</h3>
+        <p>You have ideas but don't know how to code, and you want to learn how to build them with AI.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 id="outcomes">What You'll Be Able to Build</h2>
+    </div>
+    <div class="course-stage">
+      <h3>Step One: Set Up Your Tools</h3>
+      <p>First, get your development environment ready, then practice saving and restoring changes.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <h4>Install VS Code and Claude Code</h4>
+          <p>Set up your development environment from scratch, and in your very first conversation with AI, ask it to create a file for you.</p>
+        </div>
+        <div class="service-card">
+          <h4>Git and GitHub Basics</h4>
+          <p>Learn how to save versions, so if AI breaks something, you can go back to the previous version.</p>
+        </div>
+      </div>
+    </div>
+    <div class="course-stage">
+      <h3>Build Results You Can See</h3>
+      <p>Put websites and forms online so other people can use them too.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <h4>A Personal Website</h4>
+          <p>Build your own website and put it online for free, with a URL you can share.</p>
+        </div>
+        <div class="service-card">
+          <h4>Sign-Up Form + Spreadsheet</h4>
+          <p>When someone submits a web form, the data is written to a Google Sheet and you get an email notification.</p>
+        </div>
+      </div>
+    </div>
+    <div class="course-stage">
+      <h3>Let AI Handle Your Data</h3>
+      <p>Practice organizing data with the spreadsheets, statements, or documents you already have.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <h4>Excel Data Processing</h4>
+          <p>Merge and clean multiple Excel files and generate reports, saving the time you'd spend copying and pasting by hand.</p>
+        </div>
+        <div class="service-card">
+          <h4>Bookkeeping and Reconciliation Tools</h4>
+          <p>Upload a statement and it automatically categorizes and totals everything, alerting you when the numbers don't add up.</p>
+        </div>
+        <div class="service-card">
+          <h4>Meeting and Document Summaries</h4>
+          <p>Hand recordings or long documents to AI and get key points and action items organized automatically.</p>
+        </div>
+      </div>
+    </div>
+    <div class="course-stage">
+      <h3>Assistants That Run Automatically Every Day</h3>
+      <p>Set the run time and notification conditions, and let your tools work on their own.</p>
+      <div class="services-grid split-grid">
+        <div class="service-card">
+          <h4>Daily Stock Report</h4>
+          <p>After the market closes, it automatically compiles prices and news and sends them to your inbox.</p>
+          <p><a href="/en/portfolio/up-down-stocks/">Real project: Automated Taiwan Stock Market Report</a></p>
+        </div>
+        <div class="service-card">
+          <h4>Daily Email Digest Newsletter</h4>
+          <p>Turn a day's worth of newsletters and notification emails into a single summary.</p>
+        </div>
+        <div class="service-card">
+          <h4>Price Drop and New Listing Alerts</h4>
+          <p>Automatically check shopping or rental sites and get notified when a product or listing matches your criteria.</p>
+          <p><a href="/en/portfolio/apple-detector/">Real project: Apple Detector / 591 Bargain Radar</a></p>
+        </div>
+        <div class="service-card">
+          <h4>LINE Reminder Notifications</h4>
+          <p>Use a LINE Official Account (Messaging API) to push important reminders to yourself or your clients. LINE is the messaging app most people in Taiwan use.</p>
+        </div>
+      </div>
+    </div>
+    <p class="course-note">In class, we'll choose cases based on your work — you don't need to build every one of them.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 id="format">Course Formats</h2>
+    </div>
+    <div class="services-grid split-grid">
+      <div class="service-card">
+        <h3>Hands-On Workshop</h3>
+        <p>A small-group, hands-on session that takes you from installation to your first AI assistant, so you leave with something you can use right away.</p>
+      </div>
+      <div class="service-card">
+        <h3>One-on-One Coaching</h3>
+        <p>Content tailored to your work and goals, with direct help to get you unstuck whenever you hit a problem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Instructor</h2>
+      <a href="/en/about/">More About Me →</a>
+    </div>
+    <p class="instructor-bio">
+      I'm Max, a backend engineer by background with years of experience building e-commerce systems. I use AI every day myself to handle stock reports and organize information — a stock report that used to take me 1 hour now runs automatically after a one-time setup. Everything in this course comes from what I actually use.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 id="faq">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>I've never written code. Can I still take this course?</summary>
+        <p>Yes. The course starts with installing the tools, so no programming background is needed. You just need to be willing to work hands-on with a computer.</p>
+      </details>
+      <details>
+        <summary>What do I need to prepare?</summary>
+        <p>A laptop. I'll let you know which tools and accounts you'll need before the course.</p>
+      </details>
+      <details>
+        <summary>What about fees and schedule?</summary>
+        <p>It depends on the course format — contact for pricing. Feel free to message me on LINE (the messaging app most people in Taiwan use) for the latest course information.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta-band" data-track-location={SITE.ga4Id ? 'cta' : undefined}>
+    <h2>Want to know when the next course runs?</h2>
+    <p>Message me on LINE (the messaging app most people in Taiwan use) to ask about the course, or tell me what problem you'd like AI to solve for you.</p>
+    <div class="cta-row">
+      <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">Ask About the Course</a>
+      <a class="btn" href="/en/contact/">Other Ways to Contact Me</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .course-stage + .course-stage {
+    margin-top: 2rem;
+  }
+
+  .course-stage > p,
+  .course-note {
+    color: var(--text-muted);
+  }
+
+  .course-stage > p {
+    margin: 0.25rem 0 0.8rem;
+  }
+
+  .course-stage h4 {
+    margin-bottom: 0.4rem;
+  }
+
+  .course-stage .service-card p + p {
+    margin-top: 0.5rem;
+  }
+
+  .course-stage a {
+    text-decoration: underline;
+  }
+
+  .course-note {
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 640px) {
+    #outcomes {
+      scroll-margin-top: 7rem;
+    }
+  }
+</style>

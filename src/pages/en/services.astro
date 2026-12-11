@@ -1,0 +1,162 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PortfolioCard from '../../components/PortfolioCard.astro';
+import { SITE } from '../../consts';
+
+const projects = (
+  await getCollection(
+    'portfolioEn',
+    ({ data }) =>
+      data.tags.some((tag) => tag === '電商' || tag.toLowerCase().includes('commerce')) || data.client
+  )
+).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Website Development & E-commerce Website Development"
+  bodyClass="theme-services"
+  description="E-commerce website development, payment integration, technical SEO and website security audits. Built directly by a backend engineer — the website and source code are yours, with a sound architecture that's easy to maintain after launch."
+>
+  <section class="hero" data-track-location={SITE.ga4Id ? 'hero' : undefined}>
+    <p class="kicker">Website Development · E-commerce Website Development</p>
+    <h1>You don't just need a website —<br /><span>you need a system that makes you money.</span></h1>
+    <p class="lede">
+      I've spent years doing backend engineering in the e-commerce industry, so I know every step from membership and shopping carts to payments, orders and the admin backend. I use AI to speed up development, but architecture, security and maintenance are held to real engineering standards.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">Book a consultation</a>
+      <a class="btn" href="/en/portfolio/">View my work</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Do these situations sound familiar?</h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <p class="pain-q">"The store platform's monthly fees and commissions keep going up, and the templates and workflows are locked in."</p>
+        <p class="pain-a">→ Build an e-commerce website you control, with features that follow your workflow.</p>
+      </div>
+      <div class="pain-card">
+        <p class="pain-q">"The website is done, but it just doesn't show up on Google."</p>
+        <p class="pain-a">→ Check the structure, speed and markup from a technical angle, so search engines can understand your website.</p>
+      </div>
+      <div class="pain-card">
+        <p class="pain-q">"I built a website with AI myself, but I'm not sure it's secure."</p>
+        <p class="pain-a">→ I'll audit it for common vulnerabilities such as leaked keys, permissions and input validation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 id="services">What I can do for you</h2>
+    </div>
+    <div class="services-grid split-grid">
+      <div class="service-card">
+        <h3>E-commerce Website Development</h3>
+        <p>Member login, shopping cart, inventory, payments, orders and admin backend — from planning to launch, all in one go.</p>
+      </div>
+      <div class="service-card">
+        <h3>Payment & Third-Party Integration</h3>
+        <p>ECPay and other payment gateways, Google login, SMS verification and email notifications — integrated properly, with edge cases handled too.</p>
+      </div>
+      <div class="service-card">
+        <h3>Technical SEO</h3>
+        <p>Website structure, speed, structured data and Search Console setup, so your website can actually be found in search.</p>
+        <p><a class="case-link" href="/en/blog/seo-aeo-site-case-study/">This site is the proof: 100 across all four Lighthouse categories on its main pages →</a></p>
+      </div>
+      <div class="service-card">
+        <h3>Website Audit & Rescue</h3>
+        <p>Security, performance and architecture checks. If you built something with AI and got stuck halfway, I can take over the project too.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 id="cases">Case Studies</h2>
+      <a href="/en/portfolio/">All projects →</a>
+    </div>
+    <div class="gallery">
+      {projects.map((project) => <PortfolioCard project={project} lang="en" />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 id="process">How We'll Work Together</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Requirements Interview</h3>
+        <p>First, we talk about your business and goals to confirm the real problem to solve.</p>
+      </li>
+      <li>
+        <h3>Proposal & Quote</h3>
+        <p>The scope of delivery, timeline and cost are spelled out clearly — anything not written down won't turn into an extra charge.</p>
+      </li>
+      <li>
+        <h3>Development & Acceptance</h3>
+        <p>Delivered in stages, and at every stage you get a working version you can actually use.</p>
+      </li>
+      <li>
+        <h3>Launch & Maintenance</h3>
+        <p>I help deploy the site, and the scope of maintenance is agreed in advance.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 id="faq">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>How is pricing calculated?</summary>
+        <p>Quotes are based on the scope of features. We start with a free discussion of your needs, and once the scope is confirmed, I provide a formal quote. For market rates and what to watch for when comparing quotes, start with <a class="case-link" href="/en/blog/website-cost/">How Much Does a Website Cost?</a></p>
+      </details>
+      <details>
+        <summary>Why not just use a store platform? Why build my own?</summary>
+        <p>When you're just starting out, a platform is usually better value. Your own website becomes worth the investment when monthly fees and commissions start to bite, when you need workflows the platform can't do, or when you want full control of your data. I'll advise based on your situation — no hard sell.</p>
+      </details>
+      <details>
+        <summary>Who do I contact if something goes wrong after launch?</summary>
+        <p>Me. What maintenance covers and how I respond will be spelled out clearly before we start working together.</p>
+      </details>
+      <details>
+        <summary>Who owns the website once it's built?</summary>
+        <p>The domain, hosting and source code are all registered under your own accounts. When the project ends, the website is entirely yours — you're never locked in.</p>
+      </details>
+      <details>
+        <summary>Can I update the content myself after launch?</summary>
+        <p>Yes. Before we start, we confirm which content you want to update yourself — products, articles, images, for example — and the admin backend is planned around that. I'll also show you how to use it at handover.</p>
+      </details>
+      <details>
+        <summary>How long does it take to build a website?</summary>
+        <p>It depends on the scope of features. The proposal and quote include a staged timeline, and every stage has a working version for you to review and accept.</p>
+      </details>
+      <details>
+        <summary>Is a mobile version included?</summary>
+        <p>Yes. Every website uses responsive design, so it works properly on phones, tablets and computers, and it's tested at real phone widths before launch.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta-band" data-track-location={SITE.ga4Id ? 'cta' : undefined}>
+    <h2>Tell me about your website needs</h2>
+    <p>Add me on LINE and briefly describe your situation — I'll first help you assess the right approach.</p>
+    <div class="cta-row">
+      <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">Book a consultation</a>
+      <a class="btn" href="/en/contact/">Other ways to contact me</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .case-link {
+    text-decoration: underline;
+  }
+</style>

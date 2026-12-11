@@ -1,0 +1,59 @@
+---
+import PostList from '../../../../components/PostList.astro';
+import TagSidebar from '../../../../components/TagSidebar.astro';
+import Base from '../../../../layouts/Base.astro';
+import { getTagGroupsEn, latestPostDate, tagPathEn, tagSlug, type PostEn } from '../../../../blog';
+import { breadcrumbLd, collectionPageLd } from '../../../../seo';
+
+interface Props {
+  tag: string;
+  posts: PostEn[];
+}
+
+export async function getStaticPaths() {
+  return (await getTagGroupsEn()).map(([tag, posts]) => ({
+    params: { tag: tagSlug(tag) },
+    props: { tag, posts },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+const site = Astro.site!;
+const path = tagPathEn(tag);
+const title = `${tag} articles`;
+const featured = posts[0]!.data.title;
+const description = `Read Max's articles on ${tag}, including "${featured}"${posts.length > 1 ? ' and more' : ''}.`;
+const dateModified = latestPostDate(posts as never);
+const collectionLd = collectionPageLd(site, path, title, description, dateModified);
+const crumbs = breadcrumbLd(site, [
+  { name: 'Home', path: '/en/' },
+  { name: 'Blog', path: '/en/blog/' },
+  { name: 'Tags', path: '/en/blog/tags/' },
+  { name: tag, path },
+]);
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonLd={[collectionLd, crumbs]}
+  noAlternate
+  alternatePathOverride="/blog/"
+>
+  <div class="page-head">
+    <h1>{title}</h1>
+    <p>{description}</p>
+  </div>
+  <div class="blog-list-layout">
+    <TagSidebar current={tag} lang="en" />
+    <PostList posts={posts} lang="en" />
+  </div>
+</Base>
+
+<style>
+  @media (width < 960px) {
+    h1 {
+      font-size: clamp(2rem, 9vw, 2.6rem);
+    }
+  }
+</style>

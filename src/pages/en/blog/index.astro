@@ -1,0 +1,29 @@
+---
+import PostList from '../../../components/PostList.astro';
+import TagSidebar from '../../../components/TagSidebar.astro';
+import Base from '../../../layouts/Base.astro';
+import { breadcrumbLd, collectionPageLd } from '../../../seo';
+import { getPostsEn } from '../../../blog';
+
+const posts = await getPostsEn();
+const title = 'Blog';
+const description =
+  'Hands-on articles on AI coding, Claude Code, technical SEO, and website security — from dev tools and workflows to e-commerce case studies, organized by topic.';
+const site = Astro.site!;
+const collectionLd = collectionPageLd(site, '/en/blog/', title, description);
+const crumbs = breadcrumbLd(site, [
+  { name: 'Home', path: '/en/' },
+  { name: title, path: '/en/blog/' },
+]);
+---
+
+<Base title={title} description={description} jsonLd={[collectionLd, crumbs]}>
+  <div class="page-head">
+    <h1>{title}</h1>
+    <p>Tools and lessons from AI coding practice, to make your vibe coding journey smoother.</p>
+  </div>
+  <div class="blog-list-layout">
+    <TagSidebar lang="en" />
+    <PostList posts={posts} lang="en" />
+  </div>
+</Base>

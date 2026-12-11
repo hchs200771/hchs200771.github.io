@@ -1,0 +1,51 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { getPostsEn, getTagGroupsEn, latestPostDate, tagPathEn } from '../../../../blog';
+import { breadcrumbLd, collectionPageLd } from '../../../../seo';
+
+const groups = new Map(await getTagGroupsEn());
+const topics = [
+  { title: 'AI workflows', tags: ['AI Agent', 'AI Agents', 'Claude Code', 'Token', 'Tokens', 'Vibe Coding'] },
+  { title: 'Dev tools & architecture', tags: ['Dev Tools', 'Developer Tools', 'Architecture', 'GitHub', 'Tools', 'Terminal', 'zsh', 'Investing Tools'] },
+  { title: 'E-commerce websites', tags: ['E-commerce', 'Ecommerce', 'Cloudflare'] },
+  { title: 'Website security', tags: ['Security', 'Website Security', 'Information Security'] },
+  { title: 'SEO & AEO', tags: ['SEO', 'AEO', 'Website Management', 'WordPress'] },
+];
+const assigned = new Set(topics.flatMap(({ tags }) => tags));
+const unassigned = [...groups.keys()].filter((tag) => !assigned.has(tag));
+if (unassigned.length > 0) topics.push({ title: 'Other topics', tags: unassigned });
+const title = 'Tags';
+const description =
+  "Browse Max's technical articles by tag: Claude Code, AI agents, e-commerce development, website security, SEO, and more.";
+const site = Astro.site!;
+const collectionLd = collectionPageLd(site, '/en/blog/tags/', title, description, latestPostDate((await getPostsEn()) as never));
+const crumbs = breadcrumbLd(site, [
+  { name: 'Home', path: '/en/' },
+  { name: 'Blog', path: '/en/blog/' },
+  { name: title, path: '/en/blog/tags/' },
+]);
+---
+
+<Base title={title} description={description} jsonLd={[collectionLd, crumbs]} noAlternate alternatePathOverride="/blog/tags/">
+  <div class="page-head">
+    <h1>{title}</h1>
+    <p>{description}</p>
+  </div>
+  {topics.map(({ title, tags }) => {
+    const activeTags = tags.filter((tag) => groups.has(tag));
+    return activeTags.length > 0 && (
+      <section class="prose tag-topic">
+        <h2>{title}</h2>
+        <div class="tag-row">
+          {activeTags.map((tag) => <a class="tag" href={tagPathEn(tag)}>{tag} ({groups.get(tag)?.length})</a>)}
+        </div>
+      </section>
+    );
+  })}
+</Base>
+
+<style>
+  .tag-topic {
+    max-width: none;
+  }
+</style>

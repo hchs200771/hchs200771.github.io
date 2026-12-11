@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import avatar from '../../assets/max-avatar.png';
+import { SITE } from '../../consts';
+import { personId } from '../../seo';
+
+const site = Astro.site!;
+const profileLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: new URL('/en/about/', site).href,
+  inLanguage: 'en',
+  mainEntity: { '@id': personId(site) },
+};
+---
+
+<Base
+  jsonLd={profileLd}
+  title="About Me"
+  description={`${SITE.author}: an AI coding coach with a backend engineering background and years of e-commerce experience. I teach people to build AI automation assistants and take on e-commerce website, technical SEO, and security projects.`}
+>
+  <article class="prose">
+    <div class="about-head">
+      <Image class="about-avatar" src={avatar} alt={`Photo of ${SITE.author}`} width={160} height={160} format="webp" loading="eager" />
+      <div>
+        <h1>About Me</h1>
+        <p class="meta">AI Coding Coach · Website Development</p>
+      </div>
+    </div>
+
+    <p>
+      Hi, I'm {SITE.author}. I'm an AI coding coach with a backend engineering background and years of experience building e-commerce systems. I teach people to build AI automation assistants, and I build brand and e-commerce websites for businesses, handling technical SEO and security.
+    </p>
+    <p>
+      AI has changed how software gets built over the past few years, and I've made it part of my own workflow: from discussing requirements and designing systems to
+      implementation and deployment, AI coding dramatically shortens development time, making it faster and cheaper to turn an idea into something real.
+    </p>
+
+    <h2>How I can help</h2>
+    <ul>
+      <li><strong>AI courses</strong>: No coding experience needed. Starting from installing the tools, you'll build an AI assistant that gets things done for you automatically every day. See <a href="/en/courses/">AI courses</a>.</li>
+      <li><strong>Development services</strong>: E-commerce website development, payment integration, technical SEO, and security audits. See <a href="/en/services/">development services</a>, and examples of my work in the <a href="/en/portfolio/">portfolio</a>.</li>
+    </ul>
+
+    <h2>Technical background</h2>
+    <ul>
+      <li>Backend development: API design, databases, system architecture</li>
+      <li>AI coding workflow: Claude Code, GitHub CLI, automated deployment</li>
+      <li>E-commerce systems: members, shopping carts, inventory, payments, orders, and admin panels</li>
+      <li>From zero to launch: requirements → development → deployment → domain and SEO</li>
+    </ul>
+
+    <p>
+      Have an idea you want to bring to life, or want to learn AI coding? Find me on the <a href="/en/contact/">contact page</a>{
+        SITE.social.line ? ", or message me on LINE (the messaging app most people in Taiwan use) — that's the fastest way to reach me." : '.'
+      }
+    </p>
+  </article>
+</Base>
