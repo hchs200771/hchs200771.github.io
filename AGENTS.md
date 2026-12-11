@@ -59,6 +59,13 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 ### 需要站主自己處理（帳號層級）
 - Google Search Console 提交 `sitemap-index.xml`、Bing Webmaster Tools、自有網域（換網域時同步更新 `astro.config.mjs` 的 `site` 與 `public/robots.txt`）。
 
+### 雙語發文流程（中英文同步）
+- 網站是中英雙語：中文版在根路徑，英文版在 `/en/` 底下，slug 相同以便 hreflang 配對（見 `src/i18n.ts`）。
+- 之後每篇新文章或大幅更新，發文同時在 blogEn collection（`src/content/blog-en/`）建同 slug 的英文版：`title`、`description`、`tags`、圖片 alt text 都翻譯，站內連結指向 `/en/` 對應頁，封面先共用同一檔（英文封面之後再重做）。
+- 文章若用 MDX 互動元件（`src/components/demo/`），英文版要傳 `lang="en"`，元件介面文字（按鈕、標籤、提示、預設值）也要是英文；新增元件時就把 `lang` prop 做進去，預設中文。
+- 上線後驗證 `https://maxdoit.com/en/blog/<slug>/` 回 200 且內容正確，中文版不受影響。
+- 不要改 noindex／robots 設定：有些 noindex 是刻意保留的。
+
 ## Documentation
 
 Full documentation: https://docs.astro.build

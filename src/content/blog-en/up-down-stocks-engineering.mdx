@@ -22,7 +22,7 @@ After the Taiwan market closes each day, the system has to process the top 100 g
 2. **Workers (small models, N in parallel)**: one subprocess per group, each searching the web for news from the past 3 days and writing the group's story
 3. **Finalizer (large model, 1 run)**: reads all the results and writes the summary, the longer-term strategy, and the historical memory
 
-<PipelineDemo />
+<PipelineDemo lang="en" />
 
 The key to this division of labor is that **each layer gets a very narrow task**. The worker prompt states explicitly:
 
@@ -81,7 +81,7 @@ The handling is just as deliberate: **delete the whole sentence; do not rewrite 
 
 The little tool below uses the same rule. Drag the report date forward from August 28 and watch on which day the August and September revenue sentences each become "allowed to write":
 
-<FactCheckDemo />
+<FactCheckDemo lang="en" />
 
 ## 4. A Pipeline That Runs Automatically Every Day Has to Pick Itself Back Up
 

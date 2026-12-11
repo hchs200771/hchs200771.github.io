@@ -5,37 +5,70 @@
  * 可以切換「中途離開超過快取時效」與「每輪多一段寒暄」，看總成本怎麼變。
  * 數字是示意用的相對單位（1 = 一個 input token 的原價），不是實際帳單。
  */
+import type { Lang } from '../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+
+const STRINGS = {
+  zh: {
+    kicker: 'INTERACTIVE · 相對成本示意',
+    title: '同樣 10 輪對話，成本差在哪？',
+    pause: '第 6 輪前離開超過快取時效',
+    chatty: '每輪多 300 token 寒暄與重述',
+    legendRead: '快取命中（0.1×）',
+    legendWrite: '新寫入快取（1.25×）',
+    legendOut: 'Output（5×）',
+    total: '10 輪總成本：',
+    caption:
+      '假設固定前綴（system prompt + tools）2 萬 token、每輪你輸入 500 token、模型回 800 token。單位是「一個 input token 的原價」，只看相對大小。',
+  },
+  en: {
+    kicker: 'INTERACTIVE · RELATIVE COST',
+    title: 'Same 10-turn conversation — where does the cost go?',
+    pause: 'Step away past the cache TTL before turn 6',
+    chatty: 'Add 300 tokens of small talk and restating every turn',
+    legendRead: 'Cache hit (0.1×)',
+    legendWrite: 'New cache write (1.25×)',
+    legendOut: 'Output (5×)',
+    total: 'Total cost over 10 turns:',
+    caption:
+      'Assumes a fixed prefix (system prompt + tools) of 20k tokens, 500 tokens of input from you per turn, and 800 tokens of model output. Units are "the list price of one input token" — only the relative size matters.',
+  },
+} as const;
+
+const t = STRINGS[lang];
 ---
 
-<figure class="demo cache-demo">
+<figure class="demo cache-demo" data-lang={lang}>
   <div class="demo-head">
     <div>
-      <p class="demo-kicker">INTERACTIVE · 相對成本示意</p>
-      <p class="demo-title">同樣 10 輪對話，成本差在哪？</p>
+      <p class="demo-kicker">{t.kicker}</p>
+      <p class="demo-title">{t.title}</p>
     </div>
   </div>
 
   <div class="demo-controls cc-toggles">
-    <label><input type="checkbox" data-pause /> 第 6 輪前離開超過快取時效</label>
-    <label><input type="checkbox" data-chatty /> 每輪多 300 token 寒暄與重述</label>
+    <label><input type="checkbox" data-pause /> {t.pause}</label>
+    <label><input type="checkbox" data-chatty /> {t.chatty}</label>
   </div>
 
   <div class="cc-chart" data-chart aria-hidden="true"></div>
 
   <div class="cc-legend">
-    <span><i class="cc-read"></i>快取命中（0.1×）</span>
-    <span><i class="cc-write"></i>新寫入快取（1.25×）</span>
-    <span><i class="cc-out"></i>Output（5×）</span>
+    <span><i class="cc-read"></i>{t.legendRead}</span>
+    <span><i class="cc-write"></i>{t.legendWrite}</span>
+    <span><i class="cc-out"></i>{t.legendOut}</span>
   </div>
 
   <p class="cc-total">
-    10 輪總成本：<strong data-total></strong>
+    {t.total}<strong data-total></strong>
     <span class="cc-delta" data-delta></span>
   </p>
-  <figcaption class="demo-caption">
-    假設固定前綴（system prompt + tools）2 萬 token、每輪你輸入 500 token、模型回 800 token。
-    單位是「一個 input token 的原價」，只看相對大小。
-  </figcaption>
+  <figcaption class="demo-caption">{t.caption}</figcaption>
 </figure>
 
 <style is:global>
@@ -168,7 +201,8 @@
   }
 
   const sum = (ts: Turn[]) => ts.reduce((s, t) => s + t.read + t.write + t.out, 0);
-  const fmt = (n: number) => `${(n / 10000).toFixed(1)} 萬單位`;
+  const fmt = (n: number, lang: string) =>
+    lang === 'en' ? `${(n / 10000).toFixed(1)} ×10k units` : `${(n / 10000).toFixed(1)} 萬單位`;
 
   function init(root: HTMLElement) {
     if (root.dataset.bound) return;
@@ -209,9 +243,10 @@
         o.style.height = `${(t.out / max) * 100}%`;
       });
       const total = sum(turns);
-      totalEl.textContent = fmt(total);
+      totalEl.textContent = fmt(total, root.dataset.lang ?? 'zh');
       const pct = Math.round((total / baseline - 1) * 100);
-      deltaEl.textContent = pct > 0 ? `比基準多 ${pct}%` : '';
+      deltaEl.textContent =
+        pct > 0 ? (root.dataset.lang === 'en' ? `+${pct}% vs baseline` : `比基準多 ${pct}%`) : '';
     };
 
     pause.addEventListener('change', render);

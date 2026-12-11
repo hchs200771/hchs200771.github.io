@@ -3,6 +3,14 @@
  * 盤後報告三層分工的互動示意：Controller 切族群 → Worker 平行研究 → Finalizer 收斂。
  * 可以拉「同時幾個 worker」看總耗時怎麼變。時間是示意用的模擬值，不是實測數據。
  */
+import type { Lang } from '../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+
 const groups = [
   '晶圓代工', '光通訊/CPO矽光子', 'AI伺服器/系統組裝', 'AI伺服器散熱/機構件',
   'ABF/BT載板', 'CCL/銅箔基板', '低軌衛星/HDI高階PCB', 'DRAM/NAND記憶體模組與控制IC',
@@ -11,20 +19,60 @@ const groups = [
   '工業自動化/機器人', '電源供應器/UPS', '生技新藥/醫材', '特用化學/電子材料',
   '塑化/化工', '鋼鐵/金屬材料', '航太精密零組件', '其他弱勢',
 ];
+
+const groupsEn = [
+  'Foundry', 'Optical comms / CPO silicon photonics', 'AI servers / system assembly', 'AI server cooling / mechanical parts',
+  'ABF/BT substrates', 'CCL / copper-clad laminates', 'LEO satellites / HDI PCBs', 'DRAM/NAND modules & controllers',
+  'Memory packaging & testing', 'Silicon wafers / semi substrates', 'ASIC / IP', 'Power devices / PMICs',
+  'Semi equipment / test interfaces', 'Passive components', 'Connectors / harnesses', 'Networking / switches',
+  'Industrial automation / robotics', 'Power supplies / UPS', 'Biotech / medical devices', 'Specialty chemicals / e-materials',
+  'Petrochemicals / chemicals', 'Steel / metal materials', 'Aerospace precision parts', 'Other laggards',
+];
+
+const STRINGS = {
+  zh: {
+    kicker: 'INTERACTIVE · 模擬示意',
+    title: '三層分工：切題 → 平行研究 → 收斂',
+    concBefore: '同時 ',
+    concAfter: ' 個 worker',
+    run: '▶ 開始',
+    largeModel: '大模型 × 1',
+    smallModels: '小模型 × ',
+    status: '按「開始」看 200 檔股票怎麼被拆開處理。',
+    clock: '模擬耗時 ',
+    caption:
+      '研究階段的瓶頸是等 API，不是本機 CPU，所以併發數拉高，總時間幾乎等比例縮短。拉到 1 再跑一次比較看看。',
+  },
+  en: {
+    kicker: 'INTERACTIVE · SIMULATION',
+    title: 'Three layers: split → research in parallel → converge',
+    concBefore: '',
+    concAfter: ' workers at once',
+    run: '▶ Start',
+    largeModel: 'Large model × 1',
+    smallModels: 'Small models × ',
+    status: 'Press "Start" to see how 200 stocks get split up.',
+    clock: 'Simulated time ',
+    caption:
+      'The bottleneck in the research stage is waiting on APIs, not local CPU, so raising concurrency shortens the total time almost proportionally. Try dragging it down to 1 and running again.',
+  },
+} as const;
+
+const t = STRINGS[lang];
 ---
 
-<figure class="demo pipeline-demo" data-groups={JSON.stringify(groups)}>
+<figure class="demo pipeline-demo" data-lang={lang} data-groups={JSON.stringify(lang === 'en' ? groupsEn : groups)}>
   <div class="demo-head">
     <div>
-      <p class="demo-kicker">INTERACTIVE · 模擬示意</p>
-      <p class="demo-title">三層分工：切題 → 平行研究 → 收斂</p>
+      <p class="demo-kicker">{t.kicker}</p>
+      <p class="demo-title">{t.title}</p>
     </div>
     <div class="demo-controls">
       <label>
-        同時 <strong data-conc-label>10</strong> 個 worker
+        {t.concBefore}<strong data-conc-label>10</strong>{t.concAfter}
         <input type="range" min="1" max="12" value="10" data-conc />
       </label>
-      <button type="button" class="btn primary" data-run>▶ 開始</button>
+      <button type="button" class="btn primary" data-run>{t.run}</button>
     </div>
   </div>
 
@@ -32,17 +80,17 @@ const groups = [
     <div class="pl-stage" data-stage="controller">
       <span class="pl-badge">1</span>
       <span class="pl-name">Controller</span>
-      <span class="pl-model">大模型 × 1</span>
+      <span class="pl-model">{t.largeModel}</span>
     </div>
     <div class="pl-stage" data-stage="workers">
       <span class="pl-badge">2</span>
       <span class="pl-name">Workers</span>
-      <span class="pl-model">小模型 × <span data-conc-label>10</span></span>
+      <span class="pl-model">{t.smallModels}<span data-conc-label>10</span></span>
     </div>
     <div class="pl-stage" data-stage="finalizer">
       <span class="pl-badge">3</span>
       <span class="pl-name">Finalizer</span>
-      <span class="pl-model">大模型 × 1</span>
+      <span class="pl-model">{t.largeModel}</span>
     </div>
   </div>
 
@@ -50,13 +98,10 @@ const groups = [
   <ul class="pl-groups" data-group-list></ul>
 
   <div class="pl-footer">
-    <span data-status>按「開始」看 200 檔股票怎麼被拆開處理。</span>
-    <span class="pl-clock">模擬耗時 <strong data-clock>0:00</strong></span>
+    <span data-status>{t.status}</span>
+    <span class="pl-clock">{t.clock}<strong data-clock>0:00</strong></span>
   </div>
-  <figcaption class="demo-caption">
-    研究階段的瓶頸是等 API，不是本機 CPU，所以併發數拉高，總時間幾乎等比例縮短。
-    拉到 1 再跑一次比較看看。
-  </figcaption>
+  <figcaption class="demo-caption">{t.caption}</figcaption>
 </figure>
 
 <style is:global>
@@ -262,6 +307,7 @@ const groups = [
     if (root.dataset.bound) return;
     root.dataset.bound = '1';
 
+    const en = root.dataset.lang === 'en';
     const groups: string[] = JSON.parse(root.dataset.groups ?? '[]');
     const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
     const stocksEl = $<HTMLElement>('[data-stocks]');
@@ -299,7 +345,9 @@ const groups = [
 
       // 1. Controller：200 檔 → 族群 task
       stage('controller').classList.add('active');
-      statusEl.textContent = 'Controller 正在把 200 檔股票歸成族群……';
+      statusEl.textContent = en
+        ? 'Controller is grouping 200 stocks into sectors…'
+        : 'Controller 正在把 200 檔股票歸成族群……';
       stocksEl.classList.add('sorted');
       const cards = groups.map((name) => {
         const li = document.createElement('li');
@@ -318,7 +366,9 @@ const groups = [
       // 2. Workers：有限併發的 queue
       const limit = Number(conc.value);
       stage('workers').classList.add('active');
-      statusEl.textContent = `${limit} 個 worker 平行上網研究，一個族群一個……`;
+      statusEl.textContent = en
+        ? `${limit} workers researching online in parallel, one sector each…`
+        : `${limit} 個 worker 平行上網研究，一個族群一個……`;
       const lens = durations(cards.length);
       const researchStart = clock;
       let next = 0;
@@ -351,15 +401,19 @@ const groups = [
 
       // 3. Finalizer：收斂成一份報告
       stage('finalizer').classList.add('active');
-      statusEl.textContent = 'Finalizer 讀取骨架檔，寫總結與長線策略……';
+      statusEl.textContent = en
+        ? 'Finalizer is reading the skeleton files and writing the summary and longer-term strategy…'
+        : 'Finalizer 讀取骨架檔，寫總結與長線策略……';
       cards.forEach((c) => c.classList.add('merged'));
       for (let i = 0; i < 20; i++) {
         tick(6);
         await sleep(40);
       }
       stage('finalizer').classList.replace('active', 'done');
-      statusEl.textContent = `完成：${cards.length} 個族群，${limit} 個 worker 平行研究。`;
-      runBtn.textContent = '↻ 再跑一次';
+      statusEl.textContent = en
+        ? `Done: ${cards.length} sectors, researched in parallel by ${limit} workers.`
+        : `完成：${cards.length} 個族群，${limit} 個 worker 平行研究。`;
+      runBtn.textContent = en ? '↻ Run again' : '↻ 再跑一次';
       runBtn.disabled = false;
       conc.disabled = false;
     });

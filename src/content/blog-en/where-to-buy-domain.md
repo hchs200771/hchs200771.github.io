@@ -1,6 +1,6 @@
 ---
 title: Where to Buy a Domain? Comparing .com Prices at 6 Registrars
-description: "Where to buy a domain: .com registrar prices compared — Cloudflare, Namecheap, GoDaddy, HiNet and Pumo first-year vs renewal costs, privacy and support."
+description: "Where to buy a domain: .com prices at 6 registrars compared — Cloudflare, Porkbun, Namecheap, GoDaddy, HiNet and Pumo first-year vs renewal costs, privacy and support."
 pubDate: 2026-12-07
 updatedDate: 2026-12-10
 cover: /images/where-to-buy-domain-cover.webp
@@ -14,7 +14,7 @@ draft: false
 
 This site's domain, `maxdoit.com`, was bought from Cloudflare. This article explains why I chose Cloudflare, and brings in HiNet and Pumo, two registrars commonly used in Taiwan, for comparison. All prices are the list prices for a .com checked on each registrar's official website on December 7, 2026, and every price comes with a screenshot from the official site.
 
-## .com Prices at Five Registrars at a Glance
+## .com Prices at 6 Registrars at a Glance
 
 | Registrar | First year | Renewal (per year) | WHOIS privacy protection | Chinese-language support |
 | --- | --- | --- | --- | --- |
