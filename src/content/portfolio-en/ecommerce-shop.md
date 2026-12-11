@@ -1,5 +1,5 @@
 ---
-title: Sea Breeze Daily ・ An All-Cloudflare E-commerce Site Built with Prompts
+title: Haifeng Daily ・ An All-Cloudflare E-commerce Site Built with Prompts
 description: "From membership and cart to oversell-proof ordering and ECPay credit-card payment, the whole store runs on Cloudflare. The code was written by AI; I used prompts to turn security and performance into requirements."
 url: https://ecommerce-storefront.ecommerce-api.workers.dev/
 cover: ../../assets/portfolio/ecommerce-shop.jpg
@@ -9,7 +9,7 @@ order: 2
 
 ## The problem this project solves
 
-I built "Sea Breeze Daily" to handle, right at design time, the four pitfalls small online stores commonly hit:
+I built "Haifeng Daily" to handle, right at design time, the four pitfalls small online stores commonly hit:
 
 - **Overselling**: two people order the last item at the same time, and both succeed
 - **Duplicate orders**: a network hiccup or a double-click turns into two orders
