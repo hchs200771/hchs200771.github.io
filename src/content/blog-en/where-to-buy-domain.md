@@ -3,14 +3,14 @@ title: Where to Buy a Domain? Comparing .com Prices at 6 Registrars
 description: "Where to buy a domain: .com prices at 6 registrars compared — Cloudflare, Porkbun, Namecheap, GoDaddy, HiNet and Pumo first-year vs renewal costs, privacy and support."
 pubDate: 2026-12-07
 updatedDate: 2026-12-10
-cover: /images/where-to-buy-domain-cover.webp
+cover: /images/where-to-buy-domain-cover-en.webp
 tags: [Cloudflare, Website Management]
 draft: false
 ---
 
 **When buying a domain, the price that matters most is not the first-year price — it's the renewal price, because you pay it every year from year two onward. For a .com, Cloudflare charges US$11.17 a year, the same for the first year and renewals, making it the cheapest in this comparison. Taiwan registrars Pumo (捕夢網) and HiNet cost more, but they offer Chinese-language phone support and can also sell you a .tw domain.**
 
-![Where to buy a domain? A woman at a desk searching for a domain name on her laptop, with three price tags on the desk: Cloudflare US$11.17, Namecheap renewal US$19.98, HiNet NT$880](/images/where-to-buy-domain-cover.webp)
+![Where to buy a domain? Max at a desk searching for a domain name on his laptop, with three price tags on the desk: Cloudflare US$11.17, Namecheap renewal US$19.98, HiNet NT$880](/images/where-to-buy-domain-cover-en.webp)
 
 This site's domain, `maxdoit.com`, was bought from Cloudflare. This article explains why I chose Cloudflare, and brings in HiNet and Pumo, two registrars commonly used in Taiwan, for comparison. All prices are the list prices for a .com checked on each registrar's official website on December 7, 2026, and every price comes with a screenshot from the official site.
 

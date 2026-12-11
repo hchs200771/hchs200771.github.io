@@ -3,14 +3,14 @@ title: How Much Does a Website Cost? Why Quotes Differ by 3x and 8 Things to Ask
 description: Website cost in Taiwan ranges from NT$10,000 to NT$500,000+. Compare 2026 web design pricing by site type, yearly fees, and contract details to check.
 pubDate: 2026-12-09
 updatedDate: 2026-12-10
-cover: /images/website-cost-cover.webp
+cover: /images/website-cost-cover-en.webp
 tags: [Website Management, E-commerce]
 draft: false
 ---
 
 **Website cost mainly comes down to three things: the type of website, how customized it is, and which features it needs. In Taiwan's published 2026 market rates, a template-based brand website costs roughly NT$15,000–60,000, a fully custom brand website starts at NT$150,000, and a custom e-commerce website starts at NT$200,000. When comparing quotes, don't look only at the total price: whose name the domain is registered under, how many revisions are included, and how much you will pay each year after launch are what decide whether a quote is actually good value.**
 
-![How much does a website cost? A small business owner compares three quotes at a desk: template NT$15,000–60,000, semi-custom NT$60,000–150,000, fully custom from NT$150,000](/images/website-cost-cover.webp)
+![How much does a website cost? Max compares three website quotes at a desk: template NT$15,000–60,000, semi-custom NT$60,000–150,000, fully custom from NT$150,000](/images/website-cost-cover-en.webp)
 
 People searching for "web design" or "website development" most often ask one question: "So how much does it cost?" I am a backend engineer who also takes on website projects. In this post, I have gathered the published rates from several web design companies and added an engineer's perspective: where each part of the money goes, and why two quotes can differ by as much as 3x.
 
