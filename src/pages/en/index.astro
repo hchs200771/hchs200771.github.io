@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PortfolioCard from '../../components/PortfolioCard.astro';
+import HomeHero from '../../components/HomeHero.astro';
+import EditorialPostList from '../../components/EditorialPostList.astro';
 import { SITE } from '../../consts';
 import { authorRef } from '../../seo';
 
@@ -12,7 +14,7 @@ const projects = (await getCollection('portfolioEn'))
 
 const posts = (await getCollection('blogEn', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+  .slice(0, 5);
 
 const site = Astro.site!;
 const websiteLd = {
@@ -33,29 +35,34 @@ const websiteLd = {
   title="AI Coaching × Website Development"
   description="AI coding courses and website development by Max. Learn to build your own AI automation assistants, or hire an experienced backend engineer to build brand and e-commerce websites with payment integration, technical SEO, and security."
 >
-  <section class="hero split-hero">
-    <p class="kicker">AI Coaching × Website Development</p>
-    <h1>Let technology work for you,<br />instead of working for technology.</h1>
-    <p class="lede">
-      I'm {SITE.author}, a backend engineer with years of e-commerce experience. I teach students to build their own AI automation assistants.<br />
-      I also build secure, maintainable, search-friendly brand and e-commerce websites.
-    </p>
-  </section>
+  <HomeHero lang="en" />
 
-  <div class="split-grid">
-    <article class="service-card split-card">
-      <div class="tag-row"><span class="tag">I want to learn AI</span></div>
-      <h2>Hand repetitive work to AI, and take your time back</h2>
-      <p>No coding experience needed. Starting from installing the tools, you'll build an AI assistant that organizes information and handles everyday tasks for you automatically.</p>
-      <a class="btn primary" href="/en/courses/">See AI courses →</a>
-    </article>
-    <article class="service-card split-card alt">
-      <div class="tag-row"><span class="tag">I need technical services</span></div>
-      <h2>You don't just need a website — you need a system that makes money</h2>
-      <p>Brand websites, e-commerce website development, payment integration, SEO, and security audits. Built by an engineer directly, with someone you can still reach for maintenance after launch.</p>
-      <a class="btn primary" href="/en/services/">See development services →</a>
-    </article>
-  </div>
+  <section class="section" aria-label="Services">
+    <div class="section-head">
+      <h2>Services</h2>
+      <span class="plate-label">PL. II · <span>What I Do</span></span>
+    </div>
+    <div class="plate-svc">
+      <article>
+        <p class="plate-no">No. 01</p>
+        <h3>AI Agent Coaching</h3>
+        <p>From concepts to practice: automation workflows, AI work assistants, and token-efficient architecture.</p>
+        <a href="/en/courses/">See AI courses →</a>
+      </article>
+      <article>
+        <p class="plate-no">No. 02</p>
+        <h3>E-commerce Development</h3>
+        <p>Secure, fast online stores that handle overselling, duplicate orders, and payment integration.</p>
+        <a href="/en/services/">See development services →</a>
+      </article>
+      <article>
+        <p class="plate-no">No. 03</p>
+        <h3>Personal-Brand Websites</h3>
+        <p>Brand websites that Google and AI can both find, with technical SEO and performance built in.</p>
+        <a href="/en/services/">See development services →</a>
+      </article>
+    </div>
+  </section>
 
   <section class="section">
     <div class="section-head">
@@ -72,21 +79,7 @@ const websiteLd = {
       <h2>Latest articles</h2>
       <a href="/en/blog/">All articles →</a>
     </div>
-    <ul class="post-list">
-      {
-        posts.map((post) => (
-          <li class="post-item">
-            <a href={`/en/blog/${post.id}/`}>
-              <p class="meta">
-                {post.data.pubDate.toISOString().slice(0, 10)}
-              </p>
-              <h3>{post.data.title}</h3>
-              <p>{post.data.description}</p>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <EditorialPostList posts={posts} lang="en" headingLevel={3} />
   </section>
 
   <section class="cta-band" data-track-location={SITE.ga4Id ? 'cta' : undefined}>

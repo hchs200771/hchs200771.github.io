@@ -1,6 +1,5 @@
 ---
-import PostList from '../../components/PostList.astro';
-import TagSidebar from '../../components/TagSidebar.astro';
+import EditorialPostList from '../../components/EditorialPostList.astro';
 import Base from '../../layouts/Base.astro';
 import { breadcrumbLd, collectionPageLd } from '../../seo';
 import { getPosts } from '../../blog';
@@ -18,11 +17,9 @@ const crumbs = breadcrumbLd(site, [
 
 <Base title={title} description={description} jsonLd={[collectionLd, crumbs]}>
   <div class="page-head">
+    <p class="plate-label">PL. II · <span>Field Notes</span></p>
     <h1>{title}</h1>
     <p>分享 AI Coding 的工具與心得，讓你在 Vibe Coding 的路上更順。</p>
   </div>
-  <div class="blog-list-layout">
-    <TagSidebar />
-    <PostList posts={posts} />
-  </div>
+  <EditorialPostList posts={posts} filter />
 </Base>

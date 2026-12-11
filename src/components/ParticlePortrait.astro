@@ -1,0 +1,132 @@
+---
+import { getImage } from 'astro:assets';
+import avatar from '../assets/max-avatar.png';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+// 粒子採樣只需要小圖，輸出 400px WebP 控制體積
+const sample = await getImage({ src: avatar, width: 400, height: 400, format: 'webp' });
+const caption =
+  lang === 'en' ? 'Fig. 01 — Specimen: Max · move your cursor' : 'Fig. 01 — Specimen: Max · 移動滑鼠試試';
+const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
+---
+
+<figure class="particle-fig">
+  <div class="particle-box">
+    <img
+      class="particle-fallback"
+      src={sample.src}
+      width="400"
+      height="400"
+      alt={alt}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <canvas class="particle-canvas" width="760" height="760" aria-hidden="true" data-src={sample.src}></canvas>
+  </div>
+  <figcaption class="plate-label">{caption}</figcaption>
+</figure>
+
+<script>
+  // 粒子肖像：照片採樣成深藍光點＋橘色點綴，滑鼠靠近散開、離開重組。
+  // 效能：IntersectionObserver 離開畫面暫停；prefers-reduced-motion 只畫靜態一幀；
+  // 觸控不攔截（pointer 只認 mouse/pen，canvas touch-action: pan-y 不干擾捲動）。
+  document.querySelectorAll<HTMLCanvasElement>('.particle-canvas').forEach((cv) => {
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const img = new Image();
+    img.onload = () => {
+      const S = 140;
+      const off = document.createElement('canvas');
+      off.width = off.height = S;
+      const octx = off.getContext('2d');
+      if (!octx) return;
+      octx.drawImage(img, 0, 0, S, S);
+      const data = octx.getImageData(0, 0, S, S).data;
+      const scale = cv.width / S;
+      type Pt = { hx: number; hy: number; x: number; y: number; r: number; c: string };
+      const pts: Pt[] = [];
+      for (let y = 0; y < S; y++) {
+        for (let x = 0; x < S; x++) {
+          const i = (y * S + x) * 4;
+          const lum = (data[i] * 0.3 + data[i + 1] * 0.59 + data[i + 2] * 0.11) / 255;
+          if (lum < 0.93 && Math.random() < 0.95) {
+            pts.push({
+              hx: x * scale,
+              hy: y * scale,
+              x: reduced ? x * scale : Math.random() * cv.width,
+              y: reduced ? y * scale : Math.random() * cv.height,
+              r: 0.9 + (1 - lum) * 2.2,
+              c: lum < 0.35 ? '#22304a' : Math.random() < 0.16 ? '#e86a17' : '#8fa3bd',
+            });
+          }
+        }
+      }
+      const draw = () => {
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        for (const p of pts) {
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, 7);
+          ctx.fill();
+        }
+      };
+      // canvas 就緒後才隱藏 fallback 照片（無 JS 時仍看得到照片）
+      cv.classList.add('ready');
+      if (reduced) {
+        draw();
+        return;
+      }
+      let mx = -9999;
+      let my = -9999;
+      cv.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const r = cv.getBoundingClientRect();
+        mx = ((e.clientX - r.left) * cv.width) / r.width;
+        my = ((e.clientY - r.top) * cv.height) / r.height;
+      });
+      cv.addEventListener('pointerleave', () => {
+        mx = my = -9999;
+      });
+      let running = false;
+      let raf = 0;
+      const anim = () => {
+        if (!running) return;
+        for (const p of pts) {
+          p.x += (p.hx - p.x) * 0.055;
+          p.y += (p.hy - p.y) * 0.055;
+          const ddx = p.x - mx;
+          const ddy = p.y - my;
+          const d2 = ddx * ddx + ddy * ddy;
+          if (d2 < 9000) {
+            const d = Math.sqrt(d2) || 1;
+            const f = ((95 - d) / 95) * 7;
+            p.x += (ddx / d) * f;
+            p.y += (ddy / d) * f;
+          }
+        }
+        draw();
+        raf = requestAnimationFrame(anim);
+      };
+      new IntersectionObserver(
+        (entries) => {
+          const visible = entries[0].isIntersecting && !document.hidden;
+          if (visible && !running) {
+            running = true;
+            raf = requestAnimationFrame(anim);
+          } else if (!visible && running) {
+            running = false;
+            cancelAnimationFrame(raf);
+          }
+        },
+        { threshold: 0.05 },
+      ).observe(cv);
+    };
+    img.src = cv.dataset.src ?? '';
+  });
+</script>

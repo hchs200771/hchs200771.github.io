@@ -1,0 +1,63 @@
+---
+import ParticlePortrait from './ParticlePortrait.astro';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+const sub = en
+  ? 'I teach you to automate your work with AI, and I build e-commerce and personal-brand websites.'
+  : '教你用 AI 把工作自動化，也接電商與個人品牌網站開發。';
+---
+
+<section class="plate-hero">
+  <div>
+    <p class="plate-label">PL. I &nbsp;·&nbsp; <span>MAXDOIT.COM</span> &nbsp;·&nbsp; 2026</p>
+    {
+      en ? (
+        <h1 class="plate-h1">
+          AI Coaching
+          <br />
+          <em>×</em> Website Development
+        </h1>
+      ) : (
+        <h1 class="plate-h1">
+          AI 教練
+          <br />
+          <em>×</em> 網站製作
+        </h1>
+      )
+    }
+    <p class="plate-sub" aria-label={sub}><span class="decode" aria-hidden="true">{sub}</span></p>
+    <div class="plate-cta">
+      <a class="btn primary" href={en ? '/en/courses/' : '/courses/'}>{en ? 'See AI courses' : '看 AI 課程'}</a>
+      <a class="btn" href={en ? '/en/services/' : '/services/'}>{en ? 'Hire me to build' : '找我做網站'}</a>
+    </div>
+  </div>
+  <ParticlePortrait lang={lang} />
+</section>
+
+<script>
+  // 副標題文字解碼：只播一次，prefers-reduced-motion 直接顯示原文
+  document.querySelectorAll<HTMLElement>('.decode').forEach((el) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const target = el.textContent ?? '';
+    const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$';
+    let frame = 0;
+    const tick = () => {
+      frame++;
+      el.textContent = target
+        .split('')
+        .map((c, i) =>
+          i < frame * 0.9 || ' ，。'.includes(c) ? c : glyphs[(Math.random() * glyphs.length) | 0],
+        )
+        .join('');
+      if (frame * 0.9 < target.length) requestAnimationFrame(tick);
+      else el.textContent = target;
+    };
+    tick();
+  });
+</script>

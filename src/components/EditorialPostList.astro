@@ -1,0 +1,120 @@
+---
+import { formatDate, postPath, postPathEn, readingMinutes, tagPath, tagPathEn, type AnyPost } from '../blog';
+import type { Lang } from '../i18n';
+
+interface Props {
+  posts: AnyPost[];
+  lang?: Lang;
+  /** 顯示標籤篩選列（淡化不符合的文章，不移除） */
+  filter?: boolean;
+  /** 標題層級：列表頁接在 H1 下用 2，首頁接在 H2 下用 3 */
+  headingLevel?: 2 | 3;
+}
+
+const { posts, lang = 'zh', filter = false, headingLevel = 2 } = Astro.props;
+const toPost = lang === 'en' ? postPathEn : postPath;
+const toTag = lang === 'en' ? tagPathEn : tagPath;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+
+// 篩選分類對應既有標籤（標籤本身不改，分類只是篩選入口）
+const CATEGORIES =
+  lang === 'en'
+    ? [
+        { key: 'all', label: 'All', tags: [] as string[] },
+        { key: 'web', label: 'Websites', tags: ['Website Management', 'Website Operations', 'E-commerce'] },
+        { key: 'seo', label: 'SEO / GEO', tags: ['SEO', 'AEO'] },
+        { key: 'ai', label: 'AI in Practice', tags: ['Claude Code', 'Vibe Coding', 'AI Agent'] },
+        { key: 'security', label: 'Security', tags: ['Information Security'] },
+      ]
+    : [
+        { key: 'all', label: '全部', tags: [] as string[] },
+        { key: 'web', label: '網站製作', tags: ['網站經營', '電商'] },
+        { key: 'seo', label: 'SEO / GEO', tags: ['SEO', 'AEO'] },
+        { key: 'ai', label: 'AI 實戰', tags: ['Claude Code', 'Vibe Coding', 'AI Agent'] },
+        { key: 'security', label: '資安', tags: ['資訊安全'] },
+      ];
+
+const catsOf = (post: AnyPost) =>
+  CATEGORIES.filter((c) => c.key !== 'all' && post.data.tags.some((t) => c.tags.includes(t)))
+    .map((c) => c.key)
+    .join(' ');
+
+const coverOf = (post: AnyPost) =>
+  typeof post.data.cover === 'string' ? post.data.cover : undefined;
+---
+
+{
+  filter && (
+    <div class="plate-filters" role="group" aria-label={lang === 'en' ? 'Filter articles by topic' : '依主題篩選文章'}>
+      {CATEGORIES.map((c, i) => (
+        <button type="button" class:list={['plate-filter-btn', { on: i === 0 }]} data-filter={c.key} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {c.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+<ol class="plate-list">
+  {
+    posts.map((post, i) => (
+      <li class="plate-item" data-cats={catsOf(post)}>
+        <span class="plate-no" aria-hidden="true">
+          FIG. {String(i + 2).padStart(2, '0')}
+        </span>
+        <div class="plate-main">
+          <p class="plate-date">
+            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            {' · '}
+            {lang === 'en'
+              ? `${readingMinutes(post.body ?? '')} min read`
+              : `閱讀約 ${readingMinutes(post.body ?? '')} 分鐘`}
+          </p>
+          <Heading class="plate-title">
+            <a href={toPost(post.id)}>{post.data.title}</a>
+          </Heading>
+          <p class="plate-desc">{post.data.description}</p>
+          {post.data.tags.length > 0 && (
+            <p class="plate-tags">
+              {post.data.tags.map((tag) => (
+                <a href={toTag(tag)}>#{tag}</a>
+              ))}
+            </p>
+          )}
+        </div>
+        {coverOf(post) ? (
+          <a class="plate-thumb" href={toPost(post.id)} tabindex="-1" aria-hidden="true">
+            <img src={coverOf(post)} alt="" width="240" height="126" loading="lazy" />
+          </a>
+        ) : (
+          <span class="plate-arrow" aria-hidden="true">
+            →
+          </span>
+        )}
+      </li>
+    ))
+  }
+</ol>
+
+{
+  filter && (
+    <script>
+      // 篩選用淡化而非移除：保留完整列表脈絡，不符合的整列降到 22% 不透明度
+      document.querySelectorAll('.plate-filters').forEach((bar) => {
+        bar.addEventListener('click', (e) => {
+          const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.plate-filter-btn');
+          if (!btn) return;
+          bar.querySelectorAll('.plate-filter-btn').forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('on', on);
+            b.setAttribute('aria-pressed', String(on));
+          });
+          const key = btn.dataset.filter;
+          document.querySelectorAll<HTMLElement>('.plate-item').forEach((item) => {
+            const cats = (item.dataset.cats ?? '').split(' ');
+            item.classList.toggle('dim', key !== 'all' && !cats.includes(key ?? ''));
+          });
+        });
+      });
+    </script>
+  )
+}
