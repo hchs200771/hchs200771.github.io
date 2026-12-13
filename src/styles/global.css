@@ -272,6 +272,8 @@ main.container {
 .section-head {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
   justify-content: space-between;
   margin-bottom: 1.5rem;
 }
@@ -1483,9 +1485,8 @@ h3 {
   color: var(--text);
 }
 
-.home-paths { margin-top: 0; }
 .plate-svc a { text-decoration: underline; text-underline-offset: .22em; font-weight: 700; }
-.plate-svc h2 {
+.plate-svc h3 {
   font-size: 1.25rem;
   font-weight: 500;
   margin: 0.6rem 0 0.5rem;

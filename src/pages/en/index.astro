@@ -1,8 +1,20 @@
 ---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import PortfolioCard from '../../components/PortfolioCard.astro';
 import HomeHero from '../../components/HomeHero.astro';
+import EditorialPostList from '../../components/EditorialPostList.astro';
 import { SITE } from '../../consts';
 import { authorRef } from '../../seo';
+
+const projects = (await getCollection('portfolioEn'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const posts = (await getCollection('blogEn', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5);
 
 const site = Astro.site!;
 const websiteLd = {
@@ -23,20 +35,68 @@ const websiteLd = {
   description="Save time with AI and grow your business with a well-built website. Practical AI coaching and e-commerce development from Max, a backend engineer with years of e-commerce systems experience."
 >
   <HomeHero lang="en" />
-  <section class="section home-paths" aria-label="Choose the support you need">
+
+  <section class="section" aria-label="Services">
+    <div class="section-head">
+      <h2>Services</h2>
+      <span class="plate-label">PL. II · <span>What I Do</span></span>
+    </div>
     <div class="plate-svc">
       <article>
         <p class="plate-no">01 · LEARN</p>
-        <h2>Put AI to work in your day</h2>
+        <h3>Put AI to work in your day</h3>
         <p>Hands-on coaching for non-engineers to build useful AI assistants and automate everyday work.</p>
         <a href="/en/courses/">Explore AI coaching →</a>
       </article>
       <article>
         <p class="plate-no">02 · HIRE</p>
-        <h2>Make your website work for your business</h2>
+        <h3>Make your website work for your business</h3>
         <p>Business websites built by a backend engineer with years of e-commerce experience, including payments, technical SEO, and security.</p>
         <a href="/en/services/">Explore development services →</a>
       </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Featured work</h2>
+      <a href="/en/portfolio/">All work →</a>
+    </div>
+    <div class="gallery">
+      {projects.map((p) => <PortfolioCard project={p} lang="en" />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Latest articles</h2>
+      <a href="/en/blog/">All articles →</a>
+    </div>
+    <EditorialPostList posts={posts} lang="en" headingLevel={3} />
+  </section>
+
+  <section class="cta-band" data-track-location={SITE.ga4Id ? 'cta' : undefined}>
+    <h2>Not sure where to start?</h2>
+    <p>{SITE.social.line ? 'Message me on LINE (the messaging app most people in Taiwan use) and tell me about your situation' : 'Tell me about your situation'}, and I'll help you decide whether to learn it yourself or have it built.</p>
+    <div class="cta-row">
+      {
+        SITE.social.line ? (
+          <>
+            <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">
+              Chat on LINE
+            </a>
+            <a class="btn" href="/en/contact/">Other ways to contact me</a>
+            {SITE.lineQr && (
+              <figure class="cta-qr">
+                <Image class="line-qr" src={SITE.lineQr} alt="QR code for my official LINE account" width={128} height={128} format="webp" quality="max" loading="lazy" />
+                <figcaption>Or scan with your phone to add me</figcaption>
+              </figure>
+            )}
+          </>
+        ) : (
+          <a class="btn primary" href="/en/contact/">Contact me</a>
+        )
+      }
     </div>
   </section>
 </Base>

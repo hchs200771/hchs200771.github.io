@@ -20,6 +20,10 @@ const sub = en
       {en ? <>Save time with AI.<br /><em>Grow</em> with your website.</> : <>讓 AI 幫你省時間，<br />讓網站幫你做生意。</>}
     </h1>
     <p class="plate-sub">{sub}</p>
+    <div class="plate-cta">
+      <a class="btn primary" href={en ? '/en/courses/' : '/courses/'}>{en ? 'Explore AI coaching' : '了解 AI 課程'}</a>
+      <a class="btn" href={en ? '/en/services/' : '/services/'}>{en ? 'Explore development services' : '了解接案服務'}</a>
+    </div>
   </div>
   <ParticlePortrait lang={lang} />
 </section>
