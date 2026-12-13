@@ -56,11 +56,8 @@ const coverOf = (post: AnyPost) =>
 }
 <ol class="plate-list">
   {
-    posts.map((post, i) => (
+    posts.map((post) => (
       <li class="plate-item" data-cats={catsOf(post)}>
-        <span class="plate-no" aria-hidden="true">
-          FIG. {String(i + 2).padStart(2, '0')}
-        </span>
         <div class="plate-main">
           <p class="plate-date">
             <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>

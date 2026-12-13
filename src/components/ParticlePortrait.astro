@@ -11,7 +11,7 @@ const { lang = 'zh' } = Astro.props;
 // 粒子採樣只需要小圖，輸出 400px WebP 控制體積
 const sample = await getImage({ src: avatar, width: 400, height: 400, format: 'webp' });
 const caption =
-  lang === 'en' ? 'Fig. 01 — Specimen: Max · move your cursor' : 'Fig. 01 — Specimen: Max · 移動滑鼠試試';
+  lang === 'en' ? 'Move your cursor over the portrait' : '移動滑鼠試試';
 const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
 ---
 

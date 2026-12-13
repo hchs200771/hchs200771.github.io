@@ -1539,7 +1539,7 @@ h3 {
 
 .plate-item {
   display: grid;
-  grid-template-columns: 5.4rem minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 1.1rem;
   align-items: start;
   padding: 1.4rem 0;
@@ -1555,14 +1555,6 @@ h3 {
   .plate-item {
     transition: none;
   }
-}
-
-.plate-item .plate-no {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  color: var(--plate-faint);
-  padding-top: 0.35rem;
 }
 
 .plate-date {
@@ -1624,14 +1616,6 @@ h3 {
 }
 
 @media (max-width: 640px) {
-  .plate-item {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .plate-item .plate-no {
-    display: none;
-  }
-
   .plate-thumb img {
     width: 104px;
     height: 55px;
@@ -1641,4 +1625,11 @@ h3 {
 /* 粒子 canvas 就緒後隱藏 fallback 照片，避免白底方框透出 */
 .particle-box:has(.particle-canvas.ready) .particle-fallback {
   opacity: 0;
+}
+
+/* 頭像互動提示：觸控裝置不會觸發互動，不顯示 */
+@media (hover: none) {
+  .particle-fig figcaption {
+    display: none;
+  }
 }
