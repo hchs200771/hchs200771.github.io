@@ -1313,7 +1313,7 @@ h3 {
 
 .plate-h1 em {
   font-style: italic;
-  color: var(--accent);
+  color: var(--accent-dim);
 }
 
 .plate-sub {
