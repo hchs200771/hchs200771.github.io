@@ -110,6 +110,11 @@ a:hover {
 }
 
 .nav-links a {
+  /* 點擊區至少 44px 高，過 Lighthouse target-size（WCAG 2.5.8） */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.25rem;
   color: var(--text-muted);
   font-size: 0.95rem;
 }
