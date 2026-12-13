@@ -1,0 +1,165 @@
+---
+title: "Why Use a Cloud AI Agent When You Can Remote-Control the AI on Your Computer?"
+description: "Claude Code Remote Control, Codex remote, Tailscale, and cloud agents like Muse compared: does the AI use your computer or a cloud machine, and must yours stay on?"
+pubDate: 2026-12-13
+tags: [Claude Code, AI Agent, Developer Tools, Vibe Coding]
+---
+
+**Remote Control and Codex's phone remote let you "remote-control your own computer" from your phone. Cloud agents like Muse "rent a computer that never shuts down" to work for you. Neither replaces the other. The difference is which computer the AI works on, and whether you're fine leaving yours on.**
+
+I occasionally use Claude Code's Remote Control and Codex's phone remote, and I find them handy — but when I'm out, I mostly use Muse. Someone once asked me: "If your phone can already connect back to your own computer, why would you need an AI agent like Meta's Muse?" It's a good question, because it gets at the core difference between these tools.
+
+Below I compare four approaches: Claude Code Remote Control, Codex remote connections, Tailscale, and cloud agents.
+
+## The four approaches in one table
+
+An analogy first: Remote Control is like leaving your home computer on and using your phone as the remote. A cloud agent is like hiring an assistant who lives in a data center — they keep working even when your computer is off.
+
+| Approach | Where the AI runs | Must your computer stay on? | Best for |
+| --- | --- | --- | --- |
+| Claude Code Remote Control | Your own computer | Yes, and the `claude` process must keep running | Developers already using Claude Code |
+| Codex remote (ChatGPT app) | Your own computer, or a host you reach over SSH | Yes — it disconnects if the computer sleeps or the app closes | Developers already using the Codex app |
+| Tailscale + SSH | Your own computer | Yes | People who want any tool and don't mind setup |
+| Cloud agents | The vendor's cloud VM | No | People whose computer is often off, who run many tasks in parallel, or who aren't engineers |
+
+Cloud agents include Muse, Claude Code on the web and cloud scheduled tasks, Codex cloud, and Google Antigravity Remote Agents.
+
+## Claude Code Remote Control: your phone is a window into your own computer
+
+Claude Code Remote Control lets you pick up a Claude Code session running on your computer from the Claude mobile app or a browser. Run `claude remote-control` in the terminal (or type `/rc` inside a session), and a URL and QR code appear. Scan it with your phone and you're connected.
+
+The [official docs](https://code.claude.com/docs/en/remote-control) are clear: code execution and file access stay on your machine, and the web and mobile interfaces are just "a window into that local session," so your computer has to stay on and the `claude` process has to keep running. If your laptop sleeps or the network drops, it reconnects automatically when the machine comes back online.
+
+The security design of Remote Control: your machine only makes outbound HTTPS requests to Anthropic's servers and never opens inbound ports. In plain terms, outsiders have no door to knock on — your computer goes out and fetches its messages.
+
+Requirements: you need to sign in with a claude.ai account (Pro, Max, Team, Enterprise, and similar plans). Setups using only an API key aren't supported. On Team and Enterprise plans it's off by default, and an admin has to turn it on.
+
+### How to turn on Claude Code Remote Control
+
+1. Update Claude Code to the latest version, type `/login` in the terminal, and sign in with your claude.ai account.
+2. For a new session, run `claude --remote-control`; for a session that's already running, type `/rc`.
+3. A URL and QR code appear. Scan it with the Claude mobile app, or open the Code tab in the Claude app — online local sessions show a computer icon with a green dot. Tap one to pick it up.
+4. To turn on remote access for every session automatically, enable "Enable Remote Control for all sessions" in `/config`.
+
+The Code tab in the Claude desktop app and the VS Code extension also support `/rc`, and their settings have the same default-on option. Once connected, your phone shows the same conversation as your computer. Reply on your phone and Claude Code on your computer carries on.
+
+### Remote Control limitations
+
+- Closing the terminal or quitting the `claude` process ends remote access.
+- If the computer stays awake but offline for too long (about 10 minutes), the connection can time out, and you'll need to restart it on the computer.
+- Outside server mode (`claude remote-control`), each Claude Code instance supports one remote session at a time.
+- A few commands (such as `/plugin` and `/resume`) only work on the computer.
+
+## Codex remote: control your home Codex from the ChatGPT mobile app
+
+OpenAI launched phone control for Codex in May 2026, and it works much like Claude's: turn on "Control this Mac or PC" in the desktop app, scan the QR code with the ChatGPT mobile app to pair, and from then on you can view every thread, approve commands, switch models, or start new tasks from your phone.
+
+Codex setup has to start in the desktop app; the CLI and IDE extension can't initiate pairing. The [official docs](https://developers.openai.com/codex/remote-connections) also note that if the computer sleeps, loses network, or closes the app, remote access stops — which is why there's a setting to prevent sleep while plugged in with remote access on.
+
+### How to turn on Codex remote
+
+1. Update both devices: the Codex desktop app on your computer (macOS or Windows) and the ChatGPT app on your phone (iOS or Android).
+2. In the desktop app, go to Settings → Connections → Control this Mac or PC, click Set up, and approve remote access.
+3. Scan the QR code on screen with the ChatGPT mobile app and sign in to the same account.
+4. Once paired, the computer shows up under Codex in the ChatGPT mobile app. It's a good idea to also turn on the option to prevent sleep while plugged in.
+
+If you use a company ChatGPT workspace account, your admin may need to enable Remote Control access first. Each phone has to be paired with each computer separately, and OpenAI recommends pairing only devices you own and trust.
+
+### What you can do from your phone, and what to watch for
+
+Once Codex remote is connected, your phone shows the terminal output, screenshots, code diffs, and test results sent back from the computer. You can also add instructions, switch models, and approve or reject actions Codex wants to run.
+
+Phone screens are small, so before approving, check three things: which computer, which project, and the full command. For irreversible actions like mass deletions, deployments, or permission changes, it's better to confirm back at the computer.
+
+Codex adds an SSH mode: the desktop app can connect to another host and let Codex read files and run commands there. OpenAI advises against exposing the service directly on a public network and recommends a VPN or private networking tool for access from outside. That's where Tailscale comes in.
+
+## Tailscale: not an AI feature, but a private network for your devices
+
+Tailscale is a VPN tool that puts your phone, laptop, and home computer on the same private network. Think of Tailscale as a private hallway only your household has keys to — people outside can't even see which rooms are inside.
+
+Before the official Remote Control existed, many developers coded from their phones like this: Claude Code runs on the home computer, Tailscale handles the connection, the phone runs an SSH app (Termius is common on iOS, Termux on Android), and `tmux` keeps the session alive after a disconnect. `SSH` is a way to log in to another computer remotely with text commands; `tmux` keeps a terminal window alive after you leave.
+
+How Tailscale differs from Remote Control:
+
+- **Tailscale works with any tool**: Claude Code, Codex CLI, Gemini CLI, even your own self-hosted sites all use the same path. Remote Control only serves Claude Code.
+- **Tailscale needs setup**: install, sign in, configure SSH, remember to start `tmux`. Remote Control is one QR code scan.
+- **The phone experience differs**: SSH means typing terminal commands on a small screen; Remote Control shows a formatted conversation with approval buttons in an app.
+- **Your computer still has to be on**: Tailscale is only a road — at the end of it is still your computer at home.
+
+There are also third-party phone apps like Happy Coder. They also connect back to Claude Code on your computer, so the computer still has to be on.
+
+## Cloud agents: the AI works on someone else's computer, so yours can shut down
+
+A cloud agent means the AI runs on the vendor's cloud virtual machine, and you just give instructions from your phone or a browser. [Muse](https://about.fb.com/newsroom/introducing-muse-personal-ai-agent/), launched by Meta in September 2026, is one of these: everyone gets a dedicated cloud VM, and Muse keeps working on long tasks after you close the app, checking back with you before sending an email or making a payment.
+
+The cloud versions engineers use most are Claude Code on the web and Codex cloud: the AI clones your GitHub repo into a cloud environment, makes changes, and opens a PR for you to review. Claude's docs draw the line this way: cloud sessions run on cloud infrastructure, while Remote Control sessions run directly on your machine.
+
+Other common cloud options:
+
+- **Claude Code cloud scheduled tasks**: type `/schedule` in Claude Code to run a task on a schedule in Anthropic's cloud. The [official docs](https://code.claude.com/docs/en/web-scheduled-tasks) say it keeps running even when your computer is off. Scheduled runs work on a fresh copy of the repo, not the half-finished files on your computer.
+- **Google Antigravity Remote Agents**: switch Antigravity's runtime from "This Computer" to "Remote," and tasks run in a Google-managed cloud environment, continuing even when your laptop sleeps or the browser closes ([official docs](https://antigravity.google/docs/remote-agents)). It's currently limited to personal Google AI Pro and Ultra accounts.
+
+Cloud agents have clear benefits and costs:
+
+- **Benefits**: your computer can shut down, you can run several tasks in parallel, and closing a laptop lid doesn't break anything.
+- **Costs**: no access to what's on your computer. Your local database, logged-in browser, configured dev environment, and unpushed files are invisible to the cloud unless you set them up or grant access separately.
+
+## Does leaving the computer on hurt the battery or waste power?
+
+Leaving the computer on is the most common objection to Remote Control. After checking the data, my conclusion: power use depends heavily on the kind of computer, and laptops need battery-protection settings.
+
+**Power use varies a lot by machine.** Apple's published [Mac mini M4 specs](https://support.apple.com/103253) list about 4 W at idle; running 24 hours a day for a month is 4 × 24 × 30 = 2,880 Wh — under 3 kWh. A typical desktop idles at roughly 50–100 W, and a [gaming desktop idles around 60 W](https://the-gadgeteer.com/2026/12/04/how-much-electricity-does-a-gaming-pc-use/). At 60 W, a month is 60 × 24 × 30 = 43,200 Wh, about 43 kWh.
+
+**In electricity costs.** At Taiwan Power's non-summer residential rate of NT$2.26 per kWh for the 121–330 kWh tier ([TVBS summary](https://news.tvbs.com.tw/life/3201267)), 43 kWh is about NT$98 a month, or roughly NT$1,200 a year — more if your household is already in a higher tier. Power draw is higher still while the AI is working. A low-power mini PC is barely worth worrying about, but a typical desktop left on 24/7 adds up to a noticeable bill over a year.
+
+**For laptop batteries, the key is not sitting at 100%.** Lithium batteries age faster when kept full for long periods. macOS Optimized Battery Charging learns your habits and holds charge around 80%, and Apple silicon Macs on macOS Tahoe 26.4 or later also get a fixed Charge Limit setting ([Apple's explanation](https://support.apple.com/102338)). If a laptop will stay plugged in as a remote host, turn the charge limit on.
+
+**The real cost is flexibility.** Keeping the computer on means you can't close the laptop and take it with you, and on a long trip you have to worry about power or network outages at home. That's where cloud agents truly win.
+
+## When do people use Remote Control?
+
+Combining what developers share in the community with my own experience, tools for "remote-controlling your own computer" like Remote Control show up most in these situations:
+
+- **Hand off a long task and step away**: refactors, test runs, batch edits. When the AI needs you to tap "allow" halfway through, you don't have to sit at the desk waiting.
+- **Review progress while commuting or waiting in line**: see which files the AI changed and whether tests passed, and reply with a fix right from your phone.
+- **The task needs your local environment**: the project depends on a local database, private packages, logged-in accounts, or MCP settings that are painful to move to the cloud.
+- **You don't want the whole project in the cloud**: code and keys execute on your own computer (though the conversation transcript still syncs to the vendor's servers).
+- **You already have an always-on machine**: a low-power Mac mini or NAS is on 24/7 anyway, so running an AI on it costs almost nothing extra.
+
+On the other hand, cloud agents fit better when you only have one laptop you carry around, want to run several tasks at once, need help with everyday errands like emails and orders, or simply don't want to think about whether your computer is on.
+
+## How I choose: first ask "what does the AI need from my computer?"
+
+Back to my friend's question: "Why use Muse when Remote Control can just connect back to your own computer?" My answer is that Remote Control and Muse handle different jobs.
+
+- Writing code, changing your own projects, needing your local environment → Remote Control or Codex remote.
+- Wanting many tools and willing to do your own setup → Tailscale + SSH.
+- Computer often off, tasks unrelated to your machine, parallel work → a cloud agent.
+
+Most of the time I use Muse. I don't want to leave my computer on: having it plugged in all the time while I'm away from home still makes me uneasy, and the electricity adds up to a real cost month after month. So when I'm out, work basically goes to the cloud. Only when the computer happens to be on and the task needs my local environment do I occasionally pick it up with Remote Control or Codex remote.
+
+## FAQ
+
+### Can I shut down my computer while using Remote Control?
+
+No. With Remote Control, the AI runs on your own computer, so if the computer shuts down or the `claude` process quits, your phone can't reach it. If you need work to continue with the computer off, use a cloud option like Claude Code on the web or cloud scheduled tasks.
+
+### What should I do if Remote Control disconnects?
+
+First check that the computer is on and online. After a laptop sleeps or the network briefly drops, it reconnects automatically once the computer is back online. If the `claude` process has ended or the connection timed out, run `claude remote-control` again on the computer, or type `/rc` in the session.
+
+### Do I still need Tailscale if I have Remote Control?
+
+Not if you only use Claude Code or Codex. Both Remote Control and Codex remote relay through the vendor's servers, so you don't need to open ports or set up a VPN. Tailscale suits people who want other CLI tools or need to reach other services at home.
+
+### Will keeping a laptop plugged in as a remote host ruin the battery?
+
+Staying at 100% for long periods ages the battery faster, but settings can prevent it. On a Mac, turn on Optimized Battery Charging; with Apple silicon and macOS Tahoe 26.4 or later, you can set a charge limit directly.
+
+### Is Muse the same as Claude Code on the web?
+
+Both are cloud agents, but they serve different purposes. Muse is a personal assistant for everyday tasks (email, shopping, organizing information), while Claude Code on the web is a coding tool that changes GitHub projects in the cloud.
+
+---
+
+No tool is more advanced than the others — the only difference is which computer the AI uses. If you want AI to automate your daily work but aren't sure which approach fits, feel free to reach out through the [contact page](/en/contact/).

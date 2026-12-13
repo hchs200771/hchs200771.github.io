@@ -1,0 +1,165 @@
+---
+title: 能遙控電腦裡的 AI，為什麼還要雲端 AI Agent？
+description: 比較 Claude Code Remote Control、Codex 手機遠端、Tailscale 與 Muse 這類雲端 Agent：差別在 AI 用你的電腦還是雲端電腦，以及電腦要不要一直開著。
+pubDate: 2026-12-13
+tags: [Claude Code, AI Agent, 開發工具, Vibe Coding]
+---
+
+**Remote Control 和 Codex 手機遠端，是用手機「遙控自己的電腦」；Muse 這類雲端 Agent，是「租一台不會關機的雲端電腦」幫你做事。兩者沒有誰取代誰，差在 AI 要用哪台電腦工作，以及你能不能接受電腦一直開著。**
+
+我偶爾會用 Claude Code 的 Remote Control 和 Codex 的手機遠端功能，覺得很好用；但人在外面時，我大部分是用 Muse。有人問我：「既然手機就能連回自己電腦，為什麼還需要 Meta 的 Muse 這種 AI Agent？」這個問題很好，因為它剛好問到這幾種工具最根本的差異。
+
+下面把四種做法放在一起比較：Claude Code Remote Control、Codex 遠端連線、Tailscale，以及雲端 Agent。
+
+## 一張表看懂四種做法
+
+先用一個比喻：Remote Control 像是家裡的電腦開著，你在外面用手機當遙控器；雲端 Agent 像是請一位住在機房的助理，你家電腦關了也不影響他上班。
+
+| 做法 | AI 在哪台電腦工作 | 你的電腦要開著嗎 | 適合誰 |
+| --- | --- | --- | --- |
+| Claude Code Remote Control | 你自己的電腦 | 要，而且 `claude` 程式要持續執行 | 已經在用 Claude Code 的開發者 |
+| Codex 遠端（ChatGPT App） | 你自己的電腦，或你用 SSH 連的主機 | 要，電腦睡眠或關 App 就斷線 | 已經在用 Codex App 的開發者 |
+| Tailscale ＋ SSH | 你自己的電腦 | 要 | 想用任何工具、願意自己架設的人 |
+| 雲端 Agent | 廠商的雲端虛擬機 | 不用 | 電腦常關機、要並行跑很多任務、非工程師 |
+
+雲端 Agent 包括 Muse、Claude Code 網頁版與雲端排程、Codex 雲端、Google Antigravity Remote Agents。
+
+## Claude Code Remote Control：手機是一扇看進自己電腦的窗
+
+Claude Code Remote Control 讓你在手機的 Claude App 或瀏覽器上，接手正在你電腦上跑的 Claude Code 對話。在終端機輸入 `claude remote-control`（或在對話中打 `/rc`），畫面會出現網址和 QR code，手機掃一下就連上了。
+
+[官方文件](https://code.claude.com/docs/en/remote-control)寫得很清楚：程式碼的執行和檔案存取都留在你的電腦上，網頁和手機介面只是「看進本機對話的一扇窗」，所以電腦要開著、`claude` 程式要持續執行。筆電睡眠或網路斷掉時，電腦恢復連線後會自動重連。
+
+Remote Control 在安全上的設計是：本機只會主動往外連 Anthropic 的伺服器（HTTPS），不會在你的電腦上開任何對外的連接埠。白話說，就是外面的人沒有一扇門可以敲，是你的電腦自己出去拿訊息。
+
+使用條件：要用 claude.ai 帳號登入（Pro、Max、Team、Enterprise 等方案），只有 API Key 的設定不能用。Team 和 Enterprise 方案預設關閉，要由管理員在後台開啟。
+
+### 怎麼開啟 Claude Code Remote Control
+
+1. 先把 Claude Code 更新到最新版，在終端機輸入 `/login`，用 claude.ai 帳號登入。
+2. 開新對話時輸入 `claude --remote-control`；已經在跑的對話，直接輸入 `/rc`。
+3. 畫面會出現網址和 QR code，用手機的 Claude App 掃描；或打開 Claude App 的「Code」分頁，正在線上的本機對話會有一台電腦圖示和綠點，點進去就能接手。
+4. 想讓每個對話都自動開啟遠端，在 `/config` 打開「Enable Remote Control for all sessions」。
+
+Claude 桌面 App 的 Code 分頁和 VS Code 外掛也能用 `/rc`，設定裡同樣有預設開啟的選項。連上之後，手機上看到的就是電腦上同一個對話，你在手機回覆，電腦上的 Claude Code 會接著做。
+
+### Remote Control 的限制
+
+- 關掉終端機或結束 `claude` 程式，遠端就斷了。
+- 電腦醒著但斷網太久（約 10 分鐘），連線可能逾時結束，要在電腦上重新啟動。
+- 除了伺服器模式（`claude remote-control`），每個 Claude Code 一次只能接一個遠端對話。
+- 少數指令（例如 `/plugin`、`/resume`）只能在電腦上操作。
+
+## Codex 遠端：從 ChatGPT 手機 App 操作家裡的 Codex
+
+OpenAI 在 2026 年 5 月推出讓手機遙控 Codex 的功能，做法和 Claude 很像：在電腦的桌面 App 開啟「Control this Mac or PC」，手機的 ChatGPT App 掃 QR code 配對，之後就能在手機上看所有對話、核准指令、換模型或開新任務。
+
+Codex 的設定必須從桌面 App 開始，CLI 和 IDE 外掛不能發起配對。[官方文件](https://developers.openai.com/codex/remote-connections)也提醒：電腦睡眠、斷網或關掉 App，遠端就會停止，所以設定裡有一個「插電且開啟遠端時不要睡眠」的選項。
+
+### 怎麼開啟 Codex 遠端
+
+1. 電腦和手機都更新到最新版：電腦用 Codex 桌面 App（macOS 或 Windows），手機用 ChatGPT App（iOS 或 Android）。
+2. 在桌面 App 進入「Settings → Connections → Control this Mac or PC」，按「Set up」並同意開啟遠端存取。
+3. 用手機的 ChatGPT App 掃描畫面上的 QR code，登入同一個帳號。
+4. 配對完成後，手機 ChatGPT App 的 Codex 裡會出現這台電腦。建議同時打開「插電時不要睡眠」的選項。
+
+如果你用的是公司的 ChatGPT 工作區帳號，可能要先請管理員開啟 Remote Control 權限。每一支手機要和每一台電腦分別配對，OpenAI 也建議只配對自己擁有、信任的裝置。
+
+### 手機上能做什麼、要注意什麼
+
+Codex 遠端連上後，手機上看得到電腦傳回來的終端機輸出、截圖、程式碼差異（diff）和測試結果，也能補充指令、切換模型、核准或拒絕 Codex 要執行的動作。
+
+手機螢幕小，核准前要看清楚三件事：是哪一台電腦、哪個專案、要執行的完整指令。大量刪除、部署上線、改權限這類回不去的動作，建議回到電腦前再確認。
+
+Codex 多了一個 SSH 模式：桌面 App 可以連到另一台主機，讓 Codex 在那台主機上讀檔、跑指令。OpenAI 建議不要把服務直接開在公開網路上，要從外面連時改用 VPN 或私人網路工具，這就是 Tailscale 出場的地方。
+
+## Tailscale：不是 AI 功能，是把裝置拉進同一個私人網路
+
+Tailscale 是一套 VPN 工具，把你的手機、筆電、家裡的電腦拉進同一個私人網路。你可以把 Tailscale 想成一條只有你家人拿得到鑰匙的專用走廊，走廊外的人看不到裡面有哪些房間。
+
+在官方的 Remote Control 出現之前，很多開發者是這樣在手機上寫程式的：家裡電腦跑 Claude Code，用 Tailscale 連線，手機裝 SSH App（iOS 常用 Termius，Android 用 Termux），再用 `tmux` 讓對話在斷線後繼續保留。`SSH` 是用文字指令遠端登入另一台電腦的方法，`tmux` 則是讓終端機視窗在你離開後繼續活著的工具。
+
+Tailscale 和 Remote Control 的差別：
+
+- **Tailscale 什麼工具都能用**：Claude Code、Codex CLI、Gemini CLI、甚至自己架的網站，都走同一條路。Remote Control 只服務 Claude Code。
+- **Tailscale 要自己設定**：安裝、登入、設定 SSH、記得開 `tmux`。Remote Control 掃一個 QR code 就好。
+- **手機上的體驗不同**：SSH 是在手機上打終端機指令，字很小；Remote Control 是在 App 裡看排版好的對話、按核准按鈕。
+- **電腦一樣要開著**：Tailscale 只是一條路，路的盡頭還是你家那台電腦。
+
+另外也有 Happy Coder 這類第三方手機 App，同樣是連回你電腦上的 Claude Code，電腦一樣要開著。
+
+## 雲端 Agent：AI 在別人的電腦上工作，你的電腦可以關機
+
+雲端 Agent 的意思是 AI 跑在廠商的雲端虛擬機上，你只是透過手機或網頁下指令。Meta 在 2026 年 9 月推出的 [Muse](https://about.fb.com/newsroom/introducing-muse-personal-ai-agent/) 就是這一類：每個人有一台專屬的雲端虛擬機，你關掉 App，Muse 還會繼續處理長時間的任務，要寄信或付款前再回來問你。
+
+工程師常用的雲端版本則是 Claude Code 網頁版和 Codex 雲端：AI 把你的 GitHub 專案複製到雲端環境裡改，改完開 PR 給你看。Claude 官方文件對兩者的區分是：雲端對話跑在雲端基礎設施上，Remote Control 對話直接跑在你的電腦上。
+
+其他常見的雲端選項：
+
+- **Claude Code 雲端排程**：在 Claude Code 輸入 `/schedule`，就能讓任務定時在 Anthropic 的雲端執行，[官方文件](https://code.claude.com/docs/en/web-scheduled-tasks)寫明電腦關機也照跑。雲端排程拿到的是專案的全新複本，不是你電腦上改到一半的檔案。
+- **Google Antigravity Remote Agents**：把 Antigravity 的執行環境從「This Computer」切到「Remote」，任務就改在 Google 管理的雲端環境跑，筆電睡眠或關掉瀏覽器也會繼續（[官方文件](https://antigravity.google/docs/remote-agents)）。目前限 Google AI Pro、Ultra 的個人帳號。
+
+雲端 Agent 的好處和代價都很明確：
+
+- **好處**：電腦可以關機、可以同時開好幾個任務並行、不用擔心筆電闔上就斷線。
+- **代價**：拿不到你電腦上的東西。本機的資料庫、已經登入的瀏覽器、設定好的開發環境、還沒 push 的檔案，雲端都看不到，要另外設定或授權。
+
+## 電腦一直開著，會不會傷電池、很耗電
+
+電腦一直開著是 Remote Control 最常被質疑的地方。實際查過資料後，我的結論是：耗電量要看你是哪一種電腦，筆電則要開電池保護設定。
+
+**耗電量差很大，看機型。** Apple 官方公布的 [Mac mini M4 規格](https://support.apple.com/103253)，閒置時約 4 W，24 小時開著一個月是 4 × 24 × 30 = 2,880 Wh，不到 3 度電。但一般桌機閒置時大約 50～100 W，[電競桌機閒置約 60 W](https://the-gadgeteer.com/2026/12/04/how-much-electricity-does-a-gaming-pc-use/)。用 60 W 算，一個月是 60 × 24 × 30 = 43,200 Wh，約 43 度電。
+
+**換成電費。** 以台電非夏月住宅電價 121～330 度級距每度 2.26 元計算（[TVBS 整理](https://news.tvbs.com.tw/life/3201267)），43 度電大約 98 元，一年約 1,200 元；如果家裡用電已經落在更高的級距，每度更貴。AI 在跑任務時耗電還會更高。省電的小主機幾乎不用在意，一般桌機 24 小時開著，一年下來就是一筆看得到的費用。
+
+**筆電電池的重點是「不要一直充到 100%」。** 鋰電池長時間維持滿電會加速老化。macOS 的「最佳化電池充電」會學習你的使用習慣，把電量停在 80% 左右；Apple 晶片的 Mac 在 macOS Tahoe 26.4 之後還多了固定的「充電上限」設定（[Apple 說明](https://support.apple.com/102338)）。如果筆電要長期插電當遠端主機，建議把充電上限打開。
+
+**真正的代價是彈性。** 電腦要開著，代表筆電不能闔上帶走、出遠門要擔心家裡停電或網路斷線。這一點才是雲端 Agent 真正贏的地方。
+
+## 別人在什麼情況下會用 Remote Control
+
+整理開發者社群的分享和我自己的使用經驗，Remote Control 這類「遙控自己電腦」的工具，最常出現在這幾種情況：
+
+- **交代長任務後離開座位**：重構、跑測試、批次修改，AI 跑到一半需要你按「允許執行」，不用一直坐在電腦前等。
+- **通勤、排隊時審核進度**：手機上看 AI 改了哪些檔案、測試有沒有過，有問題直接回一句修正。
+- **任務需要本機環境**：專案依賴本機的資料庫、私有套件、已登入的帳號或 MCP 設定，搬到雲端很麻煩。
+- **不想把整個專案放上雲端**：程式碼和金鑰留在自己電腦上執行（不過對話紀錄仍會同步到廠商伺服器）。
+- **家裡本來就有一台常開的主機**：省電的 Mac mini 或 NAS 本來就 24 小時開著，多跑一個 AI 幾乎沒有額外成本。
+
+反過來說，下面這些情況比較適合雲端 Agent：只有一台筆電而且常帶出門、想同時跑好幾個任務、要做的事是寄信訂餐這類生活雜事，或是根本不想管電腦開不開。
+
+## 我的選法：先問「AI 需要我電腦上的什麼」
+
+回到朋友的問題：「用 Remote Control 連回自己電腦就好，為什麼要用 Muse？」我的回答是，Remote Control 和 Muse 處理的是不同的事。
+
+- 寫程式、改自己的專案、需要本機環境 → Remote Control 或 Codex 遠端。
+- 想用多種工具、願意自己設定 → Tailscale ＋ SSH。
+- 電腦常關機、任務跟本機無關、要並行 → 雲端 Agent。
+
+我自己大部分時間用 Muse。我不想讓電腦一直開著：人不在家，電腦卻一直插著電，心裡還是怕怕的；耗電量一個月一個月累積下來，也是一筆不小的費用。所以人在外面時，事情基本上交給雲端跑；只有剛好電腦開著、又需要本機環境時，才偶爾用 Remote Control 或 Codex 遠端接手。
+
+## 常見問題
+
+### Remote Control 可以讓電腦關機嗎？
+
+不行。Remote Control 的 AI 是在你自己的電腦上執行，電腦關機或 `claude` 程式關掉，手機就連不到。需要電腦關機後繼續跑，要改用 Claude Code 網頁版或雲端排程這類雲端方案。
+
+### Remote Control 斷線了怎麼辦？
+
+先確認電腦有沒有開著、有沒有網路。筆電睡眠或短暫斷網後，電腦恢復連線會自動重連；如果 `claude` 程式已經結束，或斷網太久逾時，就在電腦上重新執行 `claude remote-control` 或在對話中輸入 `/rc`。
+
+### 有了 Remote Control，還需要 Tailscale 嗎？
+
+只用 Claude Code 或 Codex 的話不需要。Remote Control 和 Codex 遠端都透過廠商的伺服器轉接，不用自己開連接埠或設 VPN。Tailscale 適合想用其他 CLI 工具、或要連回家裡其他服務的人。
+
+### 筆電一直插電當遠端主機，電池會壞嗎？
+
+長期維持 100% 電量會加速電池老化，但可以用設定避免。在 Mac 上打開「最佳化電池充電」，Apple 晶片＋macOS Tahoe 26.4 以上可以直接設定充電上限。
+
+### Muse 和 Claude Code 網頁版一樣嗎？
+
+兩者都是雲端 Agent，但用途不同。Muse 是給一般人處理生活事務的個人助理（寄信、購物、整理資料），Claude Code 網頁版是在雲端改 GitHub 專案的寫程式工具。
+
+---
+
+工具沒有誰比較高級，差別只在 AI 用的是哪一台電腦。想讓 AI 幫你把日常工作自動化、但不知道該選哪一種，歡迎透過[聯絡頁](/contact/)找我聊。
