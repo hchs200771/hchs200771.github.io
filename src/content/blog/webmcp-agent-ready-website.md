@@ -2,6 +2,7 @@
 title: GEO 之後，網站還要讓 AI 操作：WebMCP 是什麼
 description: WebMCP 是 W3C 制定中的瀏覽器 API 草案，讓網站把搜尋、收藏、結帳註冊成工具清單給 AI agent 直接呼叫，不必看截圖猜按鈕。整理它跟 SEO、GEO 的關係、Shopify 實測數字與現在的支援現況。
 pubDate: 2026-12-13
+cover: /images/webmcp-agent-ready-website-cover.webp
 tags: [SEO, AEO, AI Agent, 網站經營]
 draft: false
 ---
@@ -10,6 +11,7 @@ draft: false
 
 先講清楚現況，免得誤會：WebMCP 還不是正式標準，Chrome 要另外開實驗旗標才能用。現在是布局期，不是普及期。這篇整理 WebConf Taiwan 2026 Kuro Hsu 的分享〈透過 WebMCP 打造 Agent-Ready 的現代網站〉，加上 Shopify 的公開實測，幫你判斷：你的網站現在該做什麼、不該急什麼。
 
+![GEO 之後，網站要讓 AI 操作：小機器人助手點著網站控制台上的搜尋商品、加入收藏、結帳三個工具按鈕](/images/webmcp-agent-ready-website-cover.webp)
 
 ## 先分清楚：SEO、GEO、WebMCP 各管什麼
 

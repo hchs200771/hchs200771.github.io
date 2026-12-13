@@ -2,6 +2,7 @@
 title: "After GEO, Your Website Should Let AI Operate It: What WebMCP Is"
 description: "WebMCP is a W3C draft browser API that lets a website register search, favorites, and checkout as tools an AI agent can call directly — no screenshot guessing. How it relates to SEO and GEO, Shopify's test numbers, and where support stands today."
 pubDate: 2026-12-13
+cover: /images/webmcp-agent-ready-website-cover-en.webp
 tags: [SEO, AEO, AI Agent, Website Management]
 draft: false
 ---
@@ -10,6 +11,7 @@ draft: false
 
 Let me be upfront about the current state: WebMCP is not a finished standard yet, and Chrome requires an experimental flag to use it. This is the layout phase, not the mainstream phase. This post summarizes Kuro Hsu's WebConf Taiwan 2026 talk, "Building Agent-Ready Websites with WebMCP," plus Shopify's published test results, to help you decide what your site should do now — and what can wait.
 
+![After GEO, let AI operate your website: a small robot assistant tapping Search, Favorite, and Checkout tool buttons on a website panel](/images/webmcp-agent-ready-website-cover-en.webp)
 
 ## SEO, GEO, and WebMCP each do a different job
 
