@@ -53,7 +53,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 ### 驗收流程
 1. 開工前先 `git pull`：其他 session 或電腦可能已經推了新 commit。
 2. `npx astro build` 0 錯誤。
-3. 部署後用 Lighthouse 實測**正式站**（行動版＋桌機版），四項維持 100；結構化資料用 validator.schema.org 驗證 0 錯誤。
+3. Lighthouse CI 在部署前自動檢查（`lighthouserc.json`，行動版＋桌機版）：無障礙、最佳做法、SEO 未達 100 就不部署，效能低於 95 只警告。新增重要頁面時加進 `lighthouserc.json` 的 `url`。版面、配色、首頁結構等大改版，部署後再手動實測**正式站**；結構化資料有改動時用 validator.schema.org 驗證 0 錯誤。
 4. 截圖檢查 375px 與 1280px。整頁截圖前要等淡入動畫跑完，或設定 `reducedMotion: 'reduce'`；headless Chrome 視窗最小 500px，手機寬度要用 Playwright 的 viewport。
 
 ### 需要站主自己處理（帳號層級）

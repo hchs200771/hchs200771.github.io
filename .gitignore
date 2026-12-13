@@ -32,3 +32,4 @@ pnpm-debug.log*
 /audio/out/
 /audio/tmp/
 /src/data/.post-audio-*.tmp
+.lighthouseci/
