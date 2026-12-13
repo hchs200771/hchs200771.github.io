@@ -98,7 +98,7 @@ const coverOf = (post: AnyPost) =>
 {
   filter && (
     <script>
-      // 篩選用淡化而非移除：保留完整列表脈絡，不符合的整列降到 22% 不透明度
+      // 篩選：不符合的文章直接隱藏
       document.querySelectorAll('.plate-filters').forEach((bar) => {
         bar.addEventListener('click', (e) => {
           const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.plate-filter-btn');
@@ -111,7 +111,7 @@ const coverOf = (post: AnyPost) =>
           const key = btn.dataset.filter;
           document.querySelectorAll<HTMLElement>('.plate-item').forEach((item) => {
             const cats = (item.dataset.cats ?? '').split(' ');
-            item.classList.toggle('dim', key !== 'all' && !cats.includes(key ?? ''));
+            item.classList.toggle('is-hidden', key !== 'all' && !cats.includes(key ?? ''));
           });
         });
       });

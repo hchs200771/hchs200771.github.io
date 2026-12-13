@@ -11,6 +11,8 @@ export default defineConfig({
   site: 'https://maxdoit.com',
   // 舊的健檢文章已併入 SEO／AEO 健檢表，舊網址導向新文章
   redirects: {
+    '/portfolio/dragon-boat-game/': '/portfolio/',
+    '/en/portfolio/dragon-boat-game/': '/en/portfolio/',
     '/en/blog/tags/Website Operations/': '/en/blog/tags/Website Management/',
     '/en/blog/tags/Development Tools/': '/en/blog/tags/Developer Tools/',
     '/blog/seo-aeo-for-personal-site/': '/blog/seo-aeo-checklist/',
