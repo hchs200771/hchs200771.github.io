@@ -105,6 +105,7 @@ a:hover {
 
 .nav-links {
   display: flex;
+  align-items: center;
   gap: 1.5rem;
   list-style: none;
 }
@@ -135,9 +136,8 @@ a:hover {
 }
 
 .nav-links > li.has-drop > a {
-  display: inline-block;
   padding: 0.3rem 0.55rem;
-  margin: -0.3rem -0.55rem;
+  margin: 0 -0.55rem;
   border: 1px solid transparent;
   border-radius: 6px;
   transition: border-color 0.2s;
@@ -1632,9 +1632,3 @@ h3 {
   opacity: 0;
 }
 
-/* 頭像互動提示：觸控裝置不會觸發互動，不顯示 */
-@media (hover: none) {
-  .particle-fig figcaption {
-    display: none;
-  }
-}

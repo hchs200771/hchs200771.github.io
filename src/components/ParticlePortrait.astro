@@ -12,6 +12,8 @@ const { lang = 'zh' } = Astro.props;
 const sample = await getImage({ src: avatar, width: 400, height: 400, format: 'webp' });
 const caption =
   lang === 'en' ? 'Move your cursor over the portrait' : '移動滑鼠試試';
+const captionTouch =
+  lang === 'en' ? 'Tap or swipe across the portrait' : '用手指點點看';
 const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
 ---
 
@@ -28,13 +30,15 @@ const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
     />
     <canvas class="particle-canvas" width="760" height="760" aria-hidden="true" data-src={sample.src}></canvas>
   </div>
-  <figcaption class="plate-label">{caption}</figcaption>
+  <figcaption class="plate-label">
+    <span class="cap-mouse">{caption}</span><span class="cap-touch">{captionTouch}</span>
+  </figcaption>
 </figure>
 
 <script>
   // 粒子肖像：照片採樣成深藍光點＋橘色點綴，滑鼠靠近散開、離開重組。
   // 效能：IntersectionObserver 離開畫面暫停；prefers-reduced-motion 只畫靜態一幀；
-  // 觸控不攔截（pointer 只認 mouse/pen，canvas touch-action: pan-y 不干擾捲動）。
+  // 觸控：點按／左右滑動會散開，放開後重組；touch-action: pan-y 讓上下滑仍可捲動頁面。
   document.querySelectorAll<HTMLCanvasElement>('.particle-canvas').forEach((cv) => {
     const ctx = cv.getContext('2d');
     if (!ctx) return;
@@ -84,15 +88,32 @@ const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
       }
       let mx = -9999;
       let my = -9999;
-      cv.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch') return;
+      const setPos = (e: PointerEvent) => {
         const r = cv.getBoundingClientRect();
         mx = ((e.clientX - r.left) * cv.width) / r.width;
         my = ((e.clientY - r.top) * cv.height) / r.height;
-      });
-      cv.addEventListener('pointerleave', () => {
+      };
+      const clear = () => {
         mx = my = -9999;
+      };
+      let touchTimer = 0;
+      cv.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'touch') return;
+        clearTimeout(touchTimer);
+        setPos(e);
       });
+      cv.addEventListener('pointermove', setPos);
+      cv.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'touch') clear();
+      });
+      // 手指放開後留一下再重組，點一下也看得到散開效果
+      const touchEnd = (e: PointerEvent) => {
+        if (e.pointerType !== 'touch') return;
+        clearTimeout(touchTimer);
+        touchTimer = window.setTimeout(clear, 350);
+      };
+      cv.addEventListener('pointerup', touchEnd);
+      cv.addEventListener('pointercancel', touchEnd);
       let running = false;
       let raf = 0;
       const anim = () => {
@@ -130,3 +151,17 @@ const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
     img.src = cv.dataset.src ?? '';
   });
 </script>
+
+<style>
+  .cap-touch {
+    display: none;
+  }
+  @media (hover: none) {
+    .cap-mouse {
+      display: none;
+    }
+    .cap-touch {
+      display: inline;
+    }
+  }
+</style>
