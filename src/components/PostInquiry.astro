@@ -1,0 +1,61 @@
+---
+import { SITE } from '../consts';
+import { localizedPath, type Lang } from '../i18n';
+
+interface Props { slug: string; lang: Lang }
+const { slug, lang } = Astro.props;
+const offers = {
+  courses: {
+    path: '/courses/',
+    zh: ['想把 AI 用在自己的工作上？', '帶一件每週都得重做的事來上課，一起把整理表格、追蹤資料或寄送摘要做成自動化工具。', '看看 AI 實作課程'],
+    en: ['What would you automate first?', 'Bring a weekly task to class. Learn to build a tool that cleans spreadsheets, tracks updates or emails a digest.', 'Explore AI workshops'],
+  },
+  website: {
+    path: '/services/website/',
+    zh: ['正在規劃網站或比較報價嗎？', '告訴我網站要給誰看、希望訪客完成什麼事。我可以陪你釐清第一版需要哪些頁面和功能。', '了解品牌網站製作'],
+    en: ['Planning a website or comparing quotes?', 'Tell me who will visit and what they should be able to do. We can work out which pages and features you need for launch.', 'Explore brand websites'],
+  },
+  ecommerce: {
+    path: '/services/ecommerce/',
+    zh: ['準備開店，或想調整結帳流程？', '從一筆訂單怎麼成立、扣庫存到確認收款，聊聊你的商店在哪一步需要客製化。', '了解電商網站建置'],
+    en: ['Planning a store or changing checkout?', 'Walk me through an order, from reserving stock to confirming payment. We can identify where a custom workflow would help.', 'Explore e-commerce development'],
+  },
+  rescue: {
+    path: '/services/ai-website-rescue/',
+    zh: ['用 AI 做的網站準備上線了嗎？', '如果網站有會員、付款或個人資料，先說明目前的功能和擔心的環節，一起確認需要檢查的範圍。', '了解網站健檢與救援'],
+    en: ['Ready to launch your AI-built site?', 'If your site handles accounts, payments or personal data, describe the features you’re concerned about so we can scope a review.', 'Explore website reviews'],
+  },
+  seo: {
+    path: '/services/seo/',
+    zh: ['想知道客戶能不能找到你的網站？', '傳來網址和你希望客戶找到的服務，一起釐清哪些頁面值得優先檢查。', '了解技術 SEO 健檢'],
+    en: ['Can customers find your website?', 'Share your URL and the service you want customers to find. We can decide which pages to review first.', 'Explore technical SEO'],
+  },
+};
+const topics: Record<string, keyof typeof offers> = {
+  'website-cost': 'website',
+  'where-to-buy-domain': 'website',
+  'cloudflare-domain-github-pages': 'website',
+  'ai-website-security-5-tips': 'rescue',
+  'prompt-ecommerce-security-performance': 'ecommerce',
+  'cloudflare-ecommerce-security': 'ecommerce',
+  'seo-aeo-checklist': 'seo',
+  'seo-aeo-site-case-study': 'seo',
+  'search-intent': 'seo',
+  'ga4-setup': 'seo',
+};
+const offer = offers[topics[slug] ?? 'courses'];
+const [title, detail, label] = offer[lang];
+---
+<aside class="inquiry" aria-labelledby="inquiry-title" data-track-location="article">
+  <h2 id="inquiry-title">{title}</h2>
+  <p>{detail}</p>
+  <div>
+    <a class="btn primary" href={localizedPath(offer.path, lang)} data-offer>{label}</a>
+    {SITE.social.line && <a class="btn" href={SITE.social.line} target="_blank" rel="noopener">{lang === 'en' ? 'Chat on LINE' : '加 LINE 聊聊'}</a>}
+  </div>
+</aside>
+<style>
+  .inquiry { margin-block: 2rem; padding: clamp(1rem, 4vw, 2rem); background: var(--tint-1); border: 1px solid var(--tint-1-border); border-radius: var(--radius); }
+  .inquiry h2 { margin: 0; }
+  .inquiry div { display: flex; gap: .75rem; flex-wrap: wrap; }
+</style>

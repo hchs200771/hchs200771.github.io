@@ -4,7 +4,7 @@ description: 為鋼琴老師量身打造的學生獎勵管理系統，發金幣�
 cover: ../../assets/portfolio/reward-studio.webp
 tags: [接案作品, 教育, Web App]
 client: true
-order: 5
+order: 1
 ---
 
 ## 這個案子在解決什麼

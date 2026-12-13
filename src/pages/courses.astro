@@ -4,17 +4,17 @@ import { SITE } from '../consts';
 ---
 
 <Base
-  title="AI 課程"
-  description="給非工程師的 AI 實作課。不用會寫程式，從安裝 Claude 開始，做出每天自動幫你做事的 AI 小幫手。"
+  title="AI 自動化實作課程｜零程式基礎學 Claude Code"
+  description="零程式基礎也能學 Claude Code，從資料整理、網站與表單到每日自動化，練習把重複工作做成可執行的小工具。"
 >
   <section class="hero" data-track-location={SITE.ga4Id ? 'hero' : undefined}>
     <p class="kicker">AI 實作課</p>
-    <h1>不用會寫程式，<br />講一次，AI 每天自己跑。</h1>
+    <h1>AI 自動化實作課程<br />零程式基礎學 Claude Code</h1>
     <p class="lede">
-      從安裝 Claude 開始，用真實的生活與工作案例，做出每天自動幫你整理資訊、處理雜事的 AI 小幫手。
+      從安裝 Claude Code 開始，拿工作或生活中的重複任務動手做：把手動整理、複製貼上與逐封查看，改成可重複執行的工具。
     </p>
     <div class="cta-row">
-      <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">詢問課程</a>
+      <a class="btn primary" href="#format">選擇上課方式</a>
       <a class="btn" href="/blog/">先看教學文章</a>
     </div>
   </section>
@@ -42,6 +42,12 @@ import { SITE } from '../consts';
   <section class="section">
     <div class="section-head">
       <h2 id="outcomes">上完課你能做出什麼</h2>
+      <p>以下以原本的手動流程和自動化後的成果對照；課堂依你的需求挑案例，不代表每位學員都會完成全部項目。</p>
+    </div>
+    <div class="services-grid split-grid">
+      <article class="service-card"><h3>整理多份 Excel</h3><p><strong>原本：</strong>逐檔開啟、複製資料、手動清理欄位，再整理成報表。</p><p><strong>完成後：</strong>工具合併與清理檔案並產出報表；換一批資料時可以再次執行。</p></article>
+      <article class="service-card"><h3>追蹤每日資訊</h3><p><strong>原本：</strong>每天分別查看行情、新聞或通知信，再手動整理重點。</p><p><strong>完成後：</strong>設定資料來源與執行時間，讓摘要自動整理並寄到信箱。</p></article>
+      <article class="service-card"><h3>收集報名資料</h3><p><strong>原本：</strong>在訊息或紙本收資料，再人工抄進試算表並通知負責人。</p><p><strong>完成後：</strong>表單送出後寫入 Google 試算表，並自動寄出通知信。</p></article>
     </div>
     <div class="course-stage">
       <h3>第一步：把工具裝好</h3>
@@ -123,11 +129,15 @@ import { SITE } from '../consts';
     <div class="services-grid split-grid">
       <div class="service-card">
         <h3>實作工作坊</h3>
-        <p>小班實作，從安裝到做出第一個 AI 小幫手，帶走能馬上用的成果。</p>
+        <p>適合想跟著共同步驟入門的人。從安裝與基本操作開始，依工作坊主題完成一個可操作的成果。</p>
+        <p><strong>適合：</strong>想先建立 Claude Code 與 AI 自動化的基本操作方式。</p>
+        <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">詢問工作坊</a>
       </div>
       <div class="service-card">
         <h3>一對一陪跑</h3>
-        <p>依你的工作和目標客製內容，卡住時有人直接幫你排除。</p>
+        <p>適合有明確工作流程或工具構想的人。從你的資料與目標出發，逐步拆解、實作並處理操作問題。</p>
+        <p><strong>適合：</strong>想改善自己的報表、表單、文件整理或日常流程。</p>
+        <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">詢問一對一陪跑</a>
       </div>
     </div>
   </section>
@@ -163,8 +173,8 @@ import { SITE } from '../consts';
   </section>
 
   <section class="cta-band" data-track-location={SITE.ga4Id ? 'cta' : undefined}>
-    <h2>想知道下一次開課？</h2>
-    <p>加 LINE 詢問課程，或告訴我你想用 AI 解決什麼問題。</p>
+    <h2>帶著你的工作流程來討論</h2>
+    <p>告訴我目前哪個步驟最花時間，以及你想先完成工作坊入門或一對一實作。</p>
     <div class="cta-row">
       <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">詢問課程</a>
       <a class="btn" href="/contact/">其他聯絡方式</a>

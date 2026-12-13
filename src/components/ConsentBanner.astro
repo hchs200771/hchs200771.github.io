@@ -158,7 +158,9 @@ const text =
     if (!link) return;
     const href = link.getAttribute('href');
     const link_location = link.closest('[data-track-location]')?.dataset.trackLocation || 'page';
-    if (href === social.line) {
+    if (link.hasAttribute('data-offer')) {
+      window.gtag('event', 'article_cta_click', { link_location, link_url: link.href });
+    } else if (href === social.line) {
       window.gtag('event', 'contact_line', { link_location });
     } else if (link.protocol === 'mailto:') {
       window.gtag('event', 'contact_email', { link_location });

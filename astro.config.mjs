@@ -11,6 +11,8 @@ export default defineConfig({
   site: 'https://maxdoit.com',
   // 舊的健檢文章已併入 SEO／AEO 健檢表，舊網址導向新文章
   redirects: {
+    '/en/blog/tags/Website Operations/': '/en/blog/tags/Website Management/',
+    '/en/blog/tags/Development Tools/': '/en/blog/tags/Developer Tools/',
     '/blog/seo-aeo-for-personal-site/': '/blog/seo-aeo-checklist/',
     '/blog/seo-aeo-second-audit/': '/blog/seo-aeo-checklist/',
     '/en/blog/seo-aeo-for-personal-site/': '/en/blog/seo-aeo-checklist/',

@@ -4,7 +4,7 @@ description: A student reward management system built for a piano teacher — aw
 cover: ../../assets/portfolio/reward-studio.webp
 tags: [Client Work, Education, Web App]
 client: true
-order: 5
+order: 1
 ---
 
 ## The problem this project solves

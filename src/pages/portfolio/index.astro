@@ -20,7 +20,7 @@ const crumbs = breadcrumbLd(site, [
 <Base title={title} description={description} jsonLd={[collectionLd, crumbs]}>
   <div class="page-head">
     <h1>{title}</h1>
-    <p>已上線的作品可以直接點進去玩；開發中的作品先以截圖呈現。</p>
+    <p>作品分為客戶委託與個人專案，卡片會標示公開 Demo 狀態；私人委託不公開客戶資料或系統入口。</p>
   </div>
   <div class="gallery">
     {projects.map((p) => <PortfolioCard project={p} headingLevel={2} />)}

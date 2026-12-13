@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../consts';
+import type { services } from '../../data/services';
+
+type Service = (typeof services)[number];
+interface Props { service: Service; lang?: 'zh' | 'en' }
+const { service, lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+const local = <T,>(zh: T, eng: T) => en ? eng : zh;
+const path = `/services/${service.slug}/`;
+const title = local(service.category, service.categoryEn);
+const description = local(service.description, service.descriptionEn);
+const problem = local(service.problem, service.problemEn);
+const deliverables = local(service.deliverables, service.deliverablesEn);
+const faqs = local(service.faqs, service.faqsEn);
+const href = en ? '/en/contact/' : '/contact/';
+const resources = {
+  ecommerce: [[`/portfolio/ecommerce-shop/`, en ? 'E-commerce implementation project' : '電商系統實作案例'], [`/blog/cloudflare-ecommerce-security/`, en ? 'E-commerce security and performance' : '電商資安與效能文章']],
+  website: [[`/blog/seo-aeo-site-case-study/`, en ? 'How this site was built and tested' : '本站建置與 SEO 實測案例']],
+  seo: [[`/blog/seo-aeo-site-case-study/`, en ? 'Technical SEO case study' : '本站技術 SEO 實測案例'], [`/blog/seo-aeo-checklist/`, en ? 'SEO and AEO checklist' : 'SEO 與 AEO 健檢表']],
+  payment: [[`/portfolio/ecommerce-shop/`, en ? 'Payment validation in an e-commerce project' : '電商付款驗證實作案例'], [`/blog/cloudflare-ecommerce-security/`, en ? 'Order and payment security' : '訂單與付款安全文章']],
+  'ai-website-rescue': [[`/blog/ai-website-security-5-tips/`, en ? 'Security review for AI-built websites' : 'AI 網站資安檢查指南'], [`/blog/claude-code-token-architecture/`, en ? 'Engineering practices for AI coding' : 'AI Coding 工程實務文章']],
+} as const;
+const deepLinks = resources[service.slug].map(([url, label]) => [en ? `/en${url}` : url, label] as const);
+const breadcrumbPath = en ? `/en${path}` : path;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: en ? 'Home' : '首頁', item: new URL(en ? '/en/' : '/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: en ? 'Services' : '接案服務', item: new URL(en ? '/en/services/' : '/services/', Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: title, item: new URL(breadcrumbPath, Astro.site).href },
+  ],
+};
+---
+
+<Base title={title} description={description} canonicalPath={breadcrumbPath} bodyClass="theme-services" jsonLd={jsonLd}>
+  <div class="service-detail">
+    <nav aria-label={en ? 'Breadcrumb' : '麵包屑'} class="crumb"><a href={en ? '/en/services/' : '/services/'}>{en ? 'Services' : '接案服務'}</a><span aria-hidden="true"> / </span>{title}</nav>
+    <header class="hero" data-track-location="hero">
+      <p class="kicker">{title}</p>
+      <h1>{local(service.title, service.titleEn)}</h1>
+      <p class="lede">{description}</p>
+      <div class="cta-row">
+        <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">{en ? 'Discuss your project on LINE' : '加 LINE 討論需求'}</a>
+        <a class="btn" href={href}>{en ? 'Other contact options' : '其他聯絡方式'}</a>
+      </div>
+    </header>
+    <section class="section">
+      <h2>{en ? 'The problem this service solves' : '這項服務解決什麼問題'}</h2>
+      <p>{problem}</p>
+    </section>
+    <section class="section">
+      <h2>{en ? 'What the project can include' : '可依需求規劃的交付內容'}</h2>
+      <ul class="deliverables">{deliverables.map((item) => <li>{item}</li>)}</ul>
+    </section>
+    <section class="section">
+      <h2>{en ? 'Relevant experience' : '相關經驗與驗證方式'}</h2>
+      <p>{local(service.evidence, service.evidenceEn)}</p>
+      <ul>{deepLinks.map(([url, label]) => <li><a href={url}>{label}</a></li>)}</ul>
+      <p><a href={en ? '/en/portfolio/' : '/portfolio/'}>{en ? 'Browse all projects' : '查看全部作品集'}</a></p>
+    </section>
+    <section class="section" id="faq">
+      <h2>{en ? 'Frequently asked questions' : '常見問題'}</h2>
+      <div class="faq">{faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+    </section>
+    <section class="cta-band" data-track-location="cta">
+      <h2>{en ? 'Tell me what you are trying to solve' : '說說你目前想解決的問題'}</h2>
+      <p>{en ? 'Share the current setup and desired outcome. Scope and quote are discussed before work begins.' : '簡單說明現況與目標，確認範圍後再提供報價。費用一律依需求洽詢。'}</p>
+      <div class="cta-row"><a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">{en ? 'Contact on LINE' : 'LINE 洽詢'}</a><a class="btn" href={href}>{en ? 'Other contact options' : '其他聯絡方式'}</a></div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .service-detail { padding-bottom: 4rem; }
+  .crumb { padding-top: 1.5rem; color: var(--text-muted); }
+  .crumb a, .service-detail section a { text-decoration: underline; }
+  .service-detail .hero { padding-block: 3rem 2rem; }
+  .deliverables { padding-left: 1.4rem; }
+  .deliverables li { margin-block: .65rem; }
+</style>

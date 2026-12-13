@@ -4,17 +4,17 @@ import { SITE } from '../../consts';
 ---
 
 <Base
-  title="AI Courses"
-  description="A hands-on AI coding course and AI automation class for non-engineers. Starting with installing Claude, build an AI assistant that gets things done for you every day."
+  title="AI Automation Course | Learn Claude Code with No Coding Background"
+  description="Learn Claude Code with no coding background. Turn repetitive data work, forms, websites, and daily information tasks into tools you can run again."
 >
   <section class="hero" data-track-location={SITE.ga4Id ? 'hero' : undefined}>
     <p class="kicker">Hands-On AI Course</p>
-    <h1>No coding experience needed.<br />Explain it once, and AI runs it every day.</h1>
+    <h1>Hands-On AI Automation Course<br />Learn Claude Code from Zero</h1>
     <p class="lede">
-      Starting with installing Claude, use real examples from life and work to build an AI assistant that automatically organizes information and handles everyday tasks for you.
+      Start by installing Claude Code, then work on repetitive tasks from your job or daily life: replace manual sorting, copy and paste, and checking messages one by one with reusable tools.
     </p>
     <div class="cta-row">
-      <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">Ask About the Course</a>
+      <a class="btn primary" href="#format">Choose a Format</a>
       <a class="btn" href="/en/blog/">Read the Tutorials First</a>
     </div>
   </section>
@@ -42,6 +42,12 @@ import { SITE } from '../../consts';
   <section class="section">
     <div class="section-head">
       <h2 id="outcomes">What You'll Be Able to Build</h2>
+      <p>Each example shows the manual workflow and the tool you can build. Sessions choose examples that fit your needs; you will not necessarily build every item listed.</p>
+    </div>
+    <div class="services-grid split-grid">
+      <article class="service-card"><h3>Combine Multiple Excel Files</h3><p><strong>Before:</strong> Open each file, copy rows, clean columns by hand, then assemble a report.</p><p><strong>After:</strong> Run a tool that merges and cleans the files and generates a report. Reuse it with the next batch.</p></article>
+      <article class="service-card"><h3>Track Daily Information</h3><p><strong>Before:</strong> Check prices, news, or notification emails in separate places and compile the key points by hand.</p><p><strong>After:</strong> Set data sources and a schedule so a summary is prepared and emailed automatically.</p></article>
+      <article class="service-card"><h3>Collect Registration Details</h3><p><strong>Before:</strong> Gather details through messages or paper, copy them into a spreadsheet, and notify the organizer.</p><p><strong>After:</strong> Form submissions go into Google Sheets and trigger an email notification.</p></article>
     </div>
     <div class="course-stage">
       <h3>Step One: Set Up Your Tools</h3>
@@ -123,11 +129,15 @@ import { SITE } from '../../consts';
     <div class="services-grid split-grid">
       <div class="service-card">
         <h3>Hands-On Workshop</h3>
-        <p>A small-group, hands-on session that takes you from installation to your first AI assistant, so you leave with something you can use right away.</p>
+        <p>For people who want to learn through shared, guided steps. Start with installation and core workflows, then build a usable result based on the workshop topic.</p>
+        <p><strong>Good fit:</strong> You want a practical introduction to Claude Code and AI automation.</p>
+        <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">Ask About Workshops</a>
       </div>
       <div class="service-card">
         <h3>One-on-One Coaching</h3>
-        <p>Content tailored to your work and goals, with direct help to get you unstuck whenever you hit a problem.</p>
+        <p>For people with a specific workflow or tool idea. Start from your data and goal, then break down, build, and troubleshoot the solution together.</p>
+        <p><strong>Good fit:</strong> You want to improve your own reports, forms, document work, or daily process.</p>
+        <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">Ask About One-on-One Coaching</a>
       </div>
     </div>
   </section>
@@ -163,8 +173,8 @@ import { SITE } from '../../consts';
   </section>
 
   <section class="cta-band" data-track-location={SITE.ga4Id ? 'cta' : undefined}>
-    <h2>Want to know when the next course runs?</h2>
-    <p>Message me on LINE (the messaging app most people in Taiwan use) to ask about the course, or tell me what problem you'd like AI to solve for you.</p>
+    <h2>Bring a workflow to discuss</h2>
+    <p>Tell me which step takes the most time and whether you want a workshop introduction or one-on-one implementation.</p>
     <div class="cta-row">
       <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">Ask About the Course</a>
       <a class="btn" href="/en/contact/">Other Ways to Contact Me</a>

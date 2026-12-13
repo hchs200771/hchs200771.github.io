@@ -1,0 +1,102 @@
+---
+import type { Lang } from '../i18n';
+import { SITE } from '../consts';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+const templates = en
+  ? [
+      {
+        id: 'website',
+        title: 'Website project',
+        text: 'Hi Max, I’m interested in a website project.\n\nBusiness / website: \nWhat I need: \nGoals or key features: \nTimeline: \n\nCould you let me know the next steps?',
+        button: 'Copy website inquiry',
+        copied: 'Website inquiry copied.',
+      },
+      {
+        id: 'course',
+        title: 'AI course or coaching',
+        text: 'Hi Max, I’m interested in your AI course or coaching.\n\nWhat I do: \nA task I’d like to automate: \nMy experience with AI: \nWhat I’d like to learn: \n\nCould you share which option might fit?',
+        button: 'Copy course inquiry',
+        copied: 'Course inquiry copied.',
+      },
+    ]
+  : [
+      {
+        id: 'website',
+        title: '網站合作',
+        text: '嗨 Max，我想詢問網站合作。\n\n品牌／目前網站：\n需求或遇到的問題：\n預期目標／重要功能：\n預計時程：\n\n想請你協助評估接下來怎麼進行，謝謝。',
+        button: '複製網站合作範本',
+        copied: '已複製網站合作範本。',
+      },
+      {
+        id: 'course',
+        title: 'AI 課程或陪跑',
+        text: '嗨 Max，我想詢問 AI 課程或一對一陪跑。\n\n目前的工作／角色：\n想自動化的工作：\n目前使用 AI 的經驗：\n最希望學會的事：\n\n想請你建議適合的學習方式，謝謝。',
+        button: '複製課程詢問範本',
+        copied: '已複製課程詢問範本。',
+      },
+    ];
+---
+
+<section class="inquiry-templates" aria-labelledby="inquiry-heading">
+  <h2 id="inquiry-heading">{en ? 'Start with a message' : '複製範本，開始詢問'}</h2>
+  <p>{en ? 'Fill in what you know, then copy your message to LINE. A single question is enough to start.' : '可以先填寫再複製，用 LINE 傳給我。還沒想清楚也沒關係，先說最想解決的問題就好。'}</p>
+  <div class="inquiry-grid">
+    {templates.map((template) => (
+      <article class="inquiry-card">
+        <h3>{template.title}</h3>
+        <label class="sr-only" for={`inquiry-${template.id}`}>{en ? `${template.title} message template` : `${template.title}詢問範本`}</label>
+        <textarea id={`inquiry-${template.id}`} rows="9">{template.text}</textarea>
+        <button class="btn copy-button" type="button" data-copy-target={`inquiry-${template.id}`} data-copied={template.copied}>
+          {template.button}
+        </button>
+        <span class="copy-status" aria-live="polite" aria-atomic="true"></span>
+      </article>
+    ))}
+  </div>
+  <a class="btn primary line-inquiry" href={SITE.social.line} target="_blank" rel="noopener">
+    {en ? 'Continue to LINE' : '前往 LINE 傳送訊息'}
+  </a>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const targetId = button.dataset.copyTarget;
+      const textarea = targetId ? document.getElementById(targetId) as HTMLTextAreaElement | null : null;
+      const status = button.parentElement?.querySelector<HTMLElement>('.copy-status');
+      if (!textarea || !status) return;
+      try {
+        await navigator.clipboard.writeText(textarea.value);
+      } catch {
+        textarea.focus();
+        textarea.select();
+        status.textContent = document.documentElement.lang === 'en'
+          ? 'Text selected. Copy it manually.'
+          : '已選取文字，請手動複製。';
+        return;
+      }
+      status.textContent = button.dataset.copied ?? '';
+    });
+  });
+</script>
+
+<style>
+  .inquiry-templates { margin: 1.5rem 0 2.5rem; }
+  .inquiry-templates > p { color: var(--text-muted); }
+  .inquiry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .inquiry-card { display: grid; align-content: start; gap: 0.8rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--tint-1); }
+  .inquiry-card:nth-child(2) { background: var(--tint-3); }
+  .inquiry-card h3 { margin: 0; }
+  .inquiry-card textarea { width: 100%; min-height: 10rem; padding: 0.8rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text); font: inherit; line-height: 1.55; resize: vertical; }
+  .copy-button { justify-self: start; color: var(--text); }
+  .copy-status { min-height: 1.4em; color: var(--text); }
+  .line-inquiry { display: inline-flex; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media (max-width: 700px) { .inquiry-grid { grid-template-columns: 1fr; } }
+</style>

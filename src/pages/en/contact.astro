@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import SocialIcon from '../../components/SocialIcon.astro';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../consts';
+import InquiryTemplates from '../../components/InquiryTemplates.astro';
 
 const socialLinks = [
   { name: 'facebook', label: 'Facebook' },
@@ -19,6 +20,8 @@ const socialLinks = [
     <h1>Contact</h1>
     <p>Whether it's a project collaboration, an AI Coding question, or just a chat, you're welcome to reach out.</p>
   </div>
+
+  <InquiryTemplates lang="en" />
 
   <div class="contact-grid" data-track-location={SITE.ga4Id ? 'contact' : undefined}>
     {

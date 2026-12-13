@@ -2,7 +2,7 @@
 title: How I Used Prompts to Build an E-Commerce Website That Balances Security and Performance
 description: How I prompt AI for e-commerce website security and performance, from planning and payments to verification, with copy-ready prompt templates.
 pubDate: 2026-11-11
-tags: [Vibe Coding, Claude Code, E-commerce, Information Security, Cloudflare, Website Operations]
+tags: [Vibe Coding, Claude Code, E-commerce, Information Security, Cloudflare, Website Management]
 ---
 
 **AI can write an e-commerce website, but security and performance have to be written into the prompt as requirements from the very start. When I built Haifeng Daily, I had Claude Code plan first, Codex implement next, and I did the final review myself.**

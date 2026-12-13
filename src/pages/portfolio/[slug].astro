@@ -2,9 +2,9 @@
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { SITE } from '../../consts';
 import { authorRef, breadcrumbLd } from '../../seo';
 import { getShareImage } from '../../og';
+import { SITE } from '../../consts';
 
 export async function getStaticPaths() {
   const projects = await getCollection('portfolio');
@@ -64,8 +64,9 @@ const crumbs = breadcrumbLd(site, [
           </a>
         )
       }
-      {client && <span class="badge-offline">私人接案・不對外開放</span>}
-      {!url && !client && <span class="badge-offline">開發中・尚未上線</span>}
+      {client && <span class="badge-offline">客戶委託・不對外開放</span>}
+      {!client && <span class="badge-offline">個人專案</span>}
+      {!url && !client && <span class="badge-offline">無公開 Demo</span>}
     </div>
 
     <Image
@@ -80,5 +81,13 @@ const crumbs = breadcrumbLd(site, [
     />
 
     <Content />
+    <section class="cta-band" data-track-location="project">
+      <h2>{client ? '想把紙本或試算表換成管理系統嗎？' : project.id === 'ecommerce-shop' ? '想討論你的商店怎麼處理訂單？' : '想做一個類似的工具嗎？'}</h2>
+      <p>告訴我你現在怎麼做、哪一步最費時間，我們一起評估適合的做法。</p>
+      <div class="cta-row">
+        <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">加 LINE 討論需求</a>
+        <a class="btn" href="/contact/">其他聯絡方式</a>
+      </div>
+    </section>
   </article>
 </Base>

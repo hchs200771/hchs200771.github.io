@@ -5,7 +5,7 @@ url: https://maxdoit.com/100-up-and-down-stocks/
 repo: https://github.com/hchs200771/100-up-and-down-stocks
 cover: ../../assets/portfolio/up-down-stocks.jpg
 tags: [投資工具, AI 分析, 資料視覺化, 自動化]
-order: 1
+order: 3
 ---
 
 ## 這個專案在解決什麼

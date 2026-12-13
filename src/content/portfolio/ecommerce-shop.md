@@ -1,6 +1,6 @@
 ---
-title: 海風日常・用 Prompt 打造的全 Cloudflare 電商網站
-description: 從會員、購物車、防超賣下單到綠界刷卡，整站跑在 Cloudflare。程式由 AI 撰寫，我用 Prompt 把資安與效能寫成需求。
+title: 海風日常｜防超賣、重複下單防護與綠界金流整合
+description: 從零打造的 Cloudflare 電商網站。兩人搶購最後一件商品、重複按下結帳時，系統怎麼處理？綠界付款流程已在測試環境驗證。
 url: https://ecommerce-storefront.ecommerce-api.workers.dev/
 cover: ../../assets/portfolio/ecommerce-shop.jpg
 tags: [電商, Cloudflare, Vibe Coding, 資訊安全, TypeScript]

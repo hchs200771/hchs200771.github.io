@@ -1,20 +1,8 @@
 ---
-import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import PortfolioCard from '../components/PortfolioCard.astro';
 import HomeHero from '../components/HomeHero.astro';
-import EditorialPostList from '../components/EditorialPostList.astro';
 import { SITE } from '../consts';
 import { authorRef } from '../seo';
-
-const projects = (await getCollection('portfolio'))
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 3);
-
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 5);
 
 const site = Astro.site!;
 const websiteLd = {
@@ -31,74 +19,20 @@ const websiteLd = {
 
 <Base jsonLd={websiteLd}>
   <HomeHero />
-
-  <section class="section" aria-label="服務">
-    <div class="section-head">
-      <h2>Services</h2>
-      <span class="plate-label">PL. II · <span>What I Do</span></span>
-    </div>
+  <section class="section home-paths" aria-label="選擇你需要的服務">
     <div class="plate-svc">
       <article>
-        <p class="plate-no">No. 01</p>
-        <h3>AI agent 教學</h3>
-        <p>從觀念到實作，教你把 AI 用進日常工作：自動化流程、智慧工作助理、省 Token 的架構思維。</p>
-        <a href="/courses/">看 AI 課程 →</a>
+        <p class="plate-no">01 · 學習</p>
+        <h2>我想學 AI</h2>
+        <p>不用會寫程式。從整理 Excel、彙整信件到定時發送報告，挑一件你最想省下時間的事來實作。</p>
+        <a href="/courses/">了解 AI 課程 →</a>
       </article>
       <article>
-        <p class="plate-no">No. 02</p>
-        <h3>電商網站開發</h3>
-        <p>兼顧資安與效能的購物網站，處理超賣、重複下單與金流串接，讓你安心賣東西。</p>
-        <a href="/services/">看接案服務 →</a>
+        <p class="plate-no">02 · 委託</p>
+        <h2>我想找人做網站</h2>
+        <p>從品牌官網到購物網站，直接和工程師討論需求、開發與驗收。網站與原始碼由你掌握。</p>
+        <a href="/services/">了解接案服務 →</a>
       </article>
-      <article>
-        <p class="plate-no">No. 03</p>
-        <h3>個人品牌網站</h3>
-        <p>讓 Google 和 AI 都找得到你的形象網站，技術 SEO 與效能是基本配備。</p>
-        <a href="/services/">看接案服務 →</a>
-      </article>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <h2>精選作品</h2>
-      <a href="/portfolio/">全部作品 →</a>
-    </div>
-    <div class="gallery">
-      {projects.map((p) => <PortfolioCard project={p} />)}
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <h2>最新文章</h2>
-      <a href="/blog/">全部文章 →</a>
-    </div>
-    <EditorialPostList posts={posts} headingLevel={3} />
-  </section>
-
-  <section class="cta-band" data-track-location={SITE.ga4Id ? 'cta' : undefined}>
-    <h2>還不確定從哪開始？</h2>
-    <p>{SITE.social.line ? '加 LINE 跟我說你的狀況' : '跟我說你的狀況'}，我幫你判斷該學還是該做。</p>
-    <div class="cta-row">
-      {
-        SITE.social.line ? (
-          <>
-            <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">
-              加 LINE 聊聊
-            </a>
-            <a class="btn" href="/contact/">其他聯絡方式</a>
-            {SITE.lineQr && (
-              <figure class="cta-qr">
-                <Image class="line-qr" src={SITE.lineQr} alt="LINE 官方帳號 QR Code" width={128} height={128} format="webp" quality="max" loading="lazy" />
-                <figcaption>或用手機掃描加好友</figcaption>
-              </figure>
-            )}
-          </>
-        ) : (
-          <a class="btn primary" href="/contact/">聯絡我</a>
-        )
-      }
     </div>
   </section>
 </Base>

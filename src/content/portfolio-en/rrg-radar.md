@@ -5,7 +5,7 @@ url: https://maxdoit.com/rrg-radar/
 repo: https://github.com/hchs200771/rrg-radar
 cover: ../../assets/portfolio/rrg-radar.jpg
 tags: [Investing Tool, Data Visualization, Automation]
-order: 3
+order: 5
 ---
 
 ## The problem this project solves

@@ -5,7 +5,7 @@ url: https://maxdoit.com/rrg-radar/
 repo: https://github.com/hchs200771/rrg-radar
 cover: ../../assets/portfolio/rrg-radar.jpg
 tags: [投資工具, 資料視覺化, 自動化]
-order: 3
+order: 5
 ---
 
 ## 這個專案在解決什麼

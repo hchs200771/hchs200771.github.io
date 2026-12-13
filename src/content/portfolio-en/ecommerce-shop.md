@@ -1,6 +1,6 @@
 ---
-title: Haifeng Daily ・ An All-Cloudflare E-commerce Site Built with Prompts
-description: "From membership and cart to oversell-proof ordering and ECPay credit-card payment, the whole store runs on Cloudflare. The code was written by AI; I used prompts to turn security and performance into requirements."
+title: Sea Breeze | Inventory controls and ECPay integration
+description: A Cloudflare store that handles competing orders and duplicate checkouts. Payments were verified in the ECPay sandbox.
 url: https://ecommerce-storefront.ecommerce-api.workers.dev/
 cover: ../../assets/portfolio/ecommerce-shop.jpg
 tags: [E-commerce, Cloudflare, Vibe Coding, Information Security, TypeScript]

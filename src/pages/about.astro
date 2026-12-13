@@ -17,29 +17,26 @@ const profileLd = {
 <Base
   jsonLd={profileLd}
   title="關於我"
-  description={`${SITE.author}：後端工程師出身的 AI Coding 教練，多年電商系統經驗。教大家用 AI 打造自動化小幫手，也接電商網站、技術 SEO 與資安案子。`}
+  description={`${SITE.author}：後端工程師出身，具多年電商系統開發經驗。以作品呈現 AI 自動化、電商工程與技術 SEO 實作。`}
 >
   <article class="prose">
     <div class="about-head">
       <Image class="about-avatar" src={avatar} alt={`${SITE.author} 的照片`} width={160} height={160} format="webp" loading="eager" />
       <div>
         <h1>關於我</h1>
-        <p class="meta">AI Coding 教練・網站製作</p>
+        <p class="meta">後端工程師・AI Coding 實作者</p>
       </div>
     </div>
 
     <p>
       嗨，我是 {SITE.author}。{SITE.authorDescription}
     </p>
-    <p>
-      這幾年 AI 改變了寫程式的方式，我把它變成自己的工作流：從需求討論、系統設計到
-      實作部署，用 AI Coding 大幅縮短開發時間，讓「把想法做出來」這件事變得更快、更便宜。
-    </p>
+    <p>我以後端工程經驗處理需求拆解、系統設計、資料庫、API 與部署，也把 Claude Code、Codex 和 GitHub CLI 放進開發流程。作品集列出可檢視的實作內容與專案狀態。</p>
 
     <h2>我能幫你什麼</h2>
     <ul>
-      <li><strong>AI 課程</strong>：不用會寫程式，從安裝工具開始，做出每天自動幫你做事的 AI 小幫手。詳見<a href="/courses/">AI 課程</a>。</li>
-      <li><strong>接案服務</strong>：電商網站建置、金流串接、技術 SEO 與資安健檢。詳見<a href="/services/">接案服務</a>，做過的東西在<a href="/portfolio/">作品集</a>。</li>
+      <li><strong>AI 課程</strong>：從 Claude Code 與基礎工具開始，實作資料整理、表單與日常自動化。詳見<a href="/courses/">AI 自動化實作課程</a>。</li>
+      <li><strong>接案服務</strong>：提供電商網站建置、金流串接、技術 SEO 與資安健檢。服務細節見<a href="/services/">接案服務</a>，實作內容見<a href="/portfolio/">作品集</a>。</li>
     </ul>
 
     <h2>技術背景</h2>
@@ -49,6 +46,9 @@ const profileLd = {
       <li>電商系統：會員、購物車、庫存、金流、訂單與後台</li>
       <li>從零到上線：需求 → 開發 → 部署 → 網域與 SEO</li>
     </ul>
+
+    <h2>從作品了解我的做法</h2>
+    <p>音樂教室獎勵系統呈現客戶委託的需求拆解與管理流程；全 Cloudflare 電商作品記錄會員、庫存、訂單與測試環境金流的實作狀態；個人自動化專案則展示排程、資料處理與 AI 協作方式。每個作品頁會標出委託或個人專案，以及 Demo 是否公開。</p>
 
     <p>
       有想法想實現，或想學 AI Coding？到<a href="/contact/">聯絡頁</a>找我{

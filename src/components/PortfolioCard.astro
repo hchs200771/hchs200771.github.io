@@ -29,8 +29,9 @@ const { title, description, url, cover, tags, client } = project.data;
       <p>{description}</p>
       <div class="tag-row">
         {tags.map((t) => <span class="tag">{t}</span>)}
-        {client && <span class="badge-offline">{lang === 'en' ? 'Private client project' : '私人接案'}</span>}
-        {!url && !client && <span class="badge-offline">{lang === 'en' ? 'In development' : '開發中・尚未上線'}</span>}
+        {client && <span class="badge-offline">{lang === 'en' ? 'Client project' : '客戶委託'}</span>}
+        {!client && <span class="badge-offline">{lang === 'en' ? 'Personal project' : '個人專案'}</span>}
+        {!url && <span class="badge-offline">{lang === 'en' ? 'No public demo' : '無公開 Demo'}</span>}
       </div>
     </div>
   </a>

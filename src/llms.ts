@@ -1,6 +1,7 @@
 // llms.txt／llms-full.txt 的共用邏輯（格式參考 https://llmstxt.org/）。
 // 由內容集合自動產生，新增文章或作品不用另外維護。
 import { getCollection } from 'astro:content';
+import { services } from './data/services';
 import { getPosts } from './blog';
 import { SITE } from './consts';
 import { podcastPath, podcastTitle } from './post-audio';
@@ -23,8 +24,9 @@ export function header(site: URL) {
     '',
     '## 服務項目',
     '',
-    '- 接案開發：網站、後端 API、自動化工具、資料處理',
-    '- AI Coding 教學與諮詢',
+    `- [AI 自動化課程](${absolute('/courses/', site)})：實作工作坊與一對一陪跑`,
+    `- [接案服務](${absolute('/services/', site)})：合作流程與案例`,
+    ...services.map(s => `- [${s.category}](${absolute(`/services/${s.slug}/`, site)})：${s.description}`),
     '',
     '## 主要頁面',
     '',

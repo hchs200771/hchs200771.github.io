@@ -2,7 +2,7 @@
 title: "Stop Using Your Agent Like a Chatbot: 7 Architecture Habits for Controlling Tokens"
 description: Seven AI agent architecture habits for controlling Claude Code tokens — concise output, file memory, prompt caching, and choosing models by task.
 pubDate: 2026-10-24
-tags: [Claude Code, Token, AI Agent, Development Tools]
+tags: [Claude Code, Token, AI Agent, Developer Tools]
 ---
 
 **If you want an AI agent to spend fewer tokens, writing shorter prompts is not enough — you have to work on the workflow itself. I keep output concise, store what needs remembering in files, and hand different tasks to the right models.**

@@ -2,7 +2,7 @@
 title: "Building an E-commerce Store from Scratch on Cloudflare: Handling Overselling, Duplicate Orders, and Security"
 description: How I built a Cloudflare e-commerce store that prevents overselling and duplicate orders, with Durable Objects, idempotency keys, and security details.
 pubDate: 2026-10-01
-tags: [Cloudflare, Architecture, Information Security, E-commerce, Website Operations]
+tags: [Cloudflare, Architecture, Information Security, E-commerce, Website Management]
 ---
 
 **When I build e-commerce, I treat correctness and security as requirements from day one. For Haifeng Daily, I used Durable Objects to prevent overselling, idempotency keys to prevent duplicate orders, and two timers to release stock held by unpaid orders.**

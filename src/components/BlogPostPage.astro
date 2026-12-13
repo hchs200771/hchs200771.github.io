@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import avatar from '../assets/max-avatar.png';
 import Base from '../layouts/Base.astro';
+import PostInquiry from './PostInquiry.astro';
 import { SITE } from '../consts';
 import { UI, localizedPath, type Lang } from '../i18n';
 import { authorRef, breadcrumbLd } from '../seo';
@@ -133,6 +134,7 @@ const crumbs = breadcrumbLd(site, [
       </nav>
     )}
     <Content />
+    <PostInquiry slug={post.id} lang={lang} />
     <aside class="author-box" aria-label={en ? 'About the author' : '作者介紹'}>
       <h2>{en ? 'About the author' : '關於作者'}</h2>
       <div class="author-body">

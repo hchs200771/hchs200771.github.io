@@ -20,7 +20,7 @@ const crumbs = breadcrumbLd(site, [
 <Base title={title} description={description} jsonLd={[collectionLd, crumbs]}>
   <div class="page-head">
     <h1>{title}</h1>
-    <p>Live projects are ready to click and try; projects still in development are shown as screenshots for now.</p>
+    <p>Projects are labeled as client work or personal projects, with public demo availability shown on each card. Private client systems remain private.</p>
   </div>
   <div class="gallery">
     {projects.map((p) => <PortfolioCard project={p} headingLevel={2} lang="en" />)}
