@@ -10,7 +10,13 @@ tags: [Claude Code, AI Agent, Developer Tools, Vibe Coding]
 
 I occasionally use Claude Code's Remote Control and Codex's phone remote, and I find them handy — but when I'm out, I mostly use Muse. Someone once asked me: "If your phone can already connect back to your own computer, why would you need an AI agent like Meta's Muse?" It's a good question, because it gets at the core difference between these tools.
 
-This article starts with the verdict and the trade-offs: which one you should use, who each fits, and who it doesn't. Read on for how they work and their limits; setup steps are in an appendix at the end, so you can skip them if you don't need them.
+There are roughly three ways to control an AI agent, and getting their roles straight makes the rest easy:
+
+- **Remote Control (remote-controlling a local session)**: the AI runs on your own computer and you pick up that session from your phone. Claude Code Remote Control and Codex's phone remote are this kind.
+- **Cloud agents (like Muse)**: the AI runs on the vendor's cloud computer, so your computer can be off.
+- **Tailscale (a private network)**: connect your devices into one private network, then connect in yourself. Tailscale isn't an AI feature itself; this article only touches on it briefly and doesn't cover its setup.
+
+This article starts with the verdict and the trade-offs: when you'd want Remote Control, and when you need Muse. Read on for how they work and their limits; setup steps are in an appendix at the end, so you can skip them if you don't need them.
 
 
 ## The verdict first: ask "what does the AI need from my computer?"
@@ -38,17 +44,26 @@ Cloud agents include Muse, Claude Code on the web and cloud scheduled tasks, Cod
 
 In one line: remote-controlling your own computer (Remote Control, Codex remote, Tailscale) wins on using your local environment without putting files in the cloud, at the cost of keeping your computer on; cloud agents win on letting your computer shut down and running tasks in parallel, at the cost of no access to what's on your machine.
 
-## When do people use Remote Control?
+## When you'd want Remote Control, and when you need Muse
 
-Combining what developers share in the community with my own experience, tools for "remote-controlling your own computer" like Remote Control show up most in these situations:
+The test is simple: does the task need what's on your computer?
 
-- **Hand off a long task and step away**: refactors, test runs, batch edits. When the AI needs you to tap "allow" halfway through, you don't have to sit at the desk waiting.
-- **Review progress while commuting or waiting in line**: see which files the AI changed and whether tests passed, and reply with a fix right from your phone.
-- **The task needs your local environment**: the project depends on a local database, private packages, logged-in accounts, or MCP settings that are painful to move to the cloud.
+### When you'd want Remote Control
+
+- **The files and project are local**: a half-finished project, unpushed files, a local database — painful to move to the cloud, so let the AI keep working in place.
+- **You need logged-in state and your local tool environment**: private packages, logged-in accounts, or MCP settings that the cloud can't see.
+- **You've stepped away but the computer is on, and you want to continue the local session**: hand off a long task (refactors, test runs, batch edits), and when the AI needs you to tap "allow" halfway through, approve it from your phone; while commuting or waiting in line, check which files changed and whether tests passed, and reply with a fix.
 - **You don't want the whole project in the cloud**: code and keys execute on your own computer (though the conversation transcript still syncs to the vendor's servers).
 - **You already have an always-on machine**: a low-power Mac mini or NAS is on 24/7 anyway, so running an AI on it costs almost nothing extra.
 
-On the other hand, cloud agents fit better when you only have one laptop you carry around, want to run several tasks at once, need help with everyday errands like emails and orders, or simply don't want to think about whether your computer is on.
+### When you need a cloud agent like Muse
+
+- **It must run with your computer off**: if you have one laptop you carry around and close to sleep, no remote can reach a shut-down machine; a cloud agent doesn't care.
+- **Handing off things unrelated to your machine, from anywhere**: email, organizing information, looking things up — everyday and work errands that don't need your local files, assigned the moment you think of them.
+- **Scheduling and monitoring**: periodic checks, watching something over a long stretch, or running several tasks in parallel, without keeping a home computer on for it.
+- **You don't want to think about whether the computer is on**: no worrying about outages, network drops, or battery — that's the cloud's biggest relief.
+
+Tailscale is the third path: for people who want any tool and don't mind setup, connect your devices into a private network and connect in yourself. Your computer still has to be on, and this article doesn't go deeper.
 
 ## Claude Code Remote Control: your phone is a window into your own computer
 
@@ -74,7 +89,7 @@ I hit this myself: I typed `/voice` in WSL to enable dictation and got told ther
 The prerequisites:
 
 - You must sign in with a Claude.ai account; API key, Bedrock, Vertex AI, or Foundry setups don't work.
-- You need a local microphone; SSH and cloud sessions can't use it. This echoes this article's theme — some features are tied to your own computer, and no cloud convenience replaces that.
+- You need a local microphone; SSH and cloud sessions can't use it. (That's an environment prerequisite, not a reason to remote-control — your phone can do dictation itself.)
 - In WSL you also need WSLg (included with WSL2 installed from the Microsoft Store); on WSL1 without WSLg, use native Windows instead.
 - Recording uses a built-in native module; on Linux, if that fails to load, it falls back to `arecord` (ALSA utils) or SoX's `rec`, and errors out if neither exists.
 
