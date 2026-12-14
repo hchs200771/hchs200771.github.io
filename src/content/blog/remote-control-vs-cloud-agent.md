@@ -10,9 +10,20 @@ tags: [Claude Code, AI Agent, 開發工具, Vibe Coding]
 
 我偶爾會用 Claude Code 的 Remote Control 和 Codex 的手機遠端功能，覺得很好用；但人在外面時，我大部分是用 Muse。有人問我：「既然手機就能連回自己電腦，為什麼還需要 Meta 的 Muse 這種 AI Agent？」這個問題很好，因為它剛好問到這幾種工具最根本的差異。
 
-下面把四種做法放在一起比較：Claude Code Remote Control、Codex 遠端連線、Tailscale，以及雲端 Agent。
+這篇先講結論和優劣：你該用哪一種、適合誰、不適合誰。想深入了解原理、限制的人再往下看；設定步驟放在文末附錄，不想設定的人可以直接跳過。
 
-## 一張表看懂四種做法
+
+## 先講結論：該不該用，先問「AI 需要我電腦上的什麼」
+
+回到朋友的問題：「用 Remote Control 連回自己電腦就好，為什麼要用 Muse？」我的回答是，Remote Control 和 Muse 處理的是不同的事。
+
+- 寫程式、改自己的專案、需要本機環境 → Remote Control 或 Codex 遠端。
+- 想用多種工具、願意自己設定 → Tailscale ＋ SSH。
+- 電腦常關機、任務跟本機無關、要並行 → 雲端 Agent。
+
+我自己大部分時間用 Muse。我不想讓電腦一直開著：人不在家，電腦卻一直插著電，心裡還是怕怕的；耗電量一個月一個月累積下來，也是一筆不小的費用。所以人在外面時，事情基本上交給雲端跑；只有剛好電腦開著、又需要本機環境時，才偶爾用 Remote Control 或 Codex 遠端接手。
+
+## 優劣比較：一張表看懂四種做法
 
 先用一個比喻：Remote Control 像是家裡的電腦開著，你在外面用手機當遙控器；雲端 Agent 像是請一位住在機房的助理，你家電腦關了也不影響他上班。
 
@@ -25,6 +36,20 @@ tags: [Claude Code, AI Agent, 開發工具, Vibe Coding]
 
 雲端 Agent 包括 Muse、Claude Code 網頁版與雲端排程、Codex 雲端、Google Antigravity Remote Agents。
 
+一句話總結優劣：遙控自己電腦（Remote Control、Codex 遠端、Tailscale）的優勢是能用本機環境、檔案不用上雲，代價是電腦必須一直開著；雲端 Agent 的優勢是電腦可關機、可並行，代價是拿不到你電腦上的東西。
+
+## 別人在什麼情況下會用 Remote Control
+
+整理開發者社群的分享和我自己的使用經驗，Remote Control 這類「遙控自己電腦」的工具，最常出現在這幾種情況：
+
+- **交代長任務後離開座位**：重構、跑測試、批次修改，AI 跑到一半需要你按「允許執行」，不用一直坐在電腦前等。
+- **通勤、排隊時審核進度**：手機上看 AI 改了哪些檔案、測試有沒有過，有問題直接回一句修正。
+- **任務需要本機環境**：專案依賴本機的資料庫、私有套件、已登入的帳號或 MCP 設定，搬到雲端很麻煩。
+- **不想把整個專案放上雲端**：程式碼和金鑰留在自己電腦上執行（不過對話紀錄仍會同步到廠商伺服器）。
+- **家裡本來就有一台常開的主機**：省電的 Mac mini 或 NAS 本來就 24 小時開著，多跑一個 AI 幾乎沒有額外成本。
+
+反過來說，下面這些情況比較適合雲端 Agent：只有一台筆電而且常帶出門、想同時跑好幾個任務、要做的事是寄信訂餐這類生活雜事，或是根本不想管電腦開不開。
+
 ## Claude Code Remote Control：手機是一扇看進自己電腦的窗
 
 Claude Code Remote Control 讓你在手機的 Claude App 或瀏覽器上，接手正在你電腦上跑的 Claude Code 對話。在終端機輸入 `claude remote-control`（或在對話中打 `/rc`），畫面會出現網址和 QR code，手機掃一下就連上了。
@@ -34,15 +59,6 @@ Claude Code Remote Control 讓你在手機的 Claude App 或瀏覽器上，接�
 Remote Control 在安全上的設計是：本機只會主動往外連 Anthropic 的伺服器（HTTPS），不會在你的電腦上開任何對外的連接埠。白話說，就是外面的人沒有一扇門可以敲，是你的電腦自己出去拿訊息。
 
 使用條件：要用 claude.ai 帳號登入（Pro、Max、Team、Enterprise 等方案），只有 API Key 的設定不能用。Team 和 Enterprise 方案預設關閉，要由管理員在後台開啟。
-
-### 怎麼開啟 Claude Code Remote Control
-
-1. 先把 Claude Code 更新到最新版，在終端機輸入 `/login`，用 claude.ai 帳號登入。
-2. 開新對話時輸入 `claude --remote-control`；已經在跑的對話，直接輸入 `/rc`。
-3. 畫面會出現網址和 QR code，用手機的 Claude App 掃描；或打開 Claude App 的「Code」分頁，正在線上的本機對話會有一台電腦圖示和綠點，點進去就能接手。
-4. 想讓每個對話都自動開啟遠端，在 `/config` 打開「Enable Remote Control for all sessions」。
-
-Claude 桌面 App 的 Code 分頁和 VS Code 外掛也能用 `/rc`，設定裡同樣有預設開啟的選項。連上之後，手機上看到的就是電腦上同一個對話，你在手機回覆，電腦上的 Claude Code 會接著做。
 
 ### Remote Control 的限制
 
@@ -75,15 +91,6 @@ sudo apt install sox libsox-fmt-pulse
 OpenAI 在 2026 年 5 月推出讓手機遙控 Codex 的功能，做法和 Claude 很像：在電腦的桌面 App 開啟「Control this Mac or PC」，手機的 ChatGPT App 掃 QR code 配對，之後就能在手機上看所有對話、核准指令、換模型或開新任務。
 
 Codex 的設定必須從桌面 App 開始，CLI 和 IDE 外掛不能發起配對。[官方文件](https://developers.openai.com/codex/remote-connections)也提醒：電腦睡眠、斷網或關掉 App，遠端就會停止，所以設定裡有一個「插電且開啟遠端時不要睡眠」的選項。
-
-### 怎麼開啟 Codex 遠端
-
-1. 電腦和手機都更新到最新版：電腦用 Codex 桌面 App（macOS 或 Windows），手機用 ChatGPT App（iOS 或 Android）。
-2. 在桌面 App 進入「Settings → Connections → Control this Mac or PC」，按「Set up」並同意開啟遠端存取。
-3. 用手機的 ChatGPT App 掃描畫面上的 QR code，登入同一個帳號。
-4. 配對完成後，手機 ChatGPT App 的 Codex 裡會出現這台電腦。建議同時打開「插電時不要睡眠」的選項。
-
-如果你用的是公司的 ChatGPT 工作區帳號，可能要先請管理員開啟 Remote Control 權限。每一支手機要和每一台電腦分別配對，OpenAI 也建議只配對自己擁有、信任的裝置。
 
 ### 手機上能做什麼、要注意什麼
 
@@ -136,28 +143,6 @@ Tailscale 和 Remote Control 的差別：
 
 **真正的代價是彈性。** 電腦要開著，代表筆電不能闔上帶走、出遠門要擔心家裡停電或網路斷線。這一點才是雲端 Agent 真正贏的地方。
 
-## 別人在什麼情況下會用 Remote Control
-
-整理開發者社群的分享和我自己的使用經驗，Remote Control 這類「遙控自己電腦」的工具，最常出現在這幾種情況：
-
-- **交代長任務後離開座位**：重構、跑測試、批次修改，AI 跑到一半需要你按「允許執行」，不用一直坐在電腦前等。
-- **通勤、排隊時審核進度**：手機上看 AI 改了哪些檔案、測試有沒有過，有問題直接回一句修正。
-- **任務需要本機環境**：專案依賴本機的資料庫、私有套件、已登入的帳號或 MCP 設定，搬到雲端很麻煩。
-- **不想把整個專案放上雲端**：程式碼和金鑰留在自己電腦上執行（不過對話紀錄仍會同步到廠商伺服器）。
-- **家裡本來就有一台常開的主機**：省電的 Mac mini 或 NAS 本來就 24 小時開著，多跑一個 AI 幾乎沒有額外成本。
-
-反過來說，下面這些情況比較適合雲端 Agent：只有一台筆電而且常帶出門、想同時跑好幾個任務、要做的事是寄信訂餐這類生活雜事，或是根本不想管電腦開不開。
-
-## 我的選法：先問「AI 需要我電腦上的什麼」
-
-回到朋友的問題：「用 Remote Control 連回自己電腦就好，為什麼要用 Muse？」我的回答是，Remote Control 和 Muse 處理的是不同的事。
-
-- 寫程式、改自己的專案、需要本機環境 → Remote Control 或 Codex 遠端。
-- 想用多種工具、願意自己設定 → Tailscale ＋ SSH。
-- 電腦常關機、任務跟本機無關、要並行 → 雲端 Agent。
-
-我自己大部分時間用 Muse。我不想讓電腦一直開著：人不在家，電腦卻一直插著電，心裡還是怕怕的；耗電量一個月一個月累積下來，也是一筆不小的費用。所以人在外面時，事情基本上交給雲端跑；只有剛好電腦開著、又需要本機環境時，才偶爾用 Remote Control 或 Codex 遠端接手。
-
 ## 常見問題
 
 ### Remote Control 可以讓電腦關機嗎？
@@ -179,6 +164,29 @@ Tailscale 和 Remote Control 的差別：
 ### Muse 和 Claude Code 網頁版一樣嗎？
 
 兩者都是雲端 Agent，但用途不同。Muse 是給一般人處理生活事務的個人助理（寄信、購物、整理資料），Claude Code 網頁版是在雲端改 GitHub 專案的寫程式工具。
+
+
+## 附錄：設定步驟
+
+決定要用遙控自己電腦的做法，再看這裡就好。
+
+### 怎麼開啟 Claude Code Remote Control
+
+1. 先把 Claude Code 更新到最新版，在終端機輸入 `/login`，用 claude.ai 帳號登入。
+2. 開新對話時輸入 `claude --remote-control`；已經在跑的對話，直接輸入 `/rc`。
+3. 畫面會出現網址和 QR code，用手機的 Claude App 掃描；或打開 Claude App 的「Code」分頁，正在線上的本機對話會有一台電腦圖示和綠點，點進去就能接手。
+4. 想讓每個對話都自動開啟遠端，在 `/config` 打開「Enable Remote Control for all sessions」。
+
+Claude 桌面 App 的 Code 分頁和 VS Code 外掛也能用 `/rc`，設定裡同樣有預設開啟的選項。連上之後，手機上看到的就是電腦上同一個對話，你在手機回覆，電腦上的 Claude Code 會接著做。
+
+### 怎麼開啟 Codex 遠端
+
+1. 電腦和手機都更新到最新版：電腦用 Codex 桌面 App（macOS 或 Windows），手機用 ChatGPT App（iOS 或 Android）。
+2. 在桌面 App 進入「Settings → Connections → Control this Mac or PC」，按「Set up」並同意開啟遠端存取。
+3. 用手機的 ChatGPT App 掃描畫面上的 QR code，登入同一個帳號。
+4. 配對完成後，手機 ChatGPT App 的 Codex 裡會出現這台電腦。建議同時打開「插電時不要睡眠」的選項。
+
+如果你用的是公司的 ChatGPT 工作區帳號，可能要先請管理員開啟 Remote Control 權限。每一支手機要和每一台電腦分別配對，OpenAI 也建議只配對自己擁有、信任的裝置。
 
 ---
 
