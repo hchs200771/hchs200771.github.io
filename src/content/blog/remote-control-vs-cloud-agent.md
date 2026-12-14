@@ -2,6 +2,7 @@
 title: 能遙控電腦裡的 AI，為什麼還要雲端 AI Agent？
 description: 比較 Claude Code Remote Control、Codex 手機遠端、Tailscale 與 Muse 這類雲端 Agent：差別在 AI 用你的電腦還是雲端電腦，以及電腦要不要一直開著。
 pubDate: 2026-12-13
+updatedDate: 2026-12-14
 tags: [Claude Code, AI Agent, 開發工具, Vibe Coding]
 ---
 
@@ -49,6 +50,25 @@ Claude 桌面 App 的 Code 分頁和 VS Code 外掛也能用 `/rc`，設定裡�
 - 電腦醒著但斷網太久（約 10 分鐘），連線可能逾時結束，要在電腦上重新啟動。
 - 除了伺服器模式（`claude remote-control`），每個 Claude Code 一次只能接一個遠端對話。
 - 少數指令（例如 `/plugin`、`/resume`）只能在電腦上操作。
+
+### 備注：WSL 裡的 `/voice` 聽寫不是想開就開
+
+這是我自己踩到的坑：在 WSL 裡打 `/voice` 想開聽寫，結果被告知沒有 audio record（錄音工具）。後來查[官方文件](https://code.claude.com/docs/en/voice-dictation)才知道，聽寫不是一個開關，而是要你的環境先「有耳朵」——本機要有麥克風和能用的錄音工具，Claude Code 才能把聲音收進去送去轉文字。
+
+幾個前提先講清楚：
+
+- 要用 Claude.ai 帳號登入；用 API key、Bedrock、Vertex AI 或 Foundry 的不行。
+- 要本機麥克風；SSH 連線和雲端 session 用不了，這也呼應本文主題——有些功能就是綁在你自己那台電腦上，雲端再方便也替代不了。
+- 在 WSL 裡還需要 WSLg（WSL2 從 Microsoft Store 安裝才有）；WSL1 沒有 WSLg，就改用原生 Windows 版。
+- 錄音優先用內建模組，Linux 上載入失敗會退回 `arecord`（ALSA utils）或 SoX 的 `rec`，兩個都沒有就報錯。
+
+WSL 還有一個專屬坑：WSLg 的音訊走 PulseAudio，不是 ALSA。只裝 `sox` 會裝到 ALSA 後端，但 WSL 裡沒有 `/dev/snd` 裝置，裝了也錄不了。正確指令是連 PulseAudio 後端一起裝：
+
+```bash
+sudo apt install sox libsox-fmt-pulse
+```
+
+就像買了麥克風還要插對孔：工具裝了、孔插對了，`/voice` 才開得起來。
 
 ## Codex 遠端：從 ChatGPT 手機 App 操作家裡的 Codex
 

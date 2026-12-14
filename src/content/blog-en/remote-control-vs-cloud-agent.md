@@ -2,6 +2,7 @@
 title: "Why Use a Cloud AI Agent When You Can Remote-Control the AI on Your Computer?"
 description: "Claude Code Remote Control, Codex remote, Tailscale, and cloud agents like Muse compared: does the AI use your computer or a cloud machine, and must yours stay on?"
 pubDate: 2026-12-13
+updatedDate: 2026-12-14
 tags: [Claude Code, AI Agent, Developer Tools, Vibe Coding]
 ---
 
@@ -49,6 +50,25 @@ The Code tab in the Claude desktop app and the VS Code extension also support `/
 - If the computer stays awake but offline for too long (about 10 minutes), the connection can time out, and you'll need to restart it on the computer.
 - Outside server mode (`claude remote-control`), each Claude Code instance supports one remote session at a time.
 - A few commands (such as `/plugin` and `/resume`) only work on the computer.
+
+### Note: `/voice` dictation in WSL doesn't just turn on
+
+I hit this myself: I typed `/voice` in WSL to enable dictation and got told there was no audio recorder. Checking the [official docs](https://code.claude.com/docs/en/voice-dictation), dictation isn't a simple switch — your environment needs "ears" first: a local microphone and a working recording tool, so Claude Code can capture your voice and send it for transcription.
+
+The prerequisites:
+
+- You must sign in with a Claude.ai account; API key, Bedrock, Vertex AI, or Foundry setups don't work.
+- You need a local microphone; SSH and cloud sessions can't use it. This echoes this article's theme — some features are tied to your own computer, and no cloud convenience replaces that.
+- In WSL you also need WSLg (included with WSL2 installed from the Microsoft Store); on WSL1 without WSLg, use native Windows instead.
+- Recording uses a built-in native module; on Linux, if that fails to load, it falls back to `arecord` (ALSA utils) or SoX's `rec`, and errors out if neither exists.
+
+WSL has one extra trap: WSLg routes audio through PulseAudio, not ALSA. Installing `sox` alone pulls in the ALSA backend, but WSL has no `/dev/snd` device, so it still can't record. Install the PulseAudio backend explicitly:
+
+```bash
+sudo apt install sox libsox-fmt-pulse
+```
+
+Like buying a microphone and still needing the right jack: install the tool, plug into the right port, and only then does `/voice` work.
 
 ## Codex remote: control your home Codex from the ChatGPT mobile app
 
