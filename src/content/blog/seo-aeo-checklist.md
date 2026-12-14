@@ -1,12 +1,12 @@
 ---
-title: 網站 SEO／AEO 健檢表：讓 Google 和 AI 都找得到你的 43 個檢查項目
+title: 網站 SEO／AEO 健檢表：讓 Google 和 AI 都找得到你的 44 個檢查項目
 description: 從一次 WordPress 電商網站健檢整理出的檢查表，分成 SEO 架構、速度、內容、AEO 四塊，每一項都附「為什麼」和「怎麼自己檢查」。
 pubDate: 2026-12-02
-updatedDate: 2026-12-04
+updatedDate: 2026-12-14
 tags: [SEO, AEO, 網站經營, WordPress]
 ---
 
-**這份健檢表分成四塊：SEO 架構、網站速度、內容寫法、AEO。每一項都附上「為什麼要做」和「怎麼自己檢查」，不用會寫程式也能照著做。最重要的是文末的〈[SEO／AEO 健檢表](#健檢表複製去打勾)〉：43 項全部整理成可以直接打勾的清單。**
+**這份健檢表分成四塊：SEO 架構、網站速度、內容寫法、AEO。每一項都附上「為什麼要做」和「怎麼自己檢查」，不用會寫程式也能照著做。最重要的是文末的〈[SEO／AEO 健檢表](#健檢表複製去打勾)〉：44 項全部整理成可以直接打勾的清單。**
 
 > **重點提醒：文章最後有一份完整的 SEO／AEO 健檢表。** 前面每一項看不懂沒關係，先拉到文末，拿自己的網站一項一項打勾，就知道該從哪裡改起。
 
@@ -336,9 +336,15 @@ Google Merchant Center 是 Google 的商品資料庫。把商品資料送進去�
 
 WooCommerce 可以用官方的 Google for WooCommerce 外掛串接，Shopify 有 Google & YouTube 應用程式。
 
-### 30. 也註冊 Bing Webmaster Tools
+### 30. 也註冊 Bing Webmaster Tools，讓新文章自動被收錄
 
-部分 AI 搜尋會用到 Bing 的索引。到 Bing Webmaster Tools 可以直接匯入 Google Search Console 的設定，幾分鐘就好。
+先講清楚預期：Bing 在台灣的搜尋市占很小，單靠 Bing 搜尋帶來的流量有限，網路上「提交 Bing 就有免費流量」的說法要打折。**真正值得做的原因是 ChatGPT 的搜尋底層用的是 Bing 的索引**——你的網站進了 Bing，ChatGPT 回答問題時才引用得到你。這不是為了 Bing 本身，是為了 AI 引用，也就是這篇文章講的 AEO。
+
+怎麼做只要一次：到 [Bing Webmaster Tools](https://www.bing.com/webmasters) 用 Google 帳號登入，選擇「從 Google Search Console 匯入」，已驗證的網站會直接帶進來，不用再驗證一次；接著提交你的 sitemap 網址（例如 `https://你的網域/sitemap-index.xml`），幾分鐘就完成。之後 Bing 會自己定期來抓 sitemap，新文章上線就會被收錄，不用每篇手動提交。
+
+想更快一步，可以再開 **IndexNow**。它是一個開放協定：網站有新頁面或內容更新時，主動「敲門」通知 Bing（和 Yandex 等搜尋引擎）「這頁改了，來抓吧」，不用等爬蟲自己逛過來。做法是在網站根目錄放一個金鑰檔案證明你是站主，發佈時把變更的網址送給 IndexNow。WordPress 有外掛可以自動做；像本站這種靜態網站，則是在部署流程裡加一個步驟，部署成功後自動把這次變更的頁面送出——設定一次，之後每次發文都自動通知，完全不用再想起它。
+
+一句話整理：Bing Webmaster Tools 驗證加送 sitemap 是一次性設定，IndexNow 讓之後的更新自動送達。兩個都做完，這一項就可以從待辦清單劃掉了。
 
 ### 31. 最後實測：直接問 AI
 
@@ -348,7 +354,7 @@ AI 的答案每次不同，不要只問一次就下結論，但可以每個月�
 
 ## 健檢表：複製去打勾
 
-**這份健檢表是整篇文章最重要的部分。** 上面 31 個段落的重點，全部濃縮在下面 43 個勾選項目裡，建議收藏這一頁，每次改版或發新文章後回來對一次。
+**這份健檢表是整篇文章最重要的部分。** 上面 31 個段落的重點，全部濃縮在下面 44 個勾選項目裡，建議收藏這一頁，每次改版或發新文章後回來對一次。
 
 ### SEO 架構
 
@@ -402,7 +408,8 @@ AI 的答案每次不同，不要只問一次就下結論，但可以每個月�
 - [ ] 有自動產生的 llms.txt，另有 llms-full.txt 或單篇 Markdown
 - [ ] 有 RSS，每頁 `<head>` 都有訂閱連結
 - [ ] 電商網站已串 Google Merchant Center
-- [ ] 已註冊 Bing Webmaster Tools
+- [ ] 已註冊 Bing Webmaster Tools（可從 Search Console 匯入），並提交 sitemap
+- [ ] 已開啟 IndexNow，新文章或更新會自動通知 Bing
 - [ ] 每個月問一次 AI，看它能不能正確介紹你的網站
 
 ## 常見問題

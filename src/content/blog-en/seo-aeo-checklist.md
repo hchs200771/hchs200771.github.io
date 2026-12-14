@@ -1,12 +1,12 @@
 ---
-title: "Website SEO/AEO Checklist: 43 Checks So Google and AI Can Find You"
-description: "A 43-item SEO and AEO checklist from a real WordPress e-commerce audit, covering technical SEO, speed, content, and AI search visibility."
+title: "Website SEO/AEO Checklist: 44 Checks So Google and AI Can Find You"
+description: "A 44-item SEO and AEO checklist from a real WordPress e-commerce audit, covering technical SEO, speed, content, and AI search visibility."
 pubDate: 2026-12-02
-updatedDate: 2026-12-04
+updatedDate: 2026-12-14
 tags: [SEO, AEO, Website Management, WordPress]
 ---
 
-**This checklist is split into four parts: SEO structure, website speed, content writing, and AEO. Every item explains why it matters and how to check it yourself, so you can work through it without knowing how to code. The most important part is the [SEO/AEO checklist](#the-checklist-copy-it-and-tick-things-off) at the end: all 43 items gathered into a list you can tick off one by one.**
+**This checklist is split into four parts: SEO structure, website speed, content writing, and AEO. Every item explains why it matters and how to check it yourself, so you can work through it without knowing how to code. The most important part is the [SEO/AEO checklist](#the-checklist-copy-it-and-tick-things-off) at the end: all 44 items gathered into a list you can tick off one by one.**
 
 > **Key point: there is a complete SEO/AEO checklist at the end of this article.** If some of the items below don't make sense yet, that's fine. Scroll to the end first, run your own website against the list item by item, and you'll know where to start fixing things.
 
@@ -336,9 +336,15 @@ Articles catch people who are still researching how to choose; Merchant Center c
 
 WooCommerce connects through the official Google for WooCommerce plugin, and Shopify has the Google & YouTube app.
 
-### 30. Register for Bing Webmaster Tools too
+### 30. Register for Bing Webmaster Tools too, and let new articles get indexed automatically
 
-Some AI search tools draw on Bing's index. In Bing Webmaster Tools you can import your Google Search Console settings directly; it takes just a few minutes.
+Set expectations first: Bing's search market share in Taiwan is small, so traffic from Bing search alone will be limited — take "submit to Bing for free traffic" claims with a grain of salt. **The real reason to do it is that ChatGPT's search is built on Bing's index.** If your website is in Bing, ChatGPT can cite you when it answers questions. This isn't about Bing itself; it's about AI citations — the AEO this article is about.
+
+The setup is a one-time job: sign in to [Bing Webmaster Tools](https://www.bing.com/webmasters) with your Google account, choose "Import from Google Search Console," and your already-verified site comes straight in — no second verification needed. Then submit your sitemap URL (for example `https://yourdomain.com/sitemap-index.xml`). A few minutes and you're done. After that, Bing fetches your sitemap on its own schedule, so new articles get indexed without manual submission.
+
+For one step further, turn on **IndexNow**. It's an open protocol: when a page is new or updated, your site proactively knocks on Bing's door (Yandex and others support it too) and says "this page changed, come and get it," instead of waiting for a crawler to wander by. You place a key file at your site root to prove ownership, then send the changed URLs to IndexNow when you publish. WordPress has plugins that do this automatically; for a static site like this one, it's a step in the deployment pipeline that submits the changed pages right after a successful deploy — set it up once, and every future post notifies Bing on its own.
+
+In short: Bing Webmaster Tools verification plus sitemap submission is a one-time setup, and IndexNow makes every later update deliver itself. Do both, and you can cross this item off your list for good.
 
 ### 31. Final test: ask AI directly
 
@@ -348,7 +354,7 @@ AI answers differ every time, so don't draw conclusions from a single question �
 
 ## The checklist: copy it and tick things off
 
-**This checklist is the most important part of the article.** The key points of the 31 sections above are condensed into the 43 checkboxes below. Bookmark this page and come back to run through it after every redesign or new article.
+**This checklist is the most important part of the article.** The key points of the 31 sections above are condensed into the 44 checkboxes below. Bookmark this page and come back to run through it after every redesign or new article.
 
 ### SEO structure
 
@@ -402,7 +408,8 @@ AI answers differ every time, so don't draw conclusions from a single question �
 - [ ] An automatically generated llms.txt exists, plus llms-full.txt or per-article Markdown
 - [ ] An RSS feed exists, with the feed link in every page's `<head>`
 - [ ] E-commerce websites are connected to Google Merchant Center
-- [ ] Registered for Bing Webmaster Tools
+- [ ] Registered for Bing Webmaster Tools (importable from Search Console) with the sitemap submitted
+- [ ] IndexNow enabled, so new or updated pages notify Bing automatically
 - [ ] AI is asked once a month to check it can introduce your website correctly
 
 ## Frequently asked questions
