@@ -20,7 +20,7 @@ const { Content } = await render(project);
 
 const site = Astro.site!;
 const pageUrl = new URL(Astro.url.pathname, site).toString();
-const shareImage = await getShareImage(cover, site);
+const shareImage = cover ? await getShareImage(cover, site) : undefined;
 
 const projectLd = {
   '@context': 'https://schema.org',
@@ -29,7 +29,7 @@ const projectLd = {
   name: title,
   description,
   url: pageUrl,
-  image: new URL(shareImage.src, site).toString(),
+  ...(shareImage && { image: new URL(shareImage.src, site).toString() }),
   keywords: tags.join(', '),
   creator: authorRef(site),
   inLanguage: 'en',
@@ -44,7 +44,7 @@ const crumbs = breadcrumbLd(site, [
 ]);
 ---
 
-<Base title={title} description={description} image={shareImage} imageAlt={`${title} screenshot`} jsonLd={[projectLd, crumbs]}>
+<Base title={title} description={description} image={shareImage} imageAlt={shareImage ? `${title} screenshot` : undefined} jsonLd={[projectLd, crumbs]}>
   <article class="prose project-detail">
     <h1>{title}</h1>
     <p class="meta">{tags.join(' / ')}</p>
@@ -69,7 +69,8 @@ const crumbs = breadcrumbLd(site, [
       {!url && !client && <span class="badge-offline">No public demo</span>}
     </div>
 
-    <Image
+    {cover && (
+      <Image
       class="project-cover"
       src={cover}
       alt={`${title} screenshot`}
@@ -79,6 +80,7 @@ const crumbs = breadcrumbLd(site, [
       loading="eager"
       fetchpriority="high"
     />
+    )}
 
     <Content />
     <section class="cta-band" data-track-location="project">

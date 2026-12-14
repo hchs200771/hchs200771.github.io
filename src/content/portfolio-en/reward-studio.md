@@ -1,10 +1,9 @@
 ---
 title: Music Studio Reward System
-description: A student reward management system built for a piano teacher — award coins, run a virtual shop, and turn piano practice into a game.
-cover: ../../assets/portfolio/reward-studio.webp
+description: A student reward system built for a piano teacher that turns practice progress into a game of earning coins and trading them for prizes.
 tags: [Client Work, Education, Web App]
 client: true
-order: 1
+order: 6
 ---
 
 ## The problem this project solves
@@ -23,6 +22,12 @@ Move the whole reward system online as a management tool built for the teacher:
 - **Cloud account**: the teacher registers and logs in with email, and the data follows the account — switching devices is no problem
 
 "Practicing seriously" gets a visible payoff: less hassle for the teacher, more motivation for the kids.
+
+## What the client says
+
+> At first my ideas were all over the place. Max patiently talked them through with me and showed me that a single motion or screen takes many frames to put together, which helped me find a balance between what I imagined and what was realistic. After a lot of back-and-forth, he built as much of what I wanted as he could, and my students love playing it. Trading coins for gear teaches them early on how to balance saving and spending, which is part of their education too. Max is someone you can trust and talk to easily.
+>
+> — Ms. Hung, piano teacher, Kaohsiung
 
 ## About this project
 

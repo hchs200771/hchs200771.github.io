@@ -38,7 +38,8 @@ const portfolioSchema = ({ image }: SchemaContext) => z.object({
   // 私人接案:不放 Demo 與 repo,顯示「私人接案」標示
   client: z.boolean().default(false),
   // 從作品檔案指向 src/assets/portfolio/ 的相對路徑
-  cover: image(),
+  // 沒有可公開的截圖就省略，卡片與作品頁不顯示圖片
+  cover: image().optional(),
   tags: z.array(z.string()).default([]),
   // 數字越小排越前面
   order: z.number().default(99),
