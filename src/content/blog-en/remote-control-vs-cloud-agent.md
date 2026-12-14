@@ -14,7 +14,7 @@ There are roughly three ways to control an AI agent, and getting their roles str
 
 - **Remote Control (remote-controlling a local session)**: the AI runs on your own computer and you pick up that session from your phone. Claude Code Remote Control and Codex's phone remote are this kind.
 - **Cloud agents (like Muse)**: the AI runs on the vendor's cloud computer, so your computer can be off.
-- **Tailscale (a private network)**: connect your devices into one private network, then connect in yourself. Tailscale isn't an AI feature itself; this article only touches on it briefly and doesn't cover its setup.
+- **Tailscale (a private network)**: connect your devices into one private network, then connect in yourself. Tailscale isn't an AI feature itself; its advantages get a section below, without setup steps.
 
 This article starts with the verdict and the trade-offs: when you'd want Remote Control, and when you need Muse. Read on for how they work and their limits; setup steps are in an appendix at the end, so you can skip them if you don't need them.
 
@@ -63,7 +63,7 @@ The test is simple: does the task need what's on your computer?
 - **Scheduling and monitoring**: periodic checks, watching something over a long stretch, or running several tasks in parallel, without keeping a home computer on for it.
 - **You don't want to think about whether the computer is on**: no worrying about outages, network drops, or battery — that's the cloud's biggest relief.
 
-Tailscale is the third path: for people who want any tool and don't mind setup, connect your devices into a private network and connect in yourself. Your computer still has to be on, and this article doesn't go deeper.
+Tailscale is the third path: for people who want any tool and don't mind setup, connect your devices into a private network and connect in yourself. Your computer still has to be on; its advantages are covered in the Tailscale section below.
 
 ## Claude Code Remote Control: your phone is a window into your own computer
 
@@ -117,16 +117,17 @@ Codex adds an SSH mode: the desktop app can connect to another host and let Code
 
 ## Tailscale: not an AI feature, but a private network for your devices
 
-Tailscale is a VPN tool that puts your phone, laptop, and home computer on the same private network. Think of Tailscale as a private hallway only your household has keys to — people outside can't even see which rooms are inside.
+Tailscale is a VPN tool that connects your computer, phone, NAS, and home machines into one private network. Think of Tailscale as a private hallway only your household has keys to — people outside can't even see which rooms are inside.
 
-Before the official Remote Control existed, many developers coded from their phones like this: Claude Code runs on the home computer, Tailscale handles the connection, the phone runs an SSH app (Termius is common on iOS, Termux on Android), and `tmux` keeps the session alive after a disconnect. `SSH` is a way to log in to another computer remotely with text commands; `tmux` keeps a terminal window alive after you leave.
+Its advantage is in the "connecting back" itself:
 
-How Tailscale differs from Remote Control:
+- **No port forwarding, no static IP**: traditionally, reaching home from outside means opening ports on your router and dealing with a changing home IP. With Tailscale installed and signed in on both ends, devices find each other.
+- **Nothing exposed to the public internet**: your machines don't have to offer services for the whole world to scan; only devices in your private network can reach them.
+- **Outside feels like the same LAN**: connect back to a home or office machine to run an agent, log in over SSH, or view a locally hosted service, as if you were on the network next to that machine.
 
-- **Tailscale works with any tool**: Claude Code, Codex CLI, Gemini CLI, even your own self-hosted sites all use the same path. Remote Control only serves Claude Code.
-- **Tailscale needs setup**: install, sign in, configure SSH, remember to start `tmux`. Remote Control is one QR code scan.
-- **The phone experience differs**: SSH means typing terminal commands on a small screen; Remote Control shows a formatted conversation with approval buttons in an app.
-- **Your computer still has to be on**: Tailscale is only a road — at the end of it is still your computer at home.
+How it differs from the other two: Tailscale is the network layer and isn't tied to one tool — Claude Code, Codex CLI, Gemini CLI, even your own self-hosted sites all use the same path. Remote Control serves a single tool's session, but it's one QR code scan with a formatted conversation UI on your phone. Versus cloud agents, what you reach through Tailscale still lives on your own machines under your control; the cost is that the computer still has to be on and you do the setup yourself (install, sign in, configure SSH — no step-by-step here).
+
+Before the official Remote Control existed, many developers coded from their phones like this: Claude Code runs on the home computer, Tailscale handles the connection, the phone runs an SSH app (Termius is common on iOS, Termux on Android), and `tmux` keeps the session alive after a disconnect. `SSH` is a way to log in to another computer remotely with text commands; `tmux` keeps a terminal window alive after you leave. Typing terminal commands on a small phone screen is a worse experience than Remote Control's app UI — that's the trade-off.
 
 There are also third-party phone apps like Happy Coder. They also connect back to Claude Code on your computer, so the computer still has to be on.
 

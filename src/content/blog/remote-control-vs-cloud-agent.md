@@ -14,7 +14,7 @@ tags: [Claude Code, AI Agent, 開發工具, Vibe Coding]
 
 - **Remote Control（遙控本機 session）**：AI 在你自己的電腦上跑，你用手機接手那個對話。Claude Code Remote Control 和 Codex 手機遠端都是這一類。
 - **雲端 agent（如 Muse）**：AI 在廠商的雲端電腦上跑，你的電腦關機也不影響。
-- **Tailscale（私人網路）**：把你的裝置連成一個私人網路，再自己連進去操作。Tailscale 本身不是 AI 功能，本文只稍微帶到，不展開設定。
+- **Tailscale（私人網路）**：把你的裝置連成一個私人網路，再自己連進去操作。Tailscale 本身不是 AI 功能，後面會講它的優勢，但不展開設定。
 
 這篇先講結論和優劣：什麼時候想用 Remote Control、什麼時候需要 Muse。想深入了解原理、限制的人再往下看；設定步驟放在文末附錄，不想設定的人可以直接跳過。
 
@@ -63,7 +63,7 @@ tags: [Claude Code, AI Agent, 開發工具, Vibe Coding]
 - **排程和監控**：定時檢查、長時間盯著一件事、同時並行好幾個任務，不用為了它讓家裡電腦一直開著。
 - **根本不想管電腦開不開**：不想擔心停電、斷網、電池，這就是雲端最省心的地方。
 
-Tailscale 則是第三條路：想用任何工具、願意自己架設的人，把裝置連成私人網路再連進去；電腦一樣要開著，本文不展開。
+Tailscale 則是第三條路：想用任何工具、願意自己架設的人，把裝置連成私人網路再連進去；電腦一樣要開著，優勢在後面 Tailscale 那節講。
 
 ## Claude Code Remote Control：手機是一扇看進自己電腦的窗
 
@@ -117,16 +117,17 @@ Codex 多了一個 SSH 模式：桌面 App 可以連到另一台主機，讓 Cod
 
 ## Tailscale：不是 AI 功能，是把裝置拉進同一個私人網路
 
-Tailscale 是一套 VPN 工具，把你的手機、筆電、家裡的電腦拉進同一個私人網路。你可以把 Tailscale 想成一條只有你家人拿得到鑰匙的專用走廊，走廊外的人看不到裡面有哪些房間。
+Tailscale 是一套 VPN 工具，把你的電腦、手機、NAS、家裡主機連成一個私人網路。你可以把 Tailscale 想成一條只有你家人拿得到鑰匙的專用走廊，走廊外的人看不到裡面有哪些房間。
 
-在官方的 Remote Control 出現之前，很多開發者是這樣在手機上寫程式的：家裡電腦跑 Claude Code，用 Tailscale 連線，手機裝 SSH App（iOS 常用 Termius，Android 用 Termux），再用 `tmux` 讓對話在斷線後繼續保留。`SSH` 是用文字指令遠端登入另一台電腦的方法，`tmux` 則是讓終端機視窗在你離開後繼續活著的工具。
+Tailscale 的優勢在「連回去」這件事本身：
 
-Tailscale 和 Remote Control 的差別：
+- **不用開 port、不用固定 IP**：傳統從外面連回家，要在路由器開連接埠、還要處理家裡 IP 會變的問題；Tailscale 兩邊都裝好登入，就能互相找到對方。
+- **不暴露在公開網路上**：你的機器不用把服務開給全世界掃描，只有你私人網路裡的裝置連得到。
+- **人在外面像在同一個區網**：連回家裡或公司的機器跑 agent、用 SSH 登入、看本機架的服務，體驗就像坐在那台機器旁邊的網路裡。
 
-- **Tailscale 什麼工具都能用**：Claude Code、Codex CLI、Gemini CLI、甚至自己架的網站，都走同一條路。Remote Control 只服務 Claude Code。
-- **Tailscale 要自己設定**：安裝、登入、設定 SSH、記得開 `tmux`。Remote Control 掃一個 QR code 就好。
-- **手機上的體驗不同**：SSH 是在手機上打終端機指令，字很小；Remote Control 是在 App 裡看排版好的對話、按核准按鈕。
-- **電腦一樣要開著**：Tailscale 只是一條路，路的盡頭還是你家那台電腦。
+跟另外兩種方式的差別：Tailscale 是網路層，不限單一工具——Claude Code、Codex CLI、Gemini CLI、自己架的網站，什麼服務都能走同一條路；Remote Control 則只服務單一工具的 session，但掃 QR code 就能用、手機上是排版好的對話介面。跟雲端 agent 相比，Tailscale 連回去的東西還是在自己機器上、自己掌控，代價是電腦一樣要開著、設定要自己來（安裝、登入、設定 SSH，本文不展開步驟）。
+
+在官方的 Remote Control 出現之前，很多開發者是這樣在手機上寫程式的：家裡電腦跑 Claude Code，用 Tailscale 連線，手機裝 SSH App（iOS 常用 Termius，Android 用 Termux），再用 `tmux` 讓對話在斷線後繼續保留。`SSH` 是用文字指令遠端登入另一台電腦的方法，`tmux` 則是讓終端機視窗在你離開後繼續活著的工具。手機上打終端機指令字很小，體驗不如 Remote Control 的 App 介面，這是它的取捨。
 
 另外也有 Happy Coder 這類第三方手機 App，同樣是連回你電腦上的 Claude Code，電腦一樣要開著。
 
