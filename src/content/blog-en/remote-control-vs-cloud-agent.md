@@ -184,7 +184,7 @@ Both are cloud agents, but they serve different purposes. Muse is a personal ass
 
 ## Appendix: setup steps
 
-Only read this once you have decided to remote-control your own computer.
+Read only the part for the approach you picked; each is just a few simple steps, not a full tutorial.
 
 ### How to turn on Claude Code Remote Control
 
@@ -203,6 +203,20 @@ The Code tab in the Claude desktop app and the VS Code extension also support `/
 4. Once paired, the computer shows up under Codex in the ChatGPT mobile app. It's a good idea to also turn on the option to prevent sleep while plugged in.
 
 If you use a company ChatGPT workspace account, your admin may need to enable Remote Control access first. Each phone has to be paired with each computer separately, and OpenAI recommends pairing only devices you own and trust.
+
+### How to start with a cloud agent
+
+No setup on your own computer — pick a service, sign in, and hand off work:
+
+1. Pick a service: a personal agent like Muse for everyday tasks; Claude Code on the web or Codex cloud for coding.
+2. Sign in with your account and grant access to what it needs (for example a GitHub repo or your mailbox); it can't see anything you haven't granted.
+3. Hand off the task. For recurring work, use its scheduling feature — it runs even with your computer off.
+
+### How to add devices to Tailscale
+
+1. Install Tailscale on each device you want to reach (computer, phone, NAS).
+2. Sign in with the same account on each one; the devices appear in the same private network.
+3. From outside, connect back using the address Tailscale assigns, as if on the same LAN. To run an agent or SSH, that machine still has to be on.
 
 ---
 
