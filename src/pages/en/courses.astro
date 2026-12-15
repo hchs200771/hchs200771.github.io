@@ -1,4 +1,5 @@
 ---
+import Testimonials from '../../components/Testimonials.astro';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../consts';
 ---
@@ -146,12 +147,7 @@ import { SITE } from '../../consts';
     <div class="section-head">
       <h2 id="feedback">What Students Say</h2>
     </div>
-    <figure class="testimonial">
-      <blockquote>
-        <p>Putting together a financial report used to take me at least an hour per company, flipping between web pages and writing it up. Covering a few dozen companies took days. Now a report of more than ten pages covering 50 listed companies, with the past week's news and links to their financial statements, takes 40 minutes. It's more powerful than I imagined. I also use Claude Code to write keyword copy and improve the SEO of my sportswear brand's website, at a pace no person could match.</p>
-      </blockquote>
-      <figcaption>— Mr. Wang, NCKU Alumni Association, Taichung (started from installing Claude Code)</figcaption>
-    </figure>
+    <Testimonials ids={["wang"]} lang="en" />
   </section>
 
   <section class="section">

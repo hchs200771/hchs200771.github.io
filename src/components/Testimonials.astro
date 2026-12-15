@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import { testimonials } from '../data/testimonials';
+
+interface Props {
+  ids: string[];
+  lang?: 'zh' | 'en';
+}
+
+const { ids, lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+const items = ids.map((id) => testimonials.find((t) => t.id === id)!).filter(Boolean);
+---
+
+<div class="quote-grid">
+  {
+    items.map((t) => (
+      <figure class="quote-card">
+        <figcaption class="quote-person">
+          <Image src={t.avatar} alt={en ? `${t.nameEn} illustration` : `${t.name}插畫頭像`} width={64} height={64} format="webp" loading="lazy" />
+          <span>
+            <strong>{en ? t.nameEn : t.name}</strong>
+            <span>{en ? t.roleEn : t.role}</span>
+          </span>
+        </figcaption>
+        <h3>{en ? t.highlightEn : t.highlight}</h3>
+        <blockquote>
+          <p>{en ? t.quoteEn : t.quote}</p>
+        </blockquote>
+        {t.link && <a href={en ? `/en${t.link}` : t.link}>{en ? 'See the project →' : '看這個作品 →'}</a>}
+      </figure>
+    ))
+  }
+</div>

@@ -1,4 +1,5 @@
 ---
+import Testimonials from '../components/Testimonials.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../consts';
 ---
@@ -146,12 +147,7 @@ import { SITE } from '../consts';
     <div class="section-head">
       <h2 id="feedback">學員回饋</h2>
     </div>
-    <figure class="testimonial">
-      <blockquote>
-        <p>以前做公司的財務報告，光一家公司就要在網頁之間來回、寫報告至少一個多小時，一次收集幾十家，就要花掉好幾天。現在一份涵蓋 50 家上市公司、附最近一週新聞和財報連結的十幾頁報告，40 分鐘就完成，功能強大到超乎想像。我也用 Claude Code 幫自己的運動服飾品牌官網寫關鍵字文案、調整 SEO，效率是人工完全比不上的。</p>
-      </blockquote>
-      <figcaption>—— 王學長，台中成大校友會（從安裝 Claude Code 開始學）</figcaption>
-    </figure>
+    <Testimonials ids={["wang"]} />
   </section>
 
   <section class="section">
