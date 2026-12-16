@@ -12,6 +12,8 @@
   --accent-soft: #fdeeda;
   --primary-text: #2a1503;
   --plate-faint: #75644a;
+  /* 搜尋結果標題藍：對 --bg 7.05:1、對 --bg-soft 7.36:1 */
+  --serp-link: #1a4bb8;
   --teal: #0f766e;
   --teal-dim: #115e59;
   --teal-soft: #e6f4f1;
@@ -1415,48 +1417,6 @@ h3 {
   color: var(--accent-dim);
 }
 
-/* hero：左文案右粒子肖像 */
-.plate-hero {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 2.5rem;
-  align-items: center;
-  padding: 2.5rem 0 3rem;
-}
-
-@media (max-width: 760px) {
-  .plate-hero {
-    grid-template-columns: 1fr;
-    padding-top: 1rem;
-  }
-}
-
-.plate-h1 {
-  font-size: clamp(1.85rem, 4.8vw, 3.6rem);
-  line-height: 1.12;
-  font-weight: 500;
-  margin: 1.1rem 0 0.6rem;
-}
-
-.plate-h1 em {
-  font-style: italic;
-  color: var(--accent-dim);
-}
-
-.plate-sub {
-  color: var(--text-muted);
-  font-size: 1.06rem;
-  max-width: 30em;
-  min-height: 1.75em;
-}
-
-.plate-cta {
-  margin-top: 1.8rem;
-  display: flex;
-  gap: 0.9rem;
-  flex-wrap: wrap;
-}
-
 .particle-fig {
   text-align: center;
   margin: 0;
@@ -1491,68 +1451,34 @@ h3 {
   opacity: 1;
 }
 
+.particle-fig.sm .particle-box {
+  width: 140px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+@media (max-width: 560px) {
+  .particle-fig.sm .particle-box {
+    width: 96px;
+  }
+}
+
+.particle-fig.sm figcaption {
+  margin-top: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.particle-fig.sm figcaption span {
+  color: var(--accent-dim);
+}
+
 .particle-fig figcaption {
   margin-top: 0.6rem;
-}
-
-/* 服務三欄：細線分隔、不同淡底色（無障礙要求並排卡片用不同 tint） */
-.plate-svc {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  border: 1px solid var(--border);
-  margin-top: 1.6rem;
-}
-
-.plate-svc > article {
-  padding: 1.75rem;
-  border-right: 1px solid var(--border);
-}
-
-.plate-svc > article:last-child {
-  border-right: none;
-}
-
-.plate-svc > article:nth-child(1) {
-  background: var(--tint-1);
-}
-
-.plate-svc > article:nth-child(2) {
-  background: var(--tint-3);
-}
-
-.plate-svc > article:nth-child(3) {
-  background: var(--tint-4);
-}
-
-@media (max-width: 760px) {
-  .plate-svc > article {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .plate-svc > article:last-child {
-    border-bottom: none;
-  }
-}
-
-.plate-svc .plate-no {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.25em;
-  color: var(--text);
-}
-
-.plate-svc a { text-decoration: underline; text-underline-offset: .22em; font-weight: 700; }
-.plate-svc h3 {
-  font-size: 1.25rem;
-  font-weight: 500;
-  margin: 0.6rem 0 0.5rem;
-}
-
-.plate-svc p {
-  color: var(--text-muted);
-  font-size: 0.92rem;
-  margin-bottom: 1rem;
 }
 
 /* 文章列表：編輯式列表＋虛線分隔 */
@@ -1684,3 +1610,101 @@ h3 {
   opacity: 0;
 }
 
+
+/* 首頁：服務（搜尋結果樣式） */
+.serp-count {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: -0.4rem 0 1rem;
+}
+
+.serp-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.serp-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.4rem;
+}
+
+.serp-crumb {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0 0 0.25rem;
+}
+
+.serp-card h3 {
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+}
+
+.serp-card h3 a {
+  color: var(--serp-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.serp-card p:last-child {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* 首頁：公開實證、實用指南 */
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.home-card {
+  background: var(--card-tint);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+}
+
+.home-card-label {
+  color: var(--accent-dim);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+}
+
+.home-card-stat {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+.home-card h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+}
+
+.home-card h3 a,
+.home-card p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-card p:last-child {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.section-sub {
+  color: var(--text-muted);
+  margin: -0.4rem 0 1rem;
+}
+
+.nowrap {
+  white-space: nowrap;
+}

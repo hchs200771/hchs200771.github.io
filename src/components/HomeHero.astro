@@ -1,5 +1,7 @@
 ---
 import ParticlePortrait from './ParticlePortrait.astro';
+import { SITE } from '../consts';
+import { getTagGroups, getTagGroupsEn, tagPath, tagPathEn } from '../blog';
 import type { Lang } from '../i18n';
 
 interface Props {
@@ -11,18 +13,255 @@ const en = lang === 'en';
 const sub = en
   ? 'I’m Max, a backend engineer with years of e-commerce experience. I teach people to automate everyday work and build websites for businesses.'
   : '我是 Max，有多年電商後端開發經驗。我教你用 AI 自動化日常工作，也為品牌打造兼顧金流、資安與 SEO 的網站。';
+const line = SITE.social.line;
+const searchHref = line || (en ? '/en/contact/' : '/contact/');
+const searchLabel = line ? (en ? 'Message me on LINE' : '加 LINE 聊聊') : en ? 'Contact me' : '聯絡我';
+const placeholder = en ? 'I want to automate ___, or I need a website that makes money…' : '我想把＿＿工作自動化，或想做一個賺錢的網站…';
+const wanted = en
+  ? ['Website Management', 'SEO', 'E-commerce', 'Information Security', 'AI Agent']
+  : ['網站經營', 'SEO', '電商', '資訊安全', 'AI Agent'];
+const groups = new Map(en ? await getTagGroupsEn() : await getTagGroups());
+const topics = wanted.filter((t) => (groups.get(t)?.length ?? 0) > 0).map((t) => ({ name: t, href: (en ? tagPathEn : tagPath)(t) }));
+const links = en
+  ? [
+      ['AI coaching', '/en/courses/'],
+      ['Development services', '/en/services/'],
+      ['Latest articles', '/en/blog/'],
+    ]
+  : [
+      ['了解 AI 課程', '/courses/'],
+      ['了解接案服務', '/services/'],
+      ['讀最新文章', '/blog/'],
+    ];
 ---
 
-<section class="plate-hero">
-  <div>
-    <h1 class="plate-h1">
-      {en ? <>Save time with AI.<br /><em>Grow</em> with your website.</> : <>讓 AI 幫你省時間，<br />讓網站幫你做生意。</>}
+<section class="home-hero">
+  <div class="hero-inner">
+    <h1 class="hero-h1">
+      {
+        en ? (
+          <>
+            Save time with AI.<br />
+            <span>Grow with your website.</span>
+          </>
+        ) : (
+          <>
+            讓 AI 幫你省時間，<br />
+            <span>讓網站幫你做生意。</span>
+          </>
+        )
+      }
     </h1>
-    <p class="plate-sub">{sub}</p>
-    <div class="plate-cta">
-      <a class="btn primary" href={en ? '/en/courses/' : '/courses/'}>{en ? 'Explore AI coaching' : '了解 AI 課程'}</a>
-      <a class="btn" href={en ? '/en/services/' : '/services/'}>{en ? 'Explore development services' : '了解接案服務'}</a>
+    <div class="hero-intro">
+      <ParticlePortrait lang={lang} size="sm" />
+      <p class="hero-sub">{sub}</p>
     </div>
+    <div class="hero-search-row">
+      <a
+        class="hero-search"
+        href={searchHref}
+        target={line ? '_blank' : undefined}
+        rel={line ? 'noopener' : undefined}
+      >
+        <span class="hero-search-text">{placeholder}</span>
+        <span class="hero-search-btn">{searchLabel}</span>
+      </a>
+      <nav class="hero-topics" aria-label={en ? 'Popular topics' : '熱門主題'}>
+        <span class="hero-topics-label" aria-hidden="true">{en ? 'Topics' : '熱門主題'}</span>
+        <ul>
+          {
+            topics.map((t) => (
+              <li>
+                <a href={t.href}>#{t.name}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+    <p class="hero-links">
+      {
+        links.map(([label, href], i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={href}>{label}</a>
+          </>
+        ))
+      }
+    </p>
   </div>
-  <ParticlePortrait lang={lang} />
 </section>
+
+<style>
+  .home-hero {
+    position: relative;
+    padding: 1.75rem 0 0;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero-h1 {
+    font-size: clamp(2rem, 5.5vw, 3.4rem);
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 1.4rem;
+  }
+  .hero-h1 span {
+    color: var(--accent-dim);
+  }
+  .hero-intro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    max-width: 620px;
+    margin: 0 auto 1.8rem;
+    text-align: left;
+  }
+  .hero-intro :global(.particle-fig) {
+    flex: none;
+    max-width: 150px;
+  }
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: 1.06rem;
+    margin: 0;
+  }
+  .hero-search {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0.45rem 0.45rem 0.45rem 1.4rem;
+    background: var(--bg-soft);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    box-shadow: 0 2px 10px rgb(34 48 74 / 0.08);
+    text-align: left;
+    text-decoration: none;
+  }
+  .hero-search:hover {
+    border-color: var(--accent);
+  }
+  .hero-search-text {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    text-wrap: balance;
+  }
+  .hero-search-btn {
+    flex: none;
+    padding: 0.7rem 1.3rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--primary-text);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .hero-links {
+    margin: 1.1rem 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .hero-links a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .hero-search-row {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .hero-search-row .hero-search {
+    margin: 0;
+  }
+  .hero-topics {
+    margin-top: 0.9rem;
+    font-size: 0.8rem;
+  }
+  .hero-topics-label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    margin-bottom: 0.4rem;
+  }
+  .hero-topics ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+  .hero-topics a {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: var(--bg-soft);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+    animation: chip-float 7s ease-in-out infinite;
+  }
+  .hero-topics li:nth-child(even) a { animation-delay: -3.5s; }
+  .hero-topics a:hover {
+    border-color: var(--accent);
+  }
+  .hero-topics a:focus-visible {
+    outline: 3px solid var(--accent-dim);
+    outline-offset: 2px;
+  }
+  @keyframes chip-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-topics a { animation: none; }
+  }
+  @media (min-width: 1100px) {
+    .hero-topics {
+      position: absolute;
+      left: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+      margin: 0 0 0 1.5rem;
+      width: max-content;
+      text-align: left;
+    }
+    .hero-topics ul {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  @media (max-width: 560px) {
+    .hero-search {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.7rem;
+      padding: 1rem;
+      border-radius: 20px;
+    }
+    .hero-intro {
+      gap: 0.9rem;
+    }
+    .hero-intro :global(.particle-fig) {
+      max-width: 110px;
+    }
+    .hero-sub {
+      font-size: 0.95rem;
+    }
+    .hero-search-text {
+      font-size: 0.92rem;
+    }
+    .hero-search-btn {
+      text-align: center;
+    }
+  }
+</style>

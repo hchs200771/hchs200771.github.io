@@ -1,0 +1,74 @@
+---
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+const items = en
+  ? [
+      {
+        crumb: 'courses',
+        title: 'AI automation coaching',
+        href: '/en/courses/',
+        desc: "No coding required. Stuck sorting spreadsheets, answering the same emails, or writing weekly reports? Pick the task that eats the most time, and I'll help you build an AI assistant that handles it.",
+      },
+      {
+        crumb: 'services',
+        title: 'E-commerce and business websites',
+        href: '/en/services/',
+        desc: 'Business websites built by a backend engineer with years of e-commerce experience, including payments, technical SEO, and security.',
+      },
+      {
+        crumb: 'services › seo',
+        title: 'Technical SEO / AEO audit',
+        href: '/en/services/seo/',
+        desc: "Have content but don't show up in search, and AI tools never cite you? I check indexing, structured data and search intent, then rank what's worth fixing first.",
+      },
+    ]
+  : [
+      {
+        crumb: 'courses',
+        title: 'AI 自動化課程與一對一陪跑',
+        href: '/courses/',
+        desc: '不用會寫程式。每天被整理 Excel、回覆重複信件、做週報卡住嗎？挑一件最耗時的日常工作，帶你做出專屬的自動化小幫手。',
+      },
+      {
+        crumb: 'services',
+        title: '電商與品牌網站開發',
+        href: '/services/',
+        desc: '從品牌官網到購物網站，直接和工程師討論需求、開發與驗收。網站與原始碼由你掌握。',
+      },
+      {
+        crumb: 'services › seo',
+        title: '技術 SEO／AEO 健檢',
+        href: '/services/seo/',
+        desc: '網站有內容卻搜不到、AI 也不引用？先檢查索引、結構化資料與搜尋意圖，排出最值得先修的順序。',
+      },
+    ];
+const prefix = en ? 'en › ' : '';
+---
+
+<section class="section">
+  <div class="section-head">
+    <h2>{en ? 'Services' : '服務'}</h2>
+  </div>
+  <p class="serp-count">{en ? 'About 3 results' : '約有 3 項結果'}</p>
+  <div class="serp-list">
+    {
+      items.map((it) => (
+        <article class="serp-card">
+          <p class="serp-crumb">
+            <strong>maxdoit.com</strong> › {prefix}{it.crumb}
+          </p>
+          <h3>
+            <a href={it.href}>{it.title}</a>
+          </h3>
+          <p>{it.desc}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>

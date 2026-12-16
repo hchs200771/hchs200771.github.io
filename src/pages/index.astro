@@ -4,6 +4,10 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PortfolioCard from '../components/PortfolioCard.astro';
 import HomeHero from '../components/HomeHero.astro';
+import HomeServices from '../components/HomeServices.astro';
+import HomeProof from '../components/HomeProof.astro';
+import HomeGuides from '../components/HomeGuides.astro';
+import HomeFaq from '../components/HomeFaq.astro';
 import EditorialPostList from '../components/EditorialPostList.astro';
 import { SITE } from '../consts';
 import { authorRef } from '../seo';
@@ -32,25 +36,8 @@ const websiteLd = {
 <Base jsonLd={websiteLd}>
   <HomeHero />
 
-  <section class="section" aria-label="服務">
-    <div class="section-head">
-      <h2>服務項目</h2>
-    </div>
-    <div class="plate-svc">
-      <article>
-        <p class="plate-no">01 · 學習</p>
-        <h3>我想學 AI</h3>
-        <p>不用會寫程式。每天被整理 Excel、回覆重複信件、做週報卡住嗎？挑一件最耗時的日常工作，帶你做出專屬的自動化小幫手。</p>
-        <a href="/courses/">了解 AI 課程 →</a>
-      </article>
-      <article>
-        <p class="plate-no">02 · 委託</p>
-        <h3>我想找人做網站</h3>
-        <p>從品牌官網到購物網站，直接和工程師討論需求、開發與驗收。網站與原始碼由你掌握。</p>
-        <a href="/services/">了解接案服務 →</a>
-      </article>
-    </div>
-  </section>
+  <HomeServices />
+  <HomeProof />
 
   <section class="section">
     <div class="section-head">
@@ -62,6 +49,8 @@ const websiteLd = {
     </div>
   </section>
 
+  <HomeGuides />
+
   <section class="section">
     <div class="section-head">
       <h2>最新文章</h2>
@@ -69,6 +58,8 @@ const websiteLd = {
     </div>
     <EditorialPostList posts={posts} headingLevel={3} />
   </section>
+
+  <HomeFaq />
 
   <section class="cta-band" data-track-location={SITE.ga4Id ? 'cta' : undefined}>
     <h2>不確定該自己學 AI，還是找人做網站？</h2>

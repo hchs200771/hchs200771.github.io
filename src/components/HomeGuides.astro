@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+const all = await getCollection(en ? 'blogEn' : 'blog');
+const ids = ['website-cost', 'seo-aeo-checklist', 'where-to-buy-domain'];
+const tints = ['tint-2', 'tint-mint', 'tint-aqua'];
+const max = en ? 110 : 60;
+const cut = (t: string) => (t.length > max ? t.slice(0, max).trimEnd() + '…' : t);
+const guides = ids.map((id) => all.find((p) => p.id === id)).filter((p) => p !== undefined);
+const base = en ? '/en/blog/' : '/blog/';
+---
+
+<section class="section">
+  <div class="section-head">
+    <h2>{en ? 'Practical guides' : '實用指南'}</h2>
+  </div>
+  <p class="section-sub">{en ? 'Three things worth checking before you start.' : '動手之前，先把這三件事查清楚。'}</p>
+  <div class="home-cards">
+    {
+      guides.map((p, i) => (
+        <article class="home-card" style={`--card-tint: var(--${tints[i]}); --card-border: var(--${tints[i]}-border)`}>
+          <h3>
+            <a href={`${base}${p.id}/`}>{p.data.title}</a>
+          </h3>
+          <p>{cut(p.data.description)}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>

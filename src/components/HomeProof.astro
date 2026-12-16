@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+const n = (await getCollection('blogEn', ({ data }) => !data.draft)).length;
+---
+
+<section class="section">
+  <div class="section-head">
+    <h2>{en ? 'Public proof' : '公開實證'}</h2>
+  </div>
+  <p class="section-sub">
+    {en ? 'Records, not claims. Every number is measured on this site, with its date and source.' : '不自誇，紀錄攤開看。數字都是本站實測，標日期與來源。'}
+  </p>
+  <div class="home-cards">
+    <article class="home-card" style="--card-tint: var(--tint-1); --card-border: var(--tint-1-border)">
+      <p class="home-card-label">{en ? 'Indexing' : '搜尋收錄'}</p>
+      <p class="home-card-stat">{en ? '50 pages indexed by Google' : '50 頁已被 Google 索引'}</p>
+      <p>{en ? <>Google Search Console data, checked <span class="nowrap">2026-12-14</span>.</> : <>Google Search Console 數據，<span class="nowrap">2026-12-14</span> 查核。</>}</p>
+    </article>
+    <article class="home-card" style="--card-tint: var(--tint-3); --card-border: var(--tint-3-border)">
+      <p class="home-card-label">{en ? 'Quality gate' : '品質把關'}</p>
+      <p class="home-card-stat">{en ? 'Lighthouse: three 100s' : 'Lighthouse 三項 100'}</p>
+      <p>
+        {
+          en ? (
+            <>12 key pages are checked automatically before every deploy; if accessibility, best practices or SEO falls below 100, the deploy stops. <a href="/en/blog/seo-aeo-site-case-study/">See how</a></>
+          ) : (
+            <>12 個關鍵頁面在每次部署前自動檢查，無障礙、最佳做法、SEO 任一項未達 100 就不上線。<a href="/blog/seo-aeo-site-case-study/">看實測過程</a></>
+          )
+        }
+      </p>
+    </article>
+    <article class="home-card" style="--card-tint: var(--tint-4); --card-border: var(--tint-4-border)">
+      <p class="home-card-label">{en ? 'Bilingual' : '雙語內容'}</p>
+      <p class="home-card-stat">{en ? `${n} articles in Chinese and English` : `${n} 篇文章中英同步`}</p>
+      <p>{en ? <>Since <span class="nowrap">2026-12-11</span>, every article ships with an English version, with hreflang and the sitemap updated together.</> : <><span class="nowrap">2026-12-11</span> 起，每篇文章同時發布英文版，hreflang 與 sitemap 一起更新。</>}</p>
+    </article>
+  </div>
+</section>

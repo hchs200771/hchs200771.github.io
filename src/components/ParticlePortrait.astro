@@ -5,19 +5,24 @@ import type { Lang } from '../i18n';
 
 interface Props {
   lang?: Lang;
+  size?: 'default' | 'sm';
 }
 
-const { lang = 'zh' } = Astro.props;
+const { lang = 'zh', size = 'default' } = Astro.props;
+const small = size === 'sm';
 // 粒子採樣只需要小圖，輸出 400px WebP 控制體積
 const sample = await getImage({ src: avatar, width: 400, height: 400, format: 'webp' });
-const caption =
-  lang === 'en' ? 'Move your cursor over the portrait' : '移動滑鼠試試';
-const captionTouch =
-  lang === 'en' ? 'Tap or swipe across the portrait' : '用手指點點看';
+const en = lang === 'en';
+const caption = small
+  ? en ? 'Hover over my portrait' : '滑鼠移到頭像上試試'
+  : en ? 'Move your cursor over the portrait' : '移動滑鼠試試';
+const captionTouch = small
+  ? en ? 'Tap my portrait' : '用手指點點看頭像'
+  : en ? 'Tap or swipe across the portrait' : '用手指點點看';
 const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
 ---
 
-<figure class="particle-fig">
+<figure class:list={['particle-fig', { sm: small }]}>
   <div class="particle-box">
     <img
       class="particle-fallback"
@@ -31,7 +36,8 @@ const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
     <canvas class="particle-canvas" width="760" height="760" aria-hidden="true" data-src={sample.src}></canvas>
   </div>
   <figcaption class="plate-label">
-    <span class="cap-mouse">{caption}</span><span class="cap-touch">{captionTouch}</span>
+    <span class="cap-mouse">{caption}</span>
+    <span class="cap-touch">{captionTouch}</span>
   </figcaption>
 </figure>
 

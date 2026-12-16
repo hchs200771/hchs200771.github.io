@@ -1,0 +1,65 @@
+---
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+---
+
+<section class="section">
+  <div class="section-head">
+    <h2>{en ? 'FAQ' : '常見問題'}</h2>
+  </div>
+  <div class="faq">
+    {
+      en ? (
+        <>
+          <details>
+            <summary>I've never written code. Can I still take this course?</summary>
+            <p>Yes. The course starts with installing the tools, so no programming background is needed. You just need to be willing to work hands-on with a computer.</p>
+          </details>
+          <details>
+            <summary>How is pricing calculated?</summary>
+            <p>Quotes are based on the scope of features. We start with a free discussion of your needs, and once the scope is confirmed, I provide a formal quote. For market rates and what to watch for when comparing quotes, start with <a class="faq-link" href="/en/blog/website-cost/">How Much Does a Website Cost?</a></p>
+          </details>
+          <details>
+            <summary>Why not just use a store platform? Why build my own?</summary>
+            <p>When you're just starting out, a platform is usually better value. Your own website becomes worth the investment when monthly fees and commissions start to bite, when you need workflows the platform can't do, or when you want full control of your data. I'll advise based on your situation — no hard sell.</p>
+          </details>
+          <details>
+            <summary>Who owns the website once it's built?</summary>
+            <p>The domain, hosting and source code are all registered under your own accounts. When the project ends, the website is entirely yours — you're never locked in.</p>
+          </details>
+        </>
+      ) : (
+        <>
+          <details>
+            <summary>完全沒寫過程式可以嗎？</summary>
+            <p>可以。課程從安裝工具開始，不需要程式基礎。但需要願意動手操作電腦。</p>
+          </details>
+          <details>
+            <summary>費用怎麼算？</summary>
+            <p>依功能範圍報價。先免費聊需求，確認範圍後再給正式報價。市場行情和比價重點，可以先看〈<a class="faq-link" href="/blog/website-cost/">網站製作費用怎麼算？</a>〉。</p>
+          </details>
+          <details>
+            <summary>用開店平台不就好了，為什麼要自己做？</summary>
+            <p>剛起步用平台通常比較划算。當你在意月費抽成、需要平台做不到的流程，或想完全掌控資料時，自己的網站才值得投資。我會依你的狀況給建議，不會硬推。</p>
+          </details>
+          <details>
+            <summary>網站做好後，所有權歸誰？</summary>
+            <p>網域、主機和原始碼都登記在你自己的帳號下，合作結束後網站完全屬於你，不會被綁住。</p>
+          </details>
+        </>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .faq-link {
+    text-decoration: underline;
+  }
+</style>

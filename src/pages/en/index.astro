@@ -4,6 +4,10 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PortfolioCard from '../../components/PortfolioCard.astro';
 import HomeHero from '../../components/HomeHero.astro';
+import HomeServices from '../../components/HomeServices.astro';
+import HomeProof from '../../components/HomeProof.astro';
+import HomeGuides from '../../components/HomeGuides.astro';
+import HomeFaq from '../../components/HomeFaq.astro';
 import EditorialPostList from '../../components/EditorialPostList.astro';
 import { SITE } from '../../consts';
 import { authorRef } from '../../seo';
@@ -36,25 +40,8 @@ const websiteLd = {
 >
   <HomeHero lang="en" />
 
-  <section class="section" aria-label="Services">
-    <div class="section-head">
-      <h2>Services</h2>
-    </div>
-    <div class="plate-svc">
-      <article>
-        <p class="plate-no">01 · LEARN</p>
-        <h3>Put AI to work in your day</h3>
-        <p>No coding required. Stuck sorting spreadsheets, answering the same emails, or writing weekly reports? Pick the task that eats the most time, and I'll help you build an AI assistant that handles it.</p>
-        <a href="/en/courses/">Explore AI coaching →</a>
-      </article>
-      <article>
-        <p class="plate-no">02 · HIRE</p>
-        <h3>Make your website work for your business</h3>
-        <p>Business websites built by a backend engineer with years of e-commerce experience, including payments, technical SEO, and security.</p>
-        <a href="/en/services/">Explore development services →</a>
-      </article>
-    </div>
-  </section>
+  <HomeServices lang="en" />
+  <HomeProof lang="en" />
 
   <section class="section">
     <div class="section-head">
@@ -66,6 +53,8 @@ const websiteLd = {
     </div>
   </section>
 
+  <HomeGuides lang="en" />
+
   <section class="section">
     <div class="section-head">
       <h2>Latest articles</h2>
@@ -73,6 +62,8 @@ const websiteLd = {
     </div>
     <EditorialPostList posts={posts} lang="en" headingLevel={3} />
   </section>
+
+  <HomeFaq lang="en" />
 
   <section class="cta-band" data-track-location={SITE.ga4Id ? 'cta' : undefined}>
     <h2>Not sure whether to learn AI yourself or hire someone to build your site?</h2>
