@@ -13,18 +13,18 @@
     "audio": "tsx scripts/build-post-audio.ts"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.0.2",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.3",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.1.1",
-    "satori": "^0.64.3",
-    "sharp": "^0.35.5"
+    "satori": "^0.65.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@astrojs/internal-helpers": "0.11.0",
+    "@astrojs/internal-helpers": "0.14.0",
     "github-slugger": "^2.0.0",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "vitest": "^5.1.2"
   },
   "overrides": {
