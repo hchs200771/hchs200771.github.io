@@ -26,5 +26,8 @@
     "github-slugger": "^2.0.0",
     "tsx": "^4.23.15",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "vite": "8.1.7"
   }
 }
