@@ -12,7 +12,7 @@ const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
 const sub = en
   ? 'I’m Max, a backend engineer with years of e-commerce experience. I teach people to automate everyday work and build websites for businesses.'
-  : '我是 Max，有多年電商後端開發經驗。我教你用 AI 自動化日常工作，也為品牌打造兼顧金流、資安與 SEO 的網站。';
+  : '我是 Max，多年電商網站開發經驗。\n可以教你用 AI 自動化日常工作\n也可以為你的品牌打造兼顧金流、資安與 SEO 的網站。';
 const line = SITE.social.line;
 const searchHref = line || (en ? '/en/contact/' : '/contact/');
 const searchLabel = line ? (en ? 'Message me on LINE' : '加 LINE 聊聊') : en ? 'Contact me' : '聯絡我';
@@ -130,6 +130,7 @@ const links = en
     color: var(--text-muted);
     font-size: 1.06rem;
     margin: 0;
+    white-space: pre-line;
   }
   .hero-search {
     display: flex;
