@@ -17,8 +17,8 @@ const caption = small
   ? en ? 'Hover over my portrait' : '滑鼠移到頭像上試試'
   : en ? 'Move your cursor over the portrait' : '移動滑鼠試試';
 const captionTouch = small
-  ? en ? 'Tap my portrait' : '用手指點點看頭像'
-  : en ? 'Tap or swipe across the portrait' : '用手指點點看';
+  ? en ? 'Tap my portrait' : '點點看頭像'
+  : en ? 'Tap or swipe across the portrait' : '點點看';
 const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
 ---
 
@@ -88,6 +88,7 @@ const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
       };
       // canvas 就緒後才隱藏 fallback 照片（無 JS 時仍看得到照片）
       cv.classList.add('ready');
+      cv.closest('.particle-fig')?.classList.add('ready');
       if (reduced) {
         draw();
         return;
@@ -140,6 +141,12 @@ const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
         draw();
         raf = requestAnimationFrame(anim);
       };
+      window.addEventListener('pageshow', () => {
+        if (!running) {
+          running = true;
+          raf = requestAnimationFrame(anim);
+        }
+      });
       new IntersectionObserver(
         (entries) => {
           const visible = entries[0].isIntersecting && !document.hidden;
@@ -159,6 +166,13 @@ const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
 </script>
 
 <style>
+  .particle-fig figcaption {
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .particle-fig.ready figcaption {
+    opacity: 1;
+  }
   .cap-touch {
     display: none;
   }
