@@ -1653,8 +1653,7 @@ h3 {
 
 .serp-card h3 a {
   color: var(--serp-link);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 
 .serp-card p:last-child {
@@ -1696,7 +1695,10 @@ h3 {
   margin: 0 0 0.5rem;
 }
 
-.home-card h3 a,
+.home-card h3 a {
+  text-decoration: none;
+}
+
 .home-card p a {
   text-decoration: underline;
   text-underline-offset: 3px;
