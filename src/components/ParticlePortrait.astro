@@ -59,6 +59,8 @@ const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
       octx.drawImage(img, 0, 0, S, S);
       const data = octx.getImageData(0, 0, S, S).data;
       const scale = cv.width / S;
+      // 小圖（140px 圓圖）顯示時畫布縮小 5 倍多，粒子要加粗、顏色加深才看得見
+      const small = cv.closest('.particle-fig')?.classList.contains('sm') ?? false;
       type Pt = { hx: number; hy: number; x: number; y: number; r: number; c: string };
       const pts: Pt[] = [];
       for (let y = 0; y < S; y++) {
@@ -71,8 +73,8 @@ const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
               hy: y * scale,
               x: reduced ? x * scale : Math.random() * cv.width,
               y: reduced ? y * scale : Math.random() * cv.height,
-              r: 0.9 + (1 - lum) * 2.2,
-              c: lum < 0.35 ? '#22304a' : Math.random() < 0.16 ? '#e86a17' : '#8fa3bd',
+              r: (0.9 + (1 - lum) * 2.2) * (small ? 2.4 : 1),
+              c: lum < 0.35 ? '#22304a' : Math.random() < 0.16 ? '#e86a17' : small ? '#5b7292' : '#8fa3bd',
             });
           }
         }
