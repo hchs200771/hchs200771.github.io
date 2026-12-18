@@ -21,8 +21,8 @@ const n = (await getCollection('blogEn', ({ data }) => !data.draft)).length;
   <div class="home-cards">
     <article class="home-card" style="--card-tint: var(--tint-1); --card-border: var(--tint-1-border)">
       <p class="home-card-label">{en ? 'Indexing' : '搜尋收錄'}</p>
-      <p class="home-card-stat">{en ? '50 pages indexed by Google' : '50 頁已被 Google 索引'}</p>
-      <p>{en ? <>Google Search Console data, checked <span class="nowrap">2026-12-14</span>.</> : <>Google Search Console 數據，<span class="nowrap">2026-12-14</span> 查核。</>}</p>
+      <p class="home-card-stat">{en ? '87% of pages indexed by Google' : 'Google 收錄率 87%'}</p>
+      <p>{en ? <>123 of 142 pages indexed; most of the rest are tool pages excluded on purpose. Google Search Console, checked <span class="nowrap">2026-12-18</span>.</> : <>142 頁中 123 頁已索引，未收錄的多是刻意排除的工具頁。Google Search Console 數據，<span class="nowrap">2026-12-18</span> 查核。</>}</p>
     </article>
     <article class="home-card" style="--card-tint: var(--tint-3); --card-border: var(--tint-3-border)">
       <p class="home-card-label">{en ? 'Quality gate' : '品質把關'}</p>
@@ -30,9 +30,9 @@ const n = (await getCollection('blogEn', ({ data }) => !data.draft)).length;
       <p>
         {
           en ? (
-            <>12 key pages are checked automatically before every deploy; if accessibility, best practices or SEO falls below 100, the deploy stops. <a href="/en/blog/seo-aeo-site-case-study/">See how</a></>
+            <>12 key pages are checked automatically every week; accessibility, best practices and SEO all score 100. <a href="/en/blog/seo-aeo-site-case-study/">See how</a></>
           ) : (
-            <>12 個關鍵頁面在每次部署前自動檢查，無障礙、最佳做法、SEO 任一項未達 100 就不上線。<a href="/blog/seo-aeo-site-case-study/">看實測過程</a></>
+            <>12 個關鍵頁面每週自動檢查一次，無障礙、最佳做法、SEO 三項都是 100 分。<a href="/blog/seo-aeo-site-case-study/">看實測過程</a></>
           )
         }
       </p>
@@ -40,7 +40,7 @@ const n = (await getCollection('blogEn', ({ data }) => !data.draft)).length;
     <article class="home-card" style="--card-tint: var(--tint-4); --card-border: var(--tint-4-border)">
       <p class="home-card-label">{en ? 'Bilingual' : '雙語內容'}</p>
       <p class="home-card-stat">{en ? `${n} articles in Chinese and English` : `${n} 篇文章中英同步`}</p>
-      <p>{en ? <>Since <span class="nowrap">2026-12-11</span>, every article ships with an English version, with hreflang and the sitemap updated together.</> : <><span class="nowrap">2026-12-11</span> 起，每篇文章同時發布英文版，hreflang 與 sitemap 一起更新。</>}</p>
+      <p>{en ? <>Every article ships with an English version, with hreflang and the sitemap updated together.</> : <>每篇文章同時發布英文版，hreflang 與 sitemap 一起更新。</>}</p>
     </article>
   </div>
 </section>

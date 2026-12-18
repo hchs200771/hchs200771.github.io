@@ -88,7 +88,7 @@ tags: [SEO, AEO, Astro, 網站經營]
 
 - **快取外掛只開一個**、**作者網址不是登入帳號**：這個網站是靜態網站，沒有 WordPress，也沒有登入系統。
 - **商品結構化資料**、**Google Merchant Center**：這個網站沒有販售商品。
-- **Cloudflare 的 AI 爬蟲封鎖設定**：這個網站部署在 GitHub Pages，沒有經過 Cloudflare。
+- **Cloudflare 的 AI 爬蟲封鎖設定**：這個網站部署在 GitHub Pages，DNS 開啟 Cloudflare 代理（橘雲），流量會經過 Cloudflare；但 AI 爬蟲封鎖沒有開啟，因為這個站的策略是讓 AI 搜尋引用內容，先觀察爬蟲流量再決定要不要擋。
 
 另外，Search Console、Bing Webmaster Tools 這類要登入後台的設定，不在網站程式碼裡，這篇只記錄網站本身做到的部分。
 

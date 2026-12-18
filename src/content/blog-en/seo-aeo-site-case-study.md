@@ -88,7 +88,7 @@ The checklist came out of experience with a WordPress e-commerce site, so a few 
 
 - **Only one caching plugin enabled** and **author URL is not the login account**: this is a static site with no WordPress and no login system.
 - **Product structured data** and **Google Merchant Center**: this site does not sell products.
-- **Cloudflare AI crawler blocking settings**: this site is deployed on GitHub Pages and does not go through Cloudflare.
+- **Cloudflare AI crawler blocking settings**: this site is deployed on GitHub Pages, and its DNS runs through the Cloudflare proxy (orange cloud), so traffic passes through Cloudflare. AI crawler blocking stays off, though: this site's strategy is to let AI search cite its content, and crawler traffic is being observed before deciding whether to block anything.
 
 Settings that live in admin dashboards, such as Search Console and Bing Webmaster Tools, are also outside the website code, so this post only records what the site itself achieves.
 

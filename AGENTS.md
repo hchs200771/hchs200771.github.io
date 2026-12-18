@@ -14,7 +14,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - 一個品牌、一個網域、兩條事業線，受眾不重疊，用頁面分流：
   - 教學線 `/courses/`：教非工程師用 AI 打造自動化小幫手（校友會工作坊、一對一陪跑）。
   - 接案線 `/services/`：電商網站建置、金流串接、技術 SEO、資安健檢。賣點是正式工程能力，不是「很會架站」。
-- 首頁配置（置中、仿搜尋結果頁風格）：Hero（H1 → 粒子頭像＋自介並排，頭像下有互動提示 → 導到 LINE 的提示列，右側（≥1100px）或下方放「熱門主題」文章標籤 → 課程／接案／文章三個文字連結）→ 服務（SERP 樣式三筆結果）→ 公開實證（只放可查證的數據）→ 精選作品 → 實用指南（連既有文章，不做假工具）→ 最新文章 → 常見問題（沿用課程／接案頁的問答）→ 聯絡 CTA。導覽列：首頁、課程、接案服務、作品集、部落格、關於我、聯絡。
+- 首頁配置（置中、仿搜尋結果頁風格）：Hero（H1 → 粒子頭像＋自介並排，頭像下有互動提示 → 導到 LINE 的提示列，右側（≥1100px）或下方放「熱門主題」文章標籤 → 課程／接案／文章三個文字連結）→ 服務（SERP 樣式三筆結果）→ 精選作品 → 公開實證（只放可查證的數據）→ 實用指南（連既有文章，不做假工具）→ 最新文章 → 常見問題（沿用課程／接案頁的問答）→ 聯絡 CTA。導覽列：首頁、課程、接案服務、作品集、部落格、關於我、聯絡。
 - 對外形象是 SEO 專家，**網站本身必須是範本**：不公開「自己網站還沒做到」的健檢或待辦清單。發現缺口就直接修好；要寫就寫成「已完成＋實測數據」的案例。
 
 ### 內容規則
@@ -31,6 +31,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
   - 標籤沿用既有標籤，延伸閱讀依共同標籤自動產生。
   - 預估閱讀時間由建置自動計算。
   - 新增或實質修改文章後，執行 `npm run audio -- --slug <slug>` 產生語音版（需本機 edge-tts、codex、gh 登入），review `audio/scripts/<slug>.txt` 後 commit `src/data/post-audio.json` 與稿子。
+- 日期只標在需要查證的實測數據上（公開實證的數字、查核日期），讓讀者知道數字是哪天量的。一般設定與狀態變更（開了代理、改了流程）直接寫現況，不要每個動作都加日期，文案會變成工作日誌。
 - 文案用繁體中文、全形標點；中英文之間留半形空格。要計算或比較的數字（價格、百分比、倍數、天數）與 10 以上的數字用阿拉伯數字；10 以下不涉及計算的、步驟序數「第一步」、成語可用國字（細則見 `blog-post` skill）。
 
 ### SEO／AEO 技術要求
@@ -53,7 +54,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 ### 驗收流程
 1. 開工前先 `git pull`：其他 session 或電腦可能已經推了新 commit。
 2. `npx astro build` 0 錯誤。
-3. Lighthouse CI 在部署前自動檢查（`lighthouserc.json`，行動版＋桌機版）：無障礙、最佳做法、SEO 未達 100 就不部署，效能低於 95 只警告。新增重要頁面時加進 `lighthouserc.json` 的 `url`。版面、配色、首頁結構等大改版，部署後再手動實測**正式站**；結構化資料有改動時用 validator.schema.org 驗證 0 錯誤。
+3. Lighthouse CI 每週一 09:00（台北）自動檢查（`.github/workflows/lighthouse.yml`，行動版＋桌機版），不擋部署；未達標會開 GitHub issue 通知。效能低於 95 只警告。新增重要頁面時加進 `lighthouserc.json` 的 `url`。版面、配色、首頁結構等大改版，部署後再手動實測**正式站**；結構化資料有改動時用 validator.schema.org 驗證 0 錯誤。
 4. 截圖檢查 375px 與 1280px。整頁截圖前要等淡入動畫跑完，或設定 `reducedMotion: 'reduce'`；headless Chrome 視窗最小 500px，手機寬度要用 Playwright 的 viewport。
 
 ### 需要站主自己處理（帳號層級）
