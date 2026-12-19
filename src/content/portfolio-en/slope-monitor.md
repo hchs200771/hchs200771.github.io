@@ -60,3 +60,5 @@ The demo reasons with rules and statistics in the browser. The production plan i
 - **Data**: a fixed random seed generates reproducible simulated data; user actions are stored in the browser's localStorage
 
 [Open the demo](https://maxdoit.com/slope-monitor-demo/) and pick a role on the login screen to start. The interface is in Traditional Chinese.
+
+For what each feature is for, how it compares with typical monitoring platforms, and how it was built, read [A slope monitoring platform beyond status lights](/en/blog/geotwin-slope-monitoring-ai/).

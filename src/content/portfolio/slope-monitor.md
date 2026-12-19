@@ -60,3 +60,5 @@ GeoTwin 監測雲把這些資料放進同一個平台：**哪一支儀器超過�
 - **資料**：固定亂數種子產生可重現的模擬資料，操作記錄存在瀏覽器 localStorage
 
 [打開示範站](https://maxdoit.com/slope-monitor-demo/)，登入畫面選一個角色就能操作。
+
+想看每個功能的用途、跟一般監測平台的差異與製作過程，讀[邊坡監測預警平台不只看燈號：測量、3D 點雲與 AI 一次整合](/blog/geotwin-slope-monitoring-ai/)。
