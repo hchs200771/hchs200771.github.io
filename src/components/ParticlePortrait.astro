@@ -73,8 +73,22 @@ const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
               hy: y * scale,
               x: reduced ? x * scale : Math.random() * cv.width,
               y: reduced ? y * scale : Math.random() * cv.height,
-              r: (0.9 + (1 - lum) * 2.2) * (small ? 2.4 : 1),
-              c: lum < 0.35 ? '#22304a' : Math.random() < 0.16 ? '#e86a17' : small ? '#5b7292' : '#8fa3bd',
+              r: (0.9 + (1 - lum) * 2.2) * (small ? 1.9 : 1),
+              // 小圖分三階：最暗（頭髮、眼鏡、五官）維持深藍保輪廓，中間調和亮部調淡，
+              // 整體不要變成實心深色塊
+              c: small
+                ? lum < 0.3
+                  ? '#2c3d5c'
+                  : Math.random() < 0.16
+                    ? '#e86a17'
+                    : lum < 0.55
+                      ? '#546b8c'
+                      : '#7e97b5'
+                : lum < 0.35
+                  ? '#22304a'
+                  : Math.random() < 0.16
+                    ? '#e86a17'
+                    : '#8fa3bd',
             });
           }
         }
