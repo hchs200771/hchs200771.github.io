@@ -164,6 +164,12 @@ const links = en
     font-weight: 700;
     white-space: nowrap;
   }
+  /* 連到 LINE 時按鈕用品牌綠 */
+  .hero-search[href*='lin.ee'] .hero-search-btn,
+  .hero-search[href*='line.me'] .hero-search-btn {
+    background: var(--line);
+    color: var(--line-text);
+  }
   .hero-links {
     margin: 1.1rem 0 0;
     font-size: 0.9rem;
