@@ -14,7 +14,7 @@
   /* LINE 品牌綠：加 LINE 的按鈕一律綠底，深綠字保對比 */
   --line: #06c755;
   --line-dim: #04a647;
-  --line-text: #07331a;
+  --line-text: #ffffff;
   --plate-faint: #75644a;
   /* 搜尋結果標題藍：對 --bg 7.05:1、對 --bg-soft 7.36:1 */
   --serp-link: #1a4bb8;
