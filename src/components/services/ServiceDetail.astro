@@ -35,7 +35,7 @@ const jsonLd = {
 };
 ---
 
-<Base title={title} description={description} canonicalPath={breadcrumbPath} bodyClass="theme-services" jsonLd={jsonLd}>
+<Base title={local(service.seoTitle, service.seoTitleEn)} description={description} canonicalPath={breadcrumbPath} bodyClass="theme-services" jsonLd={jsonLd}>
   <div class="service-detail">
     <nav aria-label={en ? 'Breadcrumb' : '麵包屑'} class="crumb"><a href={en ? '/en/services/' : '/services/'}>{en ? 'Services' : '接案服務'}</a><span aria-hidden="true"> / </span>{title}</nav>
     <header class="hero" data-track-location="hero">

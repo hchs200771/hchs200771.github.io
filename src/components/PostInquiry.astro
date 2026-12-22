@@ -25,6 +25,11 @@ const offers = {
     zh: ['用 AI 做的網站準備上線了嗎？', '如果網站有會員、付款或個人資料，先說明目前的功能和擔心的環節，一起確認需要檢查的範圍。', '了解網站健檢與救援'],
     en: ['Ready to launch your AI-built site?', 'If your site handles accounts, payments or personal data, describe the features you’re concerned about so we can scope a review.', 'Explore website reviews'],
   },
+  custom: {
+    path: '/contact/',
+    zh: ['需要監測平台、儀表板或內部系統？', '說說目前的資料在哪些系統、誰要看、看到異常後要做什麼。先釐清第一版要做到哪裡。', '聊聊系統需求'],
+    en: ['Need a monitoring platform, dashboard or internal tool?', 'Tell me where the data lives, who needs to see it and what happens when something looks wrong. We can scope a first version.', 'Discuss your system'],
+  },
   seo: {
     path: '/services/seo/',
     zh: ['想知道客戶能不能找到你的網站？', '傳來網址和你希望客戶找到的服務，一起釐清哪些頁面值得優先檢查。', '了解技術 SEO 健檢'],
@@ -41,6 +46,7 @@ const topics: Record<string, keyof typeof offers> = {
   'seo-aeo-checklist': 'seo',
   'seo-aeo-site-case-study': 'seo',
   'search-intent': 'seo',
+  'geotwin-slope-monitoring-ai': 'custom',
   'ga4-setup': 'seo',
 };
 const offer = offers[topics[slug] ?? 'courses'];

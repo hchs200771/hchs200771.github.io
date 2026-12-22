@@ -1,6 +1,6 @@
 export const services = [
   {
-    slug: 'ecommerce', category: '電商網站建置', categoryEn: 'E-commerce Development',
+    slug: 'ecommerce', seoTitle: '電商網站建置｜購物車、庫存與訂單後台客製開發', seoTitleEn: 'Custom E-commerce Development: Cart, Inventory and Orders', category: '電商網站建置', categoryEn: 'E-commerce Development',
     title: '讓商品、訂單與營運流程在同一套系統裡順暢運作', titleEn: 'Bring products, orders and operations together in one system',
     description: '為有特殊營運流程或資料自主需求的品牌，打造可持續擴充的電商網站。', descriptionEn: 'Custom e-commerce for brands with distinct workflows or a need to own their data.',
     problem: '現成平台的結帳、會員或出貨流程配合不了實際營運；資料分散在平台與試算表，人工對帳容易出錯。', problemEn: 'Platform checkout, membership or fulfillment rules do not fit the operation; data is scattered across tools and manual reconciliation invites errors.',
@@ -10,7 +10,7 @@ export const services = [
     faqsEn: [['When does custom e-commerce make sense?', 'Consider it when a platform cannot support essential workflows, data ownership is required, or integration costs are disrupting operations.'], ['Can my team manage products after launch?', 'Yes. Product and order tools are planned around the handover needs, with operating instructions at acceptance.']],
   },
   {
-    slug: 'website', category: '品牌與企業網站', categoryEn: 'Business Websites',
+    slug: 'website', seoTitle: '品牌與企業形象網站製作｜手機版與 SEO 基礎', seoTitleEn: 'Business Website Design with Mobile and SEO Foundations', category: '品牌與企業網站', categoryEn: 'Business Websites',
     title: '用清楚的網站架構，把品牌資訊變成客戶採取行動的路徑', titleEn: 'Turn your brand story into a clear path for customers to act',
     description: '打造快速、易管理且符合搜尋基礎的品牌網站，讓訪客看懂服務並順利聯絡。', descriptionEn: 'Fast, manageable business websites with sound search foundations and clear contact paths.',
     problem: '網站看起來過時、手機難讀，服務資訊散亂；訪客找不到重點，也不知道下一步如何詢問。', problemEn: 'The site feels dated, is hard to read on mobile and buries service details, leaving visitors unsure what to do next.',
@@ -20,7 +20,7 @@ export const services = [
     faqsEn: [['Can I keep my existing domain?', 'Yes. Migration, redirects and launch checks are planned around your current URLs and content.'], ['Can I edit the site myself?', 'Editable content is agreed during planning, along with a suitable management approach.']],
   },
   {
-    slug: 'seo', category: '技術 SEO', categoryEn: 'Technical SEO',
+    slug: 'seo', seoTitle: '技術 SEO 健檢｜索引、速度與結構化資料修正', seoTitleEn: 'Technical SEO Audit: Indexing, Speed and Structured Data', category: '技術 SEO', categoryEn: 'Technical SEO',
     title: '修好搜尋引擎讀取網站時遇到的技術障礙', titleEn: 'Remove technical barriers that keep search engines from understanding your site',
     description: '處理索引、網站結構、效能與結構化資料，讓搜尋基礎能被檢查與持續維護。', descriptionEn: 'Improve indexability, site structure, performance and structured data with verifiable technical foundations.',
     problem: '重要頁面沒有被索引、網址重複或改版掉排名；團隊缺乏明確的技術修正清單與驗證方式。', problemEn: 'Key pages are not indexed, URLs duplicate or a redesign loses visibility, with no clear fix list or verification method.',
@@ -30,7 +30,7 @@ export const services = [
     faqsEn: [['Do you guarantee rankings?', 'No. Rankings depend on many factors; this service focuses on verifiable technical and indexing issues.'], ['Will you need Search Console access?', 'To review indexing and search performance, you will need to grant appropriate Search Console access.']],
   },
   {
-    slug: 'payment', category: '金流與第三方串接', categoryEn: 'Payment & API Integration',
+    slug: 'payment', seoTitle: '金流串接｜付款回呼、重複通知與對帳處理', seoTitleEn: 'Payment Integration: Callbacks, Retries and Reconciliation', category: '金流與第三方串接', categoryEn: 'Payment & API Integration',
     title: '讓付款通知與訂單狀態一致，例外情況也有清楚處理方式', titleEn: 'Keep payment notifications and order states in sync, including edge cases',
     description: '整合金流、登入、簡訊與通知服務，並處理回呼驗證、重送與錯誤紀錄。', descriptionEn: 'Integrate payment, login, SMS and notification services with verified callbacks, retries and error logs.',
     problem: '付款成功卻沒有建立訂單、重複回呼造成重複處理，或串接只在正常流程測得通。', problemEn: 'A successful payment fails to create an order, duplicate callbacks trigger repeat actions, or integrations are tested only on the happy path.',
@@ -40,7 +40,7 @@ export const services = [
     faqsEn: [['Which payment providers can you integrate?', 'We first confirm your current or planned provider, then assess its API and account requirements.'], ['Are failure scenarios tested before launch?', 'Key scenarios such as declines, timeouts and duplicate notifications are tested within the agreed scope.']],
   },
   {
-    slug: 'ai-website-rescue', category: 'AI 網站健檢與接手', categoryEn: 'AI-Built Website Review & Rescue',
+    slug: 'ai-website-rescue', seoTitle: 'AI 網站健檢與接手｜資安檢查、修復與上線', seoTitleEn: 'AI-Built Website Review: Security, Fixes and Launch', category: 'AI 網站健檢與接手', categoryEn: 'AI-Built Website Review & Rescue',
     title: '把 AI 做到一半的網站，整理成可理解、可部署、可維護的程式', titleEn: 'Turn an AI-built website into code you can understand, deploy and maintain',
     description: '檢視 AI 生成網站的資安、架構與部署問題，修正後交付可維護的版本。', descriptionEn: 'Review security, architecture and deployment issues in AI-generated sites, then hand over a maintainable version.',
     problem: 'AI 產出的頁面能看，卻無法部署；API 金鑰暴露、資料權限不明，或改一處就壞另一處。', problemEn: 'AI-generated pages look right but will not deploy; API keys are exposed, data permissions are unclear, or changes break unrelated parts.',
