@@ -6,6 +6,7 @@ import ConsentBanner from '../components/ConsentBanner.astro';
 import { SITE } from '../consts';
 import { UI, alternatePath, langOfPath, localizedPath } from '../i18n';
 import { personId } from '../seo';
+import { services } from '../data/services';
 import type { ShareImage } from '../og';
 import { podcastPath, podcastTitle } from '../post-audio';
 import '../styles/global.css';
@@ -72,7 +73,7 @@ const personLd = {
   sameAs: Object.values(SITE.social).filter(Boolean),
 };
 
-// 作品集子選單：依 order 排序，名稱取「・」前的短名
+// 作品集子選單：依 order 排序，名稱取「・」「｜」前的短名
 const projects = (await getCollection(lang === 'en' ? 'portfolioEn' : 'portfolio')).sort(
   (a, b) => a.data.order - b.data.order,
 );
@@ -84,17 +85,13 @@ const navItems: NavItem[] = [
   {
     href: lp('/courses/'),
     label: t.nav.courses,
-    children: ['who', 'outcomes', 'format', 'faq'].map((id, i) => ({
-      href: `${lp('/courses/')}#${id}`,
-      label: t.nav.coursesChildren[i],
-    })),
   },
   {
     href: lp('/services/'),
     label: t.nav.services,
-    children: ['services', 'cases', 'process', 'faq'].map((id, i) => ({
-      href: `${lp('/services/')}#${id}`,
-      label: t.nav.servicesChildren[i],
+    children: services.map((s) => ({
+      href: lp(`/services/${s.slug}/`),
+      label: lang === 'en' ? s.categoryEn : s.category,
     })),
   },
   {
@@ -102,7 +99,7 @@ const navItems: NavItem[] = [
     label: t.nav.portfolio,
     children: projects.map((p) => ({
       href: lp(`/portfolio/${p.id}/`),
-      label: p.data.title.split(/[・·]/)[0].trim(),
+      label: p.data.title.split(/[・·｜|]/)[0].trim(),
     })),
   },
   { href: lp('/blog/'), label: t.nav.blog },
@@ -201,6 +198,7 @@ const footerSocialLinks = [
                   }}
                 >
                   {item.label}
+                  {item.children && <span class="nav-caret" aria-hidden="true" />}
                 </a>
                 {item.children && (
                   <ul class="nav-drop">

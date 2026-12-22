@@ -162,6 +162,15 @@ a:hover {
   border-color: var(--accent);
 }
 
+.nav-caret {
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.4em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.15em) rotate(45deg);
+}
+
 .nav-drop {
   position: absolute;
   top: 100%;
@@ -1303,7 +1312,8 @@ a.btn[href*='line.me']:hover {
     white-space: nowrap;
   }
 
-  .nav-drop {
+  .nav-drop,
+  .nav-caret {
     display: none;
   }
 
