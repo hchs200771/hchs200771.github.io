@@ -1,11 +1,11 @@
 {
   "cloudflare-domain-github-pages": {
     "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/cloudflare-domain-github-pages.mp3",
-    "durationSec": 1055,
-    "bytes": 6329808,
-    "hash": "9bb38fea8cd72a817f5b2e2ac2fcb9d011402ebbaf75e5f377a7f7c9810c1e37",
+    "durationSec": 1287,
+    "bytes": 7724160,
+    "hash": "3cf15a286183071c8211c408ddfe568b1334cecca346b38df79a6aef3265a63b",
     "voice": "zh-TW-HsiaoChenNeural",
-    "generatedAt": "2026-12-07T16:29:20.718Z"
+    "generatedAt": "2026-12-22T15:02:14.096Z"
   },
   "ga4-setup": {
     "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/ga4-setup.mp3",
@@ -41,11 +41,11 @@
   },
   "search-intent": {
     "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/search-intent.mp3",
-    "durationSec": 457,
-    "bytes": 2743632,
-    "hash": "3b7a636a6604082bfc2fbcbc1f93126e754ab395593dbd609ccfeadc198dc9f4",
+    "durationSec": 542,
+    "bytes": 3254112,
+    "hash": "57ad0d48314c2617da91d1762b5b6528ee33d8595fbec8a98e6e19d662056c2b",
     "voice": "zh-TW-HsiaoChenNeural",
-    "generatedAt": "2026-12-08T16:11:54.286Z"
+    "generatedAt": "2026-12-22T14:54:43.058Z"
   },
   "website-cost": {
     "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/website-cost.mp3",

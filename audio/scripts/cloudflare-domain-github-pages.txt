@@ -1,93 +1,295 @@
 這裡是 Max 的部落格語音版。今天這篇是《Cloudflare 網域接 GitHub Pages 後要做的 7 件事》。
 
-在 Cloudflare 買的網域，接上 GitHub Pages 只要三步。先加 DNS 紀錄，再到 GitHub 填自訂網域，等憑證核發，就能開啟強制 HTTPS。最容易踩的坑是 Cloudflare 預設開啟的代理，也就是橘色雲朵。代理開著，GitHub 就可能發不出 HTTPS 憑證。
+在 Cloudflare 買的網域，要接到 GitHub Pages，只要三步。先加 DNS 紀錄，再到 GitHub 填自訂網域，等憑證核發後，開啟強制 HTTPS。
 
-我的網站原本用 h c h s 二零零七七一點 GitHub 點 i o，後來搬到 maxdoit 點 com。從匯入 DNS 到 HTTPS 憑證核發，花了不到半小時。加上 Search Console、Bing、GitHub 網域驗證，以及防假冒寄信的設定，我總共在 Cloudflare 加了十五筆 DNS 紀錄。
+最容易踩到的坑，就是 Cloudflare 預設開啟的代理，也就是畫面上的橘色雲朵。開著代理，可能會讓 GitHub 發不出 HTTPS 憑證。
 
-先說我為什麼在 Cloudflare 買網域。Cloudflare 用成本價賣網域。點 com 第一年和續約都是十一美元又十七美分，第二年沒有漲價，DNS 也直接由 Cloudflare 管理。我把 Cloudflare 跟 GoDaddy、Namecheap、HiNet、捕夢網的完整價格比較，放在《網域要在哪裡買？六家點 com 價格比較》。
+我的網站原本用的是 GitHub Pages 提供的網址，現在搬到自己的網域。今天就按照我實際操作的順序，來講每一步要注意的地方。
 
-網域剛買好時，Cloudflare 的 DNS 頁面是空的，還會提示訪客連不到 maxdoit 點 com。接下來要告訴 DNS，這個網域的網站放在 GitHub Pages。
+從匯入 DNS 到 HTTPS 憑證核發，花了不到半小時。加上 Search Console、Bing、GitHub 網域驗證，還有防止別人假冒我寄信的設定，總共在 Cloudflare 加了 15 筆 DNS 紀錄。
 
-DNS 就像網域的通訊錄。有人在瀏覽器輸入網域，瀏覽器會先查通訊錄，才知道去哪台伺服器拿網頁。每一行就是一筆 DNS 紀錄。這次會用到四種。A 紀錄把網域指到 IPv4 位址，例如一八五點一九九點一零八點一五三。AAAA 紀錄也指定伺服器位址，用的是比較長的 IPv6，給支援 IPv6 的網路使用。CNAME 像轉接電話，讓一個名稱對應到另一個名稱。這次的例子，就是把有三個 w 的網站名稱指到原本的 GitHub Pages 網址。TXT 則是一段文字，能用來證明網域是你的，也能公開寄信規則。
+先來聊聊，我為什麼在 Cloudflare 買網域。
 
-在紀錄的名稱欄位，俗稱小老鼠的符號代表網域本身，也就是根網域。填三個 w，就代表加了三個 w 的網址。像這樣放在網域前面的名稱，跟 blog 一樣，都叫子網域。
+Cloudflare 用成本價賣網域，點 com 的網域，第一年和續約都是 11.17 美元，第二年不會漲價，DNS 也直接交給 Cloudflare 管理。
 
-第一步是在 Cloudflare 加九筆 DNS 紀錄。根網域要指到 GitHub 公布的四個 IPv4 和四個 IPv6 位址。有多個位址是為了備援，其中一台出問題，訪客還能連到其他台。
+跟 GoDaddy、Namecheap、HiNet 和捕夢網的完整價格比較，我寫在另一篇文章，叫做《網域要在哪裡買？6 家點 com 價格比較》。
 
-四筆 A 紀錄開頭都是一八五點一九九，中間依序是一零八、一零九、一一零和一一一，最後一段都是一五三。四筆 AAAA 紀錄都從二六零六、冒號、五零 c 零、冒號開始，下一段依序是八零零零、八零零一、八零零二和八零零三，後面都接雙冒號和一五三。第九筆用 CNAME，把三個 w 的子網域指到帳號底下的 GitHub Pages 網址。IP 位址以 GitHub 官方文件為準。
+買好網域後，打開 Cloudflare 的 DNS 頁面，裡面是空的，還會提示訪客目前連不上網站。接下來就要告訴 DNS，我的網站放在 GitHub Pages。
 
-在網頁上一筆一筆加，容易打錯。Cloudflare 的 DNS 頁面有 Import 功能，可以一次上傳文字檔。文章裡的範例用的是 DNS 業界通用的 BIND 格式，一行一筆，依序放名稱、存活時間、I N、紀錄類型和內容。存活時間填一，代表交給 Cloudflare 自動決定。用記事本存成點 t x t 檔，就能上傳。
+DNS 可以想成是網域的通訊錄。有人在瀏覽器輸入你的網域，瀏覽器會先查這本通訊錄，才知道要去哪台伺服器拿網頁。
 
-上傳前，先確認 Import 視窗裡的 Proxy imported DNS records 沒有勾選，再按 Upload。匯入後，到紀錄列表檢查每一筆的 Proxy status，都要是灰色雲朵，也就是 DNS only。
+通訊錄裡的每一行，就叫一筆 DNS 紀錄。這次會用到四種。
 
-第二步是先關掉 Cloudflare 代理，讓 GitHub 發 HTTPS 憑證。先說憑證。網址列前面的鎖頭代表瀏覽器和網站之間的傳輸有加密。網站要用憑證證明身分，瀏覽器才會顯示鎖頭。沒有憑證，瀏覽器會警告網站不安全。GitHub Pages 會自動向 Let's Encrypt 申請免費憑證。
+第一種是 A 紀錄，告訴瀏覽器，網域對應到哪個 IP 位址。用的是舊式的 IPv4，像是 185 點 199 點 108 點 153。
 
-再來是代理。Cloudflare 的橘色雲朵代表訪客先連到 Cloudflare，再由 Cloudflare 轉給 GitHub。Cloudflare 在中間可以加速，也能幫忙擋攻擊。灰色雲朵代表 Cloudflare 只負責 DNS 查詢，訪客會直接連到 GitHub。
+第二種是 AAAA 紀錄，作用跟 A 紀錄一樣，差別在於用的是新式的 IPv6 位址。位址比較長，給支援 IPv6 的網路使用。
 
-剛接網域時，GitHub 必須確認網域真的指向自己，才能申請憑證。代理開著，外界查到的會是 Cloudflare 的 IP。GitHub 驗證不過，憑證就會一直卡在申請中。所以先用灰色雲朵，等 GitHub 發完 HTTPS 憑證。之後如果想開代理，再切回橘色雲朵，並把 Cloudflare 的 SSL 斜線 TLS 模式設成 Full strict。也就是訪客到 Cloudflare、Cloudflare 到 GitHub，兩段都加密。Cloudflare 還會檢查 GitHub 的憑證是否有效。
+第三種是 CNAME，意思是這個名字等於另一個名字，有點像轉接電話。比方說，我把加了 www 的網域，對應到原本的 GitHub Pages 網址。
 
-SSL 斜線 TLS 模式不要選 Flexible。這個模式會讓 Cloudflare 用沒加密的 HTTP 連到 GitHub。GitHub 如果開了強制 HTTPS，又會要求改走 HTTPS。兩邊來回轉址，最後瀏覽器會顯示重新導向次數過多，網站就打不開。GitHub Pages 本身有 CDN，伺服器分布在世界各地，訪客可以就近讀取網頁，速度已經夠快。我的網站目前維持灰色雲朵，少一層設定，也少一個出錯的地方。
+第四種是 TXT，就是一段文字備註，讓其他服務來查驗。像是證明網域是你的，或是公布寄信規則，都會用到。
 
-第三步是到 GitHub 填自訂網域。打開放網站程式碼的 repo，進 Settings，再進 Pages，在 Custom domain 填入 maxdoit 點 com，然後儲存。習慣用終端機的話，文章裡第一個 GitHub CLI 指令，可以直接替這個專案設定自訂網域。
+填 DNS 紀錄的時候，名稱欄位裡的小老鼠符號，代表網域本身，也叫根網域。填 www，就代表前面加了 www 的網域。像 www、blog 這種加在網域前面的名字，都叫做子網域。
 
-有些教學會叫你在 repo 裡放一個 CNAME 檔，裡面寫網域。要不要放，取決於 Pages 的 Source。我的網站選 GitHub Actions，由自動化流程建置和發布，網域存在 Pages 設定裡，所以不用 CNAME 檔。選 Deploy from a branch 的網站會直接發布分支裡的檔案，這種方式才需要 CNAME 檔。
+了解這四種紀錄，就可以開始第一步，在 Cloudflare 加 9 筆 DNS 紀錄。
 
-存好網域後，GitHub 會自動申請憑證。我這次部署一跑完，憑證的狀態就已經是 approved，涵蓋根網域和三個 w 的子網域。確認核發後，就能勾選 Enforce HTTPS。有人用沒加密的 HTTP 連進來，網站會自動轉到 HTTPS。文章裡第二個 GitHub CLI 指令，就是透過終端機開啟這個設定。
+根網域要指到 GitHub 公布的 4 個 IPv4 和 4 個 IPv6 位址。GitHub 提供 4 個位址是為了備援，萬一其中一台出了問題，訪客還能連到其他台。
 
-最後用 curl 檢查四種網址。文章裡的範例只看伺服器的回應，確認它們都會到同一個地方。用 HTTP 開新網域、用 HTTPS 開有三個 w 的網址，或用 HTTPS 開舊的 GitHub Pages 首頁，都會收到三零一，轉到新網域的 HTTPS 首頁。三零一代表永久搬家，瀏覽器和搜尋引擎都會跟著走。直接開新網域的 HTTPS 首頁，會收到二零零，代表正常打開。GitHub 的 Pages 設定頁上，Source 是 GitHub Actions，Custom domain 下方顯示 DNS check successful，Enforce HTTPS 也已經勾選。
+前 4 筆都是 A 紀錄，名稱填小老鼠。4 個 IP 位址的前兩段都是 185 點 199，第三段依序是 108、109、110、111，最後一段都是 153。
 
-第四步是改掉網站裡寫死的舊網址。每頁的 canonical 會告訴 Google 哪個是正式網址，避免同一頁被當成好幾頁。sitemap 是給搜尋引擎看的頁面清單，RSS 讓讀者用訂閱工具追蹤新文章。結構化資料會用固定格式告訴搜尋引擎，這是一篇文章、作者是誰，搜尋結果就有機會顯示更多資訊。還有把連結貼到 Facebook 或 LINE 時，會用到分享預覽圖的網址。
+接著 4 筆是 AAAA 紀錄，名稱一樣填小老鼠。IPv6 位址開頭都是 2606，冒號，50c0，冒號。接下來這一段依序是 8000、8001、8002、8003，後面都接兩個冒號，再接 153。
 
-這些資訊如果還指向舊網域，搜尋引擎就容易搞混。我的網站是用 Astro 做的。改 astro 點 config 點 m j s 裡的 site，就能更新從這個設定產生的網址。還要更新 public 資料夾裡，robots 點 t x t 的 Sitemap 欄位。那是給搜尋引擎爬蟲看的說明檔。文章和作品裡寫死的完整網址也要換掉。文中的 grep 指令就是用來一次找出舊網址，搜尋時會略過套件和建置輸出的資料夾。
+最後一筆是 CNAME，名稱填 www，內容填你的 GitHub 帳號所對應的 GitHub Pages 網址。
 
-同一個 GitHub 帳號下的其他 Pages 專案，也會跟著搬家。像 r r g 連字號 radar 這個作品，會保留原本的路徑，舊網址會用三零一轉到新網域，各個 repo 不用再分開設定。
+實際要填的 IP 位址，請以 GitHub 官方文件為準。
 
-第五步是加入 Google Search Console，並提交 sitemap。Search Console 是 Google 提供給網站主的免費工具。你可以看到讀者用哪些關鍵字找到網站、哪些頁面已被收錄、哪些有問題。網站要先新增成資源，再驗證所有權，才看得到資料。
+在網頁上一筆一筆加，很容易打錯。Cloudflare 的 DNS 頁面有一個 Import 功能，可以上傳文字檔，一次匯入。
 
-新增時有兩種資源。左邊的網域資源只要填 maxdoit 點 com，前面不用加 HTTPS。它一次涵蓋 HTTP、HTTPS、有三個 w 的網址，以及所有子網域，驗證方式只有 DNS。網址前置字元資源只涵蓋同一個網址開頭，例如只涵蓋根網域的 HTTPS 版本。這種資源有多種驗證方式，例如上傳檔案到網站。網域在自己手上時，我選網域資源，設定起來比較省事。
+文章裡第一個範例，就是把這 9 筆紀錄寫成 DNS 業界通用的 BIND 格式。每行一筆，依序填名稱、存活時間、IN、類型和內容，存活時間填 1，代表交給 Cloudflare 自動決定。
 
-Search Console 偵測到網域在 Cloudflare，會預設提供自動驗證。授權後，Google 會自己加 DNS 紀錄，也會取得修改 DNS 的權限。我改選「任何 DNS 供應商」，拿到 Google 提供的網站驗證值，再到 Cloudflare 把它加成根網域的 TXT 紀錄。只有能管理 DNS 的人才能加這筆紀錄，Google 查到它，就能確認網域是你的。
+用記事本存成點 t x t 的文字檔，就能上傳。
 
-加完回 Search Console 按「驗證」。DNS 生效後，幾秒就顯示「已自動驗證擁有權」。再到設定裡的「擁有權驗證」，會看到驗證方法是「網域名稱供應商」。這筆 TXT 紀錄要留著，刪除後驗證就會失效。
+這裡有個地方要特別注意。選好檔案後，先確認下方的 Proxy imported DNS records 沒有打勾，再按 Upload。
 
-接著到左側的 Sitemap，提交新網域下的 sitemap 連字號 index 點 x m l。這個索引檔由 Astro 的 sitemap 外掛自動產生，裡面列出所有頁面。提交當天狀態就是「成功」，Google 從 sitemap 找到四十三個網頁。
+匯入完成，回到紀錄列表，檢查每一筆的 Proxy status，都要顯示灰色雲朵，旁邊寫著 DNS only。
 
-Search Console 還有一個「網址變更」工具，可以主動通知 Google 網站搬家。前提是舊網址也要在同一個帳號驗證過。我這次一打開 Search Console，就直接看到「歡迎使用」，所以知道舊的 GitHub Pages 網址從來沒加成資源。這次無法用「網址變更」，也可以省下這一步。舊網址已經全部用三零一轉到新網域。Google 重新抓取時會跟著轉址，把舊網址累積的排名移過去，只是會比主動通知慢一些。
+為什麼要用灰色雲朵？接下來就講第二步，先關掉 Cloudflare 代理，讓 GitHub 核發 HTTPS 憑證。
 
-Bing Webmaster Tools 也要加。台灣用 Bing 搜尋的人不多，不過 Microsoft Copilot 和 DuckDuckGo 等服務會使用 Bing 的索引。想讓 AI 搜尋找到文章，Bing 有收錄很重要。
+先解釋一下 HTTPS 憑證。瀏覽器網址列前面的鎖頭圖示，代表瀏覽器跟網站之間的傳輸有加密。
 
-Bing Webmaster Tools 的功能跟 Search Console 差不多。從 Google Search Console 匯入最快，需要授權 Bing 讀取 Google 資料。我選手動新增，用 DNS 驗證。Bing 給一組隨機字元作為紀錄名稱，類型是 CNAME，目標是 verify 點 Bing 點 com。原理跟 Google 的 TXT 驗證一樣。到 Cloudflare 加好，回 Bing 按 Verify 就通過了。再到 Sitemaps 提交同一個索引檔。Bing 當天就讀完，狀態顯示 Success。第一次登入要用 Microsoft 或 Google 帳號建立帳號，這一步要自己操作。
+網站要有一張憑證來證明身分，瀏覽器才會顯示鎖頭。沒有憑證，瀏覽器就會警告你，這個網站不安全。
 
-第六步是驗證 GitHub 網域所有權。假如 DNS 還指向 GitHub，但 repo 刪掉了，或自訂網域不小心被清空，別的 GitHub 帳號就有可能把你的網域綁到他們的 repo。這叫網域接管。訪客看到的是你的網址，打開的卻可能是詐騙或釣魚網頁。
+GitHub Pages 會自動幫你向免費的憑證機構 Let's Encrypt 申請，不用花錢。
 
-這次要到 GitHub 個人帳號的 Settings。進 Pages，在 Verified domains 裡按 Add a domain，填入根網域。GitHub 會要求加一筆 TXT 紀錄。名稱以底線開頭，接著是 GitHub、Pages、challenge 和帳號名稱，各段用連字號隔開。內容填 GitHub 給的驗證碼。加到 Cloudflare 之後按 Verify，等 DNS 生效，就會顯示 Verified。驗證後，只有你的帳號能在 GitHub Pages 使用這個網域。這筆 TXT 紀錄也要一直留著。
+再來看 Cloudflare 的代理。每筆 DNS 紀錄旁邊都有一朵雲。橘色代表訪客先連到 Cloudflare，再由 Cloudflare 轉給 GitHub。中間多了 Cloudflare，可以幫你擋攻擊、加速。
 
-另外，GitHub 官方文件警告，不要用萬用字元 DNS 紀錄指向 GitHub。網域前面加星號會套用到任何子網域。比如 a b c 或 shop，只要加在根網域前面，都會跟著指到 GitHub。沒在用的子網域就可能被接管。
+灰色雲朵的 DNS only，代表 Cloudflare 只負責查通訊錄，訪客直接連到 GitHub。
 
-第七步是加防假冒寄信的紀錄。Cloudflare 會提示，寄到這個網域的信收不到，而且寄件地址可能被冒用。電子郵件的寄件人欄位像紙本信封上的寄件地址，可以隨便填。網域如果沒有寄信規則，別人就能用任何名字加上你的網域假冒寄件人，寄出詐騙信。收件端也比較難判斷真假。
+橘色雲朵對效能和防護都有好處，偏偏剛接網域的時候會擋路。
 
-Gmail、Outlook 這類收件服務會看 DNS 公開的三種規則。SPF 列出哪些伺服器有權用這個網域寄信，就像公司公告哪些員工能代表公司發信。DKIM 會在寄出的信上加數位簽章。收件端用 DNS 公布的金鑰確認來源和內容，像在信封上蓋騎縫章。DMARC 則告訴收件端，SPF 或 DKIM 檢查沒過的信要怎麼處理。可以放行、放進垃圾信匣，或直接拒收。
+因為 GitHub 申請憑證之前，必須先確認你的網域真的指向 GitHub。開著代理，外面查到的 IP 卻是 Cloudflare 的。GitHub 驗證不過，憑證就會一直卡在申請中。
 
-我的網域目前不收信也不寄信，所以加了三筆 TXT 紀錄。第一筆放在根網域，用 SPF 宣告沒有任何伺服器有權寄信。第二筆放在底線 dmarc，要求驗證沒過就直接拒收，子網域也一樣，SPF 和 DKIM 都採嚴格比對。第三筆用星號搭配底線 domainkey，將 DKIM 的金鑰留空，表示沒有任何有效的簽章金鑰。以後想收信，可以開 Cloudflare 免費的 Email Routing，把寄到網域信箱的信轉到 Gmail。需要寄信時，再依寄信服務的說明修改這三筆紀錄。
+所以順序很重要。先用灰色雲朵，等 GitHub 的 HTTPS 憑證核發完成。之後想用代理，再改成橘色雲朵，同時把 Cloudflare 的 SSL TLS 模式設成 Full strict。
 
-接下來談公開 DNS 紀錄和帳號安全。DNS 本來就是公開通訊錄。任何人都可以用 dig 查詢網域，也能用線上工具查到同樣的內容。A 和 AAAA 指向的是 GitHub Pages 共用的 IP，所有 GitHub Pages 網站都一樣。SPF 和 DMARC 要讓收件端查得到，才能發揮作用。Google 和 GitHub 的驗證碼也查得到，不過它們綁定原本的帳號，其他人拿去也無法驗證自己的帳號。我在文章和截圖裡還是把驗證碼全部遮掉，多一層保險。公開這些 DNS 紀錄不會增加被攻擊的風險。
+SSL TLS 模式，管的是 Cloudflare 跟 GitHub 之間的連線要不要加密。
 
-真正需要保護的是 Cloudflare、GitHub 和 Google 這三個帳號。三個帳號都要開兩步驟驗證。就算密碼外洩，登入還要再過一關。優先用 Passkey，透過手機或電腦的指紋或臉部辨識登入，也可以用驗證器 App。像 Google Authenticator，每三十秒就會產生一組新號碼。簡訊有可能被攔截，別只靠簡訊。Cloudflare 帳號如果被盜，整套 DNS 都可能被改掉。GitHub 帳號如果被盜，網站內容也可能被換掉。
+選 Full strict，訪客到 Cloudflare，還有 Cloudflare 到 GitHub，兩段路都會加密。Cloudflare 也會檢查 GitHub 的憑證是不是真的。
 
-也要確認 Cloudflare 的網域鎖有開。網域可以從一家註冊商轉到另一家。網域鎖會禁止轉出，防止網域被偷轉走。Cloudflare 預設會鎖住，可以在網域的 Registrations 頁面確認。還要小心假冒的網域到期通知。知道你用 Cloudflare 的人，可能寄釣魚信催你登入。要進後台，就用自己存的書籤，或自己輸入網址，別點信裡的連結。
+千萬不要選 Flexible。選了 Flexible，Cloudflare 會用沒加密的 HTTP 連到 GitHub。偏偏 GitHub 開了強制 HTTPS，又會要求改走 HTTPS。兩邊來回推，最後瀏覽器就會顯示「重新導向次數過多」，網站也打不開了。
 
-這次加的十五筆 DNS 紀錄，包含網站九筆、防假冒三筆，以及 Google、Bing、GitHub 驗證各一筆。我把全部紀錄寫成同一種 BIND 格式的文字檔，再用 Cloudflare 的 Import 一次匯入。這樣可以避免逐筆填寫時打錯，也可以先檢查再匯入，檔案本身還能留作設定紀錄。之後要換網域或重建，改掉第一行標示網域的 ORIGIN 就能重用。
+GitHub Pages 本身就有 CDN。伺服器分散在世界各地，讓不同地方的訪客都能就近讀取網頁。不靠 Cloudflare 代理也夠快，所以剛接好網域，維持灰色雲朵最單純。
 
-搬完後，我確認用 HTTP 開新網域、開三個 w 的網址、或開舊的 GitHub Pages 首頁，都會用三零一轉到新網域的 HTTPS 首頁。同一個帳號的作品專案也會自動轉址，像 r r g 連字號 radar。新網域的首頁、課程頁、接案頁、部落格列表和一篇文章，我都用 Google 的 Lighthouse 測過。手機和桌機的效能、無障礙、最佳做法、SEO，四項都是滿分一百分。
+我的網站就是等憑證核發後，才把雲朵改成橘色。
 
-剛設好時，舊網址的 blog 路徑還會打開舊頁面，因為 GitHub 的 CDN 還留著快取。幾小時後再測，就已經用三零一轉到新網域的部落格了，不用手動處理。還有兩件事要自己做。Facebook 和 Instagram 簡介裡的網址要手動更新。已經分享過的舊連結，可以用 Facebook 的分享偵錯工具重新抓預覽。
+第三步，到 GitHub 填自訂網域，再開強制 HTTPS。
 
-最後回答幾個常見問題。GitHub Pages 的 HTTPS 憑證一直卡住怎麼辦？先看 Cloudflare 的 DNS 紀錄是不是灰色雲朵，也就是 DNS only。橘色雲朵開著，GitHub 驗證不到網域，就不會核發憑證。也可以到 GitHub Pages 把自訂網域清空，儲存後重新填一次，觸發重新申請。
+先打開放網站程式碼的 GitHub 專案，也就是 repo。進到 Settings，選 Pages，在 Custom domain 填入根網域，然後儲存。
 
-用 GitHub Actions 部署還需要 CNAME 檔嗎？不需要。自訂網域存在 Pages 設定裡，CNAME 檔會被忽略。從分支直接部署才需要這個檔案。
+習慣用終端機的人，也可以用 GitHub 官方的指令工具 GitHub CLI，簡稱 g h。文章裡的第一道 GitHub 指令，就是用來設定自訂網域。
 
-在文章裡公開 DNS 紀錄，會有資安風險嗎？不會。DNS 紀錄本來就能公開查詢。要防的是 Cloudflare、GitHub 和 Google 帳號被盜，三個帳號都要開兩步驟驗證。
+網路上很多教學會叫你在 repo 裡放一個名叫 CNAME 的檔案，裡面寫上網域。到底要不要放，得看你怎麼把網站發布上線，也就是怎麼部署。
 
-換網域會讓 SEO 排名歸零嗎？不會歸零，會有一段轉移期。把舊網址全部用三零一轉到對應的新網址，累積的排名大部分會移到新網域。如果舊網址先前已在 Search Console 驗證過，也可以用「網址變更」通知 Google，加快轉移。
+如果 Pages 設定裡的 Source 選的是 GitHub Actions，由自動化流程建置網站，就不需要 CNAME 檔。自訂網域會存在 GitHub 的 Pages 設定裡。我的網站就是這種。
+
+如果 Source 選的是 Deploy from a branch，直接發布 repo 分支裡的檔案，才需要 CNAME 檔。
+
+填好網域後，GitHub 會自動申請憑證。我這次實測，部署跑完的時候，憑證狀態已經是 approved，涵蓋根網域和加了 www 的網域。
+
+確認核發後，就可以勾選 Enforce HTTPS。以後有人用沒加密的 HTTP 連進來，就會自動轉到 HTTPS。文章裡第二道 GitHub 指令，也能完成這個設定。
+
+最後，我用 curl 來確認四種網址都會走到同一個地方。curl 是在終端機裡抓網頁的指令，範例加了短橫線、小寫 s、大寫 I，只看伺服器回應的狀態。
+
+回應碼 301 代表永久搬家，請改去新地址，瀏覽器跟搜尋引擎都會自動跟過去。200 則代表網頁正常打開。
+
+實測用 HTTP 連根網域、用 HTTPS 連加了 www 的網域，還有連到原本的 GitHub Pages 首頁，都會收到 301，轉到使用 HTTPS 的根網域。直接開這個正式網址，回應就是 200。
+
+回到 GitHub 的 Pages 設定頁，可以看到 Custom domain 下方顯示 DNS check successful，Enforce HTTPS 也已經打勾。
+
+第四步，改掉網站裡寫死的網址。
+
+網域換了，網站自己也要知道新網址。網頁裡有很多資訊是給搜尋引擎和社群平台看的，用的都是完整網址。
+
+像是 canonical，每一頁都用它告訴 Google，這一頁的正式網址是哪個，避免同一頁被當成好幾頁。
+
+sitemap 是網站的頁面清單，讓搜尋引擎知道有哪些頁面可以收錄。RSS 則是讓讀者用訂閱工具追蹤新文章的清單。
+
+結構化資料會用固定格式告訴搜尋引擎，這是一篇文章，作者是誰，讓搜尋結果有機會顯示更多資訊。
+
+還有分享圖網址，決定你把連結貼到 Facebook、LINE 的時候，會看到哪張預覽圖。
+
+如果這些資訊還指著舊網域，搜尋引擎就會搞混，哪個才是正式網站。
+
+我用 Astro 這套工具產生網站，主要有三個地方要改。
+
+先改 astro 點 config 點 m j s 裡的 site。剛剛提到的那些網址都從這裡產生，改一個地方就能全部更新。
+
+再來是 public 資料夾底下的 robots 點 t x t。這是給搜尋引擎爬蟲看的說明檔，要改裡面的 Sitemap 網址。
+
+最後，文章和作品裡直接寫進去的完整網址，也要一起改。
+
+文章裡有一道 grep 指令，可以在檔案裡搜尋文字，一次找出所有寫死的舊網址，並且跳過 node modules 和 dist 這兩個資料夾。
+
+有個好消息，同一個 GitHub 帳號底下，其他 Pages 專案也會自動跟著搬家。像我的 rrg-radar 專案，搬到新網域後，路徑一樣，舊網址也會自動用 301 轉過去，不用每個 repo 分開設定。
+
+第五步，加入 Google Search Console，提交 sitemap。
+
+Search Console 是 Google 提供給網站主的免費工具。你可以看到別人搜尋什麼關鍵字找到你、哪些頁面被收錄，還有哪些頁面出了問題。
+
+要看到資料，得先把網站加成一個「資源」，再驗證所有權。
+
+新增資源的時候，有兩種選擇。左邊的「網域」，只要輸入根網域，前面不要加 HTTPS，就能一次涵蓋 HTTP、HTTPS、www 和所有子網域，不過只能用 DNS 驗證。
+
+另一種「網址前置字元」，只涵蓋某個特定開頭的網址。比方說，只包含用 HTTPS 連到根網域的網址。驗證方式比較多，像是上傳一個檔案到網站也可以。
+
+網域在自己手上，選「網域」資源最省事。
+
+Search Console 偵測到網域在 Cloudflare，預設會提供自動驗證。按下去，授權 Google 存取 Cloudflare DNS，Google 就會自己加紀錄。很方便，不過也等於讓 Google 拿到修改 DNS 的權限。
+
+我改選「任何 DNS 供應商」，手動加 TXT 紀錄。
+
+Google 會給你一串網站驗證用的文字。把整串文字加到 Cloudflare，類型選 TXT，名稱填代表根網域的小老鼠。
+
+原理很簡單，只有能管理網域 DNS 的人，才加得了這筆紀錄。Google 查得到，就知道網域是你的。
+
+回到 Search Console 按「驗證」，DNS 生效後幾秒，畫面就顯示「已自動驗證擁有權」。
+
+這筆 TXT 紀錄要一直留著，刪掉，驗證就會失效。之後到「設定」裡的「擁有權驗證」，可以看到驗證方法是「網域名稱供應商」。
+
+接下來，到左邊的 Sitemap，輸入新網域底下，sitemap 短橫線 index 點 x m l 的完整網址，按下提交。
+
+Astro 的 sitemap 外掛會自動產生這個索引檔，裡面列出所有頁面。提交當天，狀態就顯示「成功」，Google 從 sitemap 找到了 43 個網頁。
+
+搬家還有一個常見的問題，要不要用 Search Console 的「網址變更」工具，通知 Google 網站搬家了？
+
+使用這個工具有個前提，舊網址也得在同一個帳號驗證過。
+
+我這次打開 Search Console，直接跳到「歡迎使用」頁面，代表舊的 GitHub Pages 網址從來沒加過資源。所以這一步做不了，也不需要做。
+
+舊網址都已經用 301 永久轉到新網域。Google 重新抓取時，會自己跟著轉址，把舊網址累積的排名移到新網址，只是比主動通知慢一些。
+
+除了 Google，我也加了 Bing Webmaster Tools。
+
+台灣用 Bing 搜尋的人不多，不過 Microsoft Copilot、DuckDuckGo 等服務都會用到 Bing 的索引。想讓 AI 搜尋找得到你的文章，Bing 有沒有收錄就很重要。
+
+Bing Webmaster Tools 的功能跟 Search Console 差不多。第一次登入，要自己用 Microsoft 或 Google 帳號建立帳號。
+
+加入網站有兩種方式。從 Google Search Console 匯入最快，不過要授權 Bing 讀取你的 Google 資料。
+
+我選手動新增，用 DNS 驗證。Bing 會給一串隨機字元當名稱，要求加一筆 CNAME 紀錄，指向 Bing 指定的驗證主機。原理跟 Google 的 TXT 驗證一樣。
+
+到 Cloudflare 加好紀錄，回來按 Verify 就通過了。接著在 Sitemaps 提交同一個索引檔。Bing 也在當天讀取完成，狀態顯示 Success。
+
+第六步，驗證 GitHub 網域所有權，避免網域被別人接管。
+
+假設 DNS 還指向 GitHub，但你刪掉了 repo，或是不小心清掉自訂網域。這時候，其他 GitHub 帳號就有機會把你的網域填進他們的 repo，讓你的網域顯示他們的內容。
+
+這種攻擊叫「網域接管」，常被拿來放詐騙或釣魚網頁。訪客看到的網址，卻還是你的。
+
+要做驗證，這次要進 GitHub 個人帳號的 Settings。注意，跟剛才設定自訂網域的 repo Settings 是兩個不同的地方。
+
+進到 Pages，找到 Verified domains，按 Add a domain，輸入根網域。
+
+GitHub 會要求你加一筆 TXT 紀錄。名稱是底線開頭的 GitHub Pages challenge，後面接你的帳號名稱，內容則填 GitHub 給的那串驗證碼。
+
+加到 Cloudflare 後，回 GitHub 按 Verify。等 DNS 生效，就會顯示 Verified。
+
+驗證完成，只有你的帳號能把這個網域用在 GitHub Pages 上。這筆 TXT 紀錄同樣要一直留著。
+
+另外，不要用星號這個萬用字元，把所有子網域都指到 GitHub。
+
+星號代表任何子網域。像 abc、shop，前面不管加什麼名字，通通都會指到 GitHub。你沒在用的子網域，就可能被別人接管。GitHub 官方文件也明確警告不要這樣設定。
+
+第七步，就算沒有要收信，也要設定防假冒紀錄。
+
+Cloudflare 會提醒你，這個網域的信箱收不到信，而且可能被別人冒用。
+
+Email 的寄件人欄位其實可以隨便填，就像紙本信封上的寄件地址，想寫什麼都可以。網域沒設寄信規則，別人就能隨便取個名字，掛上你的網域寄詐騙信。收件人的信箱也比較難分辨真假。
+
+Gmail、Outlook 這些收信服務，會看網域在 DNS 公開的三種規則。
+
+SPF 列出哪些伺服器可以用這個網域寄信。就像公司公告，只有這幾位員工可以代表公司發信。
+
+DKIM 是在寄出去的信附上數位簽章。收件端用 DNS 公布的金鑰檢查，確認信件真的來自這個網域，內容也沒被改過，有點像信封上的騎縫章。
+
+DMARC 則是告訴收件端，SPF 或 DKIM 檢查沒通過的信，要怎麼處理。可以放行、丟進垃圾信匣，或是直接拒收。
+
+我的網域目前不收信，也不寄信，所以我加了 3 筆 TXT 紀錄，意思就是什麼都不准寄。
+
+根網域的 SPF 紀錄，宣告沒有任何伺服器有權用這個網域寄信。
+
+DMARC 紀錄把 SPF 和 DKIM 的比對都設成嚴格模式，驗證不過的信直接拒收，子網域也一樣。
+
+DKIM 則用萬用字元，把簽章的公開金鑰留空，表示沒有任何有效的簽章金鑰。
+
+以後想用網域信箱收信，可以開 Cloudflare 的 Email Routing。這是免費的轉寄功能，別人寄到你網域信箱的信，會自動轉到你的 Gmail。要開始寄信的時候，再照寄信服務的說明，修改這 3 筆紀錄。
+
+講到這裡，你可能會想，把網站的 A、AAAA、CNAME 和 TXT 紀錄都公開，會不會增加被攻擊的風險？
+
+不會。DNS 本來就是公開的通訊錄。任何人用查詢 DNS 的 dig 指令，或是線上查詢工具，都能查到同樣的內容。
+
+A 和 AAAA 紀錄指向的是 GitHub Pages 的共用 IP，所有 GitHub Pages 網站都一樣，並不是我自己的主機。
+
+SPF 和 DMARC 的作用，就是公開告訴收件端，不准用這個網域寄信。公開才有效。
+
+Google 和 GitHub 的驗證碼也查得到，不過驗證碼綁定了原本的帳號，別人拿去也沒辦法驗證自己的帳號。多一層保險，我還是把文章和截圖裡的驗證碼都遮掉了。
+
+真正要顧好的是帳號。別人盜用你的帳號，就能去改 DNS 或網站內容。這次串接用到 Cloudflare、GitHub 和 Google，三個帳號都要保護好。
+
+第一件事，三個帳號都開兩步驟驗證。登入除了密碼，還要再過一關，就算密碼外洩，對方也登不進去。
+
+優先用 Passkey，透過手機或電腦的指紋、臉部辨識來登入。也可以用驗證器 App，像 Google Authenticator，每 30 秒會產生一組新號碼。不要只靠簡訊，因為簡訊可能被攔截。
+
+Cloudflare 帳號被盜，整個 DNS 都能被改走。GitHub 帳號被盜，網站內容就能被換掉。
+
+第二件事，確認 Cloudflare 的網域鎖有開。
+
+網域可以從一家註冊商轉到另一家。網域鎖就是禁止轉出的開關，防止別人偷偷把網域轉走。Cloudflare 預設會鎖住，你可以到網域的 Registrations 頁面確認狀態。
+
+第三件事，小心假冒的到期通知信。知道你用 Cloudflare 的人，可能會寄一封「網域即將到期」的釣魚信，騙你登入。要進後台，一律從書籤進去，或是自己輸入網址，不要點信裡的連結。
+
+接下來分享一個實用技巧。所有 DNS 紀錄，都可以用前面提到的 BIND 檔匯入。
+
+我這次總共加了 15 筆紀錄。網站用了 9 筆，防假冒用了 3 筆，Google、Bing 和 GitHub 驗證各 1 筆。
+
+我全部寫成 BIND 格式的文字檔，從 DNS 頁面的 Import 上傳，沒有在網頁上一筆一筆填。
+
+這樣做有三個好處。省去逐筆輸入打錯字的麻煩，可以先檢查再匯入，而且檔案本身就是一份設定紀錄。
+
+以後換網域或重建，改掉第一行的錢字號 ORIGIN 就能重用。這一行代表整份檔案是給哪個網域用的。
+
+最後來看搬完之後的檢查結果。
+
+用 HTTP 開首頁、用加了 www 的網域，或是從舊的 GitHub Pages 首頁進來，都會用 301 轉到新網域的 HTTPS 首頁。同帳號底下的作品專案，像 rrg-radar，也都自動轉過去了。
+
+我用 Google 的網站檢測工具 Lighthouse，測了新網域上的首頁、課程頁、接案頁、部落格列表，還有一篇文章。
+
+手機版和桌機版，效能、無障礙、最佳做法、SEO，四個項目全部都是滿分 100 分。
+
+剛設好的時候，有一個地方例外。從舊網址進部落格列表，還會打開舊頁面，沒有轉到新網域。原因是 GitHub 的 CDN 還留著舊頁面的暫存，也就是快取。
+
+幾個小時後再測，已經變成 301，轉到新網域的部落格列表，不需要手動處理。
+
+還有兩件事要自己做。Facebook 和 Instagram 簡介裡的網址，要手動改掉。已經分享過的舊連結，可以用 Facebook 的分享偵錯工具，重新抓取預覽。
+
+最後，整理幾個常見問題。
+
+GitHub Pages 的 HTTPS 憑證一直卡住，怎麼辦？
+
+先確認 Cloudflare 的 DNS 紀錄是灰色雲朵，顯示 DNS only。開著橘色雲朵，GitHub 驗證不到網域，就不會核發憑證。
+
+也可以到 GitHub Pages 設定，把自訂網域清空，儲存，再重新填一次，讓 GitHub 重新申請。
+
+用 GitHub Actions 部署，還需要 CNAME 檔嗎？
+
+不需要。自訂網域存在 GitHub 的 Pages 設定裡，CNAME 檔會被忽略。只有從分支直接部署的網站才需要。
+
+在文章裡公開 DNS 紀錄，會有資安風險嗎？
+
+不會。DNS 紀錄本來就公開，任何人都查得到。要防的是帳號被盜，所以 Cloudflare、GitHub 和 Google 三個帳號，都要開兩步驟驗證。
+
+換網域會讓 SEO 排名歸零嗎？
+
+不會歸零，不過會有一段轉移期。只要舊網址全部用 301 轉到對應的新網址，原本累積的排名，大部分都會轉到新網域。
+
+如果舊網址已經在 Search Console 驗證過，再用「網址變更」工具通知 Google，就能轉得更快。
 
 以上是這篇文章的語音版，完整內容、程式碼與連結，請到 Max 的部落格閱讀。
