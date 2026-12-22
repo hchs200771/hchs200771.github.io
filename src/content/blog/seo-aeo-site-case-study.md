@@ -1,6 +1,6 @@
 ---
 title: 用自己的 SEO／AEO 健檢表檢查自己的網站：主要頁面 Lighthouse 四項 100
-description: 我拿自己寫的 43 項健檢表檢查這個 Astro 網站，補齊分享圖、結構化資料、單篇 Markdown、無障礙等缺口，首頁與服務頁的 Lighthouse 四項分數都達到 100。
+description: 我拿自己寫的 SEO／AEO 健檢表檢查這個 Astro 網站，補齊分享圖、結構化資料、單篇 Markdown、無障礙等缺口，首頁與服務頁的 Lighthouse 四項分數都達到 100。
 pubDate: 2026-12-05
 tags: [SEO, AEO, Astro, 網站經營]
 ---

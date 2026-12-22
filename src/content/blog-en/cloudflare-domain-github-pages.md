@@ -2,6 +2,7 @@
 title: 7 Things to Do After Connecting a Cloudflare Domain to GitHub Pages
 description: "Connecting a Cloudflare domain to GitHub Pages: DNS records, the orange cloud, HTTPS, Search Console verification, and anti-spoofing email records."
 pubDate: 2026-12-07
+updatedDate: 2026-12-22
 tags: [Cloudflare, Website Management, SEO]
 draft: false
 ---
@@ -91,7 +92,7 @@ The SSL/TLS mode controls whether traffic between Cloudflare (the middleman) and
 
 **Do not choose Flexible for the SSL/TLS mode.** Flexible means Cloudflare connects to GitHub over unencrypted HTTP, while GitHub, with HTTPS enforced, tells it to use HTTPS instead. The two keep bouncing the request back and forth, and the browser ends up showing "too many redirects" — the website won't open.
 
-GitHub Pages already has a CDN (servers spread around the world so visitors everywhere can load pages from somewhere nearby), so it's fast enough without the Cloudflare proxy. This website currently stays on the grey cloud: one less layer of configuration, and one less place for things to go wrong.
+GitHub Pages already has a CDN (servers spread around the world so visitors everywhere can load pages from somewhere nearby), so it's fast enough without the Cloudflare proxy. Staying on the grey cloud is the simplest setup when you first connect a domain. This website switched to the orange cloud only after the certificate was issued.
 
 ## Step 3: Enter the custom domain in GitHub, then enforce HTTPS
 

@@ -35,7 +35,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - 文案用繁體中文、全形標點；中英文之間留半形空格。要計算或比較的數字（價格、百分比、倍數、天數）與 10 以上的數字用阿拉伯數字；10 以下不涉及計算的、步驟序數「第一步」、成語可用國字（細則見 `blog-post` skill）。
 
 ### SEO／AEO 技術要求
-`src/content/blog/seo-aeo-checklist.md` 的 43 項健檢表，本站適用的項目必須全部通過。重點：
+`src/content/blog/seo-aeo-checklist.md` 的 44 項健檢表，本站適用的項目必須全部通過。重點：
 - 每頁剛好一個 H1、有 canonical、`lang="zh-TW"`、不重複的 description。
 - 分享圖：文章在建置時自動產生 1200×630（`src/pages/og/[slug].png.ts`），作品頁用作品截圖；`og:image` 附寬高。
 - 結構化資料：全站 Person 用固定 `@id`（含 knowsAbout、照片 `/images/max.jpg`），文章 BlogPosting＋BreadcrumbList，關於頁 ProfilePage，首頁 WebSite。
