@@ -2,7 +2,7 @@
 title: "Website SEO/AEO Checklist: 44 Checks So Google and AI Can Find You"
 description: "A 44-item SEO and AEO checklist from a real WordPress e-commerce audit, covering technical SEO, speed, content, and AI search visibility."
 pubDate: 2026-12-02
-updatedDate: 2026-12-14
+updatedDate: 2026-12-22
 tags: [SEO, AEO, Website Management, WordPress]
 ---
 
@@ -305,7 +305,7 @@ AI search works by cutting web pages into passages, picking the few most relevan
 
 How to tell what readers really want to ask from search results is covered in [Don't just write whatever you feel like: understand search intent first](/en/blog/search-intent/).
 
-**About FAQ structured data**: you can use FAQPage markup to help machines recognize Q&A content, but since 2023 Google only shows the FAQ accordion style in search results for authoritative websites such as government and medical sites; adding it to a regular website won't make it appear. **What actually works is the Q&A content itself**, not the markup.
+**About FAQ structured data**: you can use FAQPage markup to help machines recognize Q&A content, but [since May 7, 2026](https://developers.google.com/search/updates) Google no longer shows the FAQ accordion style in search results for any website. **What actually works is the Q&A content itself**, not the markup.
 
 ### 27. llms.txt: a website introduction written for AI
 
@@ -424,7 +424,7 @@ Start with the cleanup items. They can be done within half a day and have the mo
 
 ### If I add FAQ structured data, will Q&A show up in search results?
 
-Not for regular websites. Since 2023, Google only shows the FAQ search result style for authoritative websites such as government and medical sites. But the Q&A content on the page itself is still the format AI cites most easily, so FAQs are worth writing — just don't write them for the sake of the markup.
+No. Since May 7, 2026, Google no longer shows FAQ rich results for any website. But the Q&A content on the page itself is still the format AI cites most easily, so FAQs are worth writing — just don't write them for the sake of the markup.
 
 ### Should I block AI crawlers?
 

@@ -11,7 +11,7 @@
   --accent-dim: #b34d0a;
   --accent-soft: #fdeeda;
   --primary-text: #2a1503;
-  /* LINE 品牌綠：加 LINE 的按鈕一律綠底，深綠字保對比 */
+  /* LINE 品牌綠：加 LINE 的按鈕一律用 LINE 官方配色，綠底白字 */
   --line: #06c755;
   --line-dim: #04a647;
   --line-text: #ffffff;
@@ -160,6 +160,15 @@ a:hover {
 .nav-links > li.has-drop:hover > a,
 .nav-links > li.has-drop:focus-within > a {
   border-color: var(--accent);
+}
+
+.nav-caret {
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.4em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.15em) rotate(45deg);
 }
 
 .nav-drop {
@@ -1303,7 +1312,8 @@ a.btn[href*='line.me']:hover {
     white-space: nowrap;
   }
 
-  .nav-drop {
+  .nav-drop,
+  .nav-caret {
     display: none;
   }
 

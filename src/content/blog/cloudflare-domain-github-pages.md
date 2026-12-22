@@ -2,6 +2,7 @@
 title: Cloudflare 網域接 GitHub Pages 後要做的 7 件事
 description: 用 Cloudflare 買網域接上 GitHub Pages 的實作紀錄：DNS 紀錄、為什麼先關橘色雲朵、HTTPS 憑證、Search Console 與 GitHub 網域驗證，以及防假冒寄信設定。
 pubDate: 2026-12-07
+updatedDate: 2026-12-22
 tags: [Cloudflare, 網站經營, SEO]
 draft: false
 ---
@@ -91,7 +92,7 @@ SSL/TLS 模式是在設定「Cloudflare 這個中間人和 GitHub 之間要不�
 
 **SSL/TLS 模式不要選 Flexible。** Flexible 代表 Cloudflare 用沒加密的 HTTP 連到 GitHub，而 GitHub 開了強制 HTTPS 會叫它改走 HTTPS，兩邊來回推，結果就是瀏覽器顯示「重新導向次數過多」，網站打不開。
 
-GitHub Pages 本身已經有 CDN（分散在世界各地的伺服器，讓各地訪客都能就近讀取網頁），不靠 Cloudflare 代理也夠快。這個網站目前維持灰色雲朵，少一層設定，也少一個出錯的地方。
+GitHub Pages 本身已經有 CDN（分散在世界各地的伺服器，讓各地訪客都能就近讀取網頁），不靠 Cloudflare 代理也夠快，剛接好網域時維持灰色雲朵最單純。這個網站是等憑證核發後，才把代理改成橘色雲朵。
 
 ## 第三步：在 GitHub 填自訂網域，再開強制 HTTPS
 

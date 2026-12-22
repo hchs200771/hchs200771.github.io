@@ -2,6 +2,7 @@
 title: Articles Aren't About Writing Whatever You Want — Understand Search Intent First
 description: Search intent is what the searcher really wants to solve. Learn SEO keyword research, search volume, and how to read Google's top 10.
 pubDate: 2026-12-08
+updatedDate: 2026-12-22
 tags: [SEO, AEO, Website Management]
 draft: false
 ---
@@ -115,7 +116,7 @@ A keyword is the words a user types into the search box; search intent is the pr
 
 ### Should You Never Write for a Keyword With Very Low Search Volume?
 
-Not necessarily. If the term is exactly what your customers search at the "conversion" stage — "Wugu, New Taipei massage recommendations," for example — then even with low search volume, the people who arrive have a high chance of converting, so it is still worth writing. What to avoid is a term that "nobody searches for, and your target customers would not search for either."
+Not necessarily. If the term is exactly what your customers search at the "conversion" stage — "New Taipei massage recommendations," at 100–1,000 searches a month in the table above, for example — then even with low search volume, the people who arrive have a high chance of converting, so it is still worth writing. What to avoid is a term that "nobody searches for, and your target customers would not search for either."
 
 ### If the Top 10 Are All Big Companies, Does a Small Website Still Have a Chance?
 

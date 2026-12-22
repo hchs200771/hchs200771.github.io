@@ -30,9 +30,7 @@ export const UI = {
     nav: {
       home: '首頁',
       courses: '課程',
-      coursesChildren: ['適合誰', '上完課你能做出什麼', '上課方式', '常見問題'],
       services: '接案服務',
-      servicesChildren: ['服務項目', '案例', '合作流程', '常見問題'],
       portfolio: '作品集',
       blog: '部落格',
       about: '關於我',
@@ -56,9 +54,7 @@ export const UI = {
     nav: {
       home: 'Home',
       courses: 'Courses',
-      coursesChildren: ['Who it is for', 'What you will build', 'How it works', 'FAQ'],
       services: 'Services',
-      servicesChildren: ['Services', 'Case studies', 'Process', 'FAQ'],
       portfolio: 'Portfolio',
       blog: 'Blog',
       about: 'About',

@@ -1,6 +1,6 @@
 ---
 title: "Auditing My Own Site with My SEO/AEO Checklist: Lighthouse Scores of 100 Across All Four Categories on Key Pages"
-description: I ran my own 43-point SEO/AEO audit on this Astro site, fixed the gaps, and reached Lighthouse scores of 100 in all four categories on key pages.
+description: I ran my own SEO/AEO checklist audit on this Astro site, fixed the gaps, and reached Lighthouse scores of 100 in all four categories on key pages.
 pubDate: 2026-12-05
 tags: [SEO, AEO, Astro, Website Management]
 ---
