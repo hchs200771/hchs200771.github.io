@@ -4,7 +4,7 @@ description: "What Cloudflare’s proxy blocks, what gets through, and how I tur
 pubDate: 2026-12-21
 cover: /images/cloudflare-orange-cloud-security-cover-en.webp
 tags: [Cloudflare, Information Security, Website Management]
-draft: true
+draft: false
 ---
 
 **Using Cloudflare for DNS alone leaves your site unprotected by Cloudflare. Until you turn on the orange cloud (proxied), all Cloudflare does is give out your server’s address. Visitors and attack traffic go straight to your server, bypassing Cloudflare’s web application firewall (WAF), DDoS protection, and bot protection. Turn on the orange cloud and traffic goes through Cloudflare first, then on to your server (the origin). That’s when protection and logging kick in.**

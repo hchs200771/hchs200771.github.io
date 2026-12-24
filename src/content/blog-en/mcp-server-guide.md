@@ -4,7 +4,7 @@ description: "MCP is the open standard linking AI to tools and data. What an MCP
 pubDate: 2026-12-24
 cover: /images/mcp-server-guide-cover-en.webp
 tags: [Claude Code, AI Agent, Developer Tools]
-draft: true
+draft: false
 ---
 
 **MCP (Model Context Protocol) is the open standard for connecting AI to external tools and data — think of it as a unified power-outlet spec: once the spec is shared, any AI can plug into any tool. Without MCP, AI can only chat. Connect it to an MCP server and it can query your data, read your files, and operate your systems, going from "can talk" to "can do."**

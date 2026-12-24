@@ -4,7 +4,7 @@ description: MCP 是 AI 連接外部工具與資料的開放標準，讓 AI 從�
 pubDate: 2026-12-24
 cover: /images/mcp-server-guide-cover.webp
 tags: [Claude Code, AI Agent, 開發工具]
-draft: true
+draft: false
 ---
 
 **MCP（Model Context Protocol）是 AI 連接外部工具與資料的開放標準，你可以把它想成插座規格：規格統一之後，任何 AI 都能插上任何工具。沒有 MCP 的 AI 只能聊天；連上 MCP server 之後，AI 能查你的資料、讀你的檔案、操作你的系統，從「會說」變成「會做」。**

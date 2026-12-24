@@ -3,7 +3,7 @@ title: "Will AI Replace You? Why Trade Skills Plus AI Win"
 description: "US CS graduate unemployment hit 7.0% while trade enrollment kept growing. Why hands-on skills plus AI beat either alone."
 pubDate: 2026-12-24
 tags: [AI Agent, Claude Code]
-draft: true
+draft: false
 ---
 
 **Will learning AI get you replaced? The direction I see in the data: the door is narrowing for people whose only skill is producing text and code at a desk — but people with hands-on trade skills who also use AI get the best of both worlds. AI cannot replace work that requires showing up on site, and skilled practitioners can use AI to automate the desk work around their craft: quotes, scheduling, records, marketing. Their value goes up, not down.**

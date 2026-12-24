@@ -4,7 +4,7 @@ description: Cloudflare 橘雲（代理）沒開，WAF、DDoS、Bot 防護全部
 pubDate: 2026-12-21
 cover: /images/cloudflare-orange-cloud-security-cover.webp
 tags: [Cloudflare, 資訊安全, 網站經營]
-draft: true
+draft: false
 ---
 
 **DNS 放在 Cloudflare，不等於網站有 Cloudflare 防護。橘雲（代理）沒開，Cloudflare 只負責報地址，訪客和攻擊流量直接連去你的主機，WAF（網站應用程式防火牆）、DDoS 防護、Bot 防護全部繞過。橘雲打開，流量才會先經過 Cloudflare 再轉去源站，防護和紀錄才開始生效。**

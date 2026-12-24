@@ -4,7 +4,7 @@ description: "GA4 collects events, but unmarked ones never count as results. Wha
 pubDate: 2026-12-23
 cover: /images/ga4-key-events-cover-en.webp
 tags: [SEO, Website Management]
-draft: true
+draft: false
 ---
 
 **In GA4, an "event" is every action your website records, while a "key event" is one of the few actions you personally circle as valuable to your business. Install events without marking them as key events, and your reports will show zero results forever — as if the site never brought in a single client. That is exactly what happened on my site: when I checked on 2026-12-23, LINE-click events had accumulated 10 times and email-click events 3 times, 13 inquiry clicks in total, yet key events in the report read 0.**
