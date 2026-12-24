@@ -1,5 +1,5 @@
 ---
-title: DNS 放 Cloudflare 就安全了嗎？橘雲沒開，你的網站其實裸奔
+title: DNS 放 Cloudflare 就安全？橘雲沒開等於裸奔
 description: Cloudflare 橘雲（代理）沒開，WAF、DDoS、Bot 防護全部繞過。本文用本站實測說明橘雲能擋什麼、擋不了什麼，與 Vercel、Bunny、Sucuri、AWS 的同類功能比較，附開通完整過程。
 pubDate: 2026-12-21
 cover: /images/cloudflare-orange-cloud-security-cover.webp
@@ -7,7 +7,7 @@ tags: [Cloudflare, 資訊安全, 網站經營]
 draft: true
 ---
 
-先講結論：**DNS 放在 Cloudflare，不等於網站有 Cloudflare 防護。**橘雲（代理）沒開，Cloudflare 只負責報地址，訪客和攻擊流量直接連去你的主機，WAF、DDoS 防護、Bot 防護全部繞過。橘雲打開，流量才會先經過 Cloudflare 再轉去源站，防護和紀錄才開始生效。
+**DNS 放在 Cloudflare，不等於網站有 Cloudflare 防護。橘雲（代理）沒開，Cloudflare 只負責報地址，訪客和攻擊流量直接連去你的主機，WAF（網站應用程式防火牆）、DDoS 防護、Bot 防護全部繞過。橘雲打開，流量才會先經過 Cloudflare 再轉去源站，防護和紀錄才開始生效。**
 
 ![DNS 放 Cloudflare 就安全了嗎：橘雲沒開，網站其實裸奔](/images/cloudflare-orange-cloud-security-cover.webp)
 
@@ -45,12 +45,12 @@ Cloudflare 後台的 DNS 頁面裡，每筆紀錄右邊有一朵雲：
 
 | 擔心 | 橘雲能擋嗎 | 還要補什麼 |
 |---|---|---|
-| 1. DDoS 打到網站掛掉 | ✅ 免費方案就含不限量 DDoS 防護，被打不另外收費 | 攻擊當下可開 Under Attack Mode 認證頁 |
-| 2. 網站被駭、頁面被改、被塞垃圾連結 | ⚠️ WAF 託管規則擋得住已知攻擊手法的一部分 | 程式和外掛更新、備份才是根本 |
-| 3. AI 爬蟲整站搬走 | ⚠️ 看得到、擋得掉，但擋了就沒 AI 引用 | 先想清楚你要流量還是要防搬，見下文取捨 |
-| 4. 後台密碼被暴力破解 | ❌ 橘雲擋不住「用正確密碼登入」 | 強密碼、兩步驟驗證（2FA）、登入頁加 Turnstile |
-| 5. 表單被灌垃圾訊息、撞庫攻擊 | ⚠️ 速率限制可擋高頻請求，免費版 1 條規則 | 表單加 Turnstile 驗證 |
-| 6. 會員個資外洩 | ❌ 這是程式和資料庫層面的事 | 最小權限、加密、定期檢查，必要時找專業評估 |
+| 1. DDoS 打到網站掛掉 | 能：免費方案就含不限量 DDoS 防護，被打不另外收費 | 攻擊當下可開 Under Attack Mode 認證頁 |
+| 2. 網站被駭、頁面被改、被塞垃圾連結 | 部分：免費版 WAF 只擋影響大、被廣泛利用的漏洞 | 程式和外掛更新、備份才是根本 |
+| 3. AI 爬蟲整站搬走 | 部分：看得到、擋得掉，但擋了就沒 AI 引用 | 先想清楚你要流量還是要防搬，見下文取捨 |
+| 4. 後台密碼被暴力破解 | 不能：橘雲擋不住「用正確密碼登入」 | 強密碼、兩步驟驗證（2FA）、登入頁加 Turnstile |
+| 5. 表單被灌垃圾訊息、撞庫攻擊 | 部分：速率限制可擋高頻請求，免費版 1 條規則 | 表單加 Turnstile 驗證 |
+| 6. 會員個資外洩 | 不能：這是程式和資料庫層面的事 | 最小權限、加密、定期檢查，必要時找專業評估 |
 
 看懂這張表，就看懂橘雲的定位：**它擋的是「量」和「身分」——海量流量、已知機器人；它擋不住「你自己門沒鎖好」——弱密碼、沒更新的外掛、程式漏洞。**把橘雲當防火牆是對的，把它當全部的資安就是誤會。
 
@@ -59,7 +59,7 @@ Cloudflare 後台的 DNS 頁面裡，每筆紀錄右邊有一朵雲：
 橘雲本質是「反向代理」：訪客連的是 Cloudflare，Cloudflare 再去連你的主機。所有防護都建立在這個位置上——它站在流量必經之路，所以能檢查、能擋、能分流：
 
 - **DDoS 防護**：攻擊的本質是「量太大」。Cloudflare 在全球有很多節點，攻擊流量先被分散到各地節點吸收和過濾，你的主機只收到正常流量。像大樓門口有上百個管理員同時站崗，人潮再多也擠不進櫃檯。再加上 CDN 快取，靜態頁面直接由 Cloudflare 回應，源站連請求都收不到。
-- **WAF（網站應用程式防火牆）**：管理員檢查每個請求的內容。請求裡如果帶著已知攻擊的特徵——例如輸入欄位裡塞了資料庫指令（SQL Injection）、上傳欄位裡塞了程式碼——就直接擋下，不送去主機。規則由 Cloudflare 維護更新，所以新漏洞公開後，WAF 常常比網站主自己更新外掛還快先擋住。
+- **WAF（網站應用程式防火牆）**：管理員檢查每個請求的內容。請求裡如果帶著已知攻擊的特徵——例如輸入欄位裡塞了資料庫指令（SQL Injection）、上傳欄位裡塞了程式碼——就直接擋下，不送去主機。要注意方案差異：免費版只有精簡的 Free Managed Ruleset，針對影響大、被廣泛利用的漏洞；完整的 Cloudflare 託管規則和 OWASP 規則要 Pro 以上才有（[官方方案對照](https://developers.cloudflare.com/waf/managed-rules/)）。規則由 Cloudflare 維護更新，所以新漏洞公開後，WAF 常常比網站主自己更新外掛還快先擋住。
 - **Bot 防護**：分辨來的是真人瀏覽器還是程式。看請求特徵像不像已知機器人，再丟計算挑戰給它：真人瀏覽器無感通過，機器人要大量發請求就得付出大量運算成本，掃描和灌水變得不划算。
 - **速率限制**：同一個來源短時間請求太多次就擋。暴力破解密碼和表單灌水都靠「快而多」，把速度壓下來，這兩招就失效大半。
 - **藏源站 IP**：橘雲開啟後，外界查 DNS 只看到 Cloudflare 的 IP，看不到你主機的真實 IP，駭客想繞過管理員直接打櫃檯，先得知道櫃檯在哪。前提是源站 IP 沒從其他地方外洩（例如舊 DNS 紀錄、郵件標頭）。
@@ -70,7 +70,7 @@ Cloudflare 後台的 DNS 頁面裡，每筆紀錄右邊有一朵雲：
 
 ### 第一層：自動生效，不用設定
 
-橘雲一開，DDoS 防護和基礎 WAF 託管規則就自動運作，免費方案也一樣。再加上 CDN 快取，靜態頁面很多請求直接由 Cloudflare 回應，不用回源站。對形象站、部落格這種靜態或半靜態網站，這一層已經擋掉絕大多數自動化攻擊。
+橘雲一開，DDoS 防護和精簡版 WAF 託管規則就自動運作，免費方案也一樣。再加上 CDN 快取，靜態頁面很多請求直接由 Cloudflare 回應，不用回源站。對形象站、部落格這種靜態或半靜態網站，這一層已經擋掉絕大多數自動化攻擊。
 
 ### 第二層：Bot Fight Mode，一個開關
 
@@ -100,7 +100,7 @@ Cloudflare 後台的 DNS 頁面裡，每筆紀錄右邊有一朵雲：
 | Vercel Firewall＋BotID | BotID Basic 免費 | BotID Deep Analysis 每 1,000 次檢查 US$1 | 跟 Vercel 託管整合，Next.js 站最順 | 綁 Vercel，換託管就沒了 |
 | Bunny Shield | Basic 免費 | Advanced US$9.5/月（含 5,000 萬請求） | 付費 WAF 裡最便宜 | 要先用它家 CDN |
 | Sucuri | 無免費防火牆 | 防火牆 US$9.99/月起 | 被駭之後有人幫你清惡意程式 | 清毒要平台方案（年繳 US$229 起） |
-| AWS WAF＋Shield | Shield Standard 免費 | 按請求計費，Bot Control 每月 US$10 起另加請求費 | 本來就在 AWS 的團隊整合方便 | 自己組裝複雜，小站成本難估 |
+| AWS WAF＋Shield | Shield Standard 免費 | 按請求計費，一般 Bot Control 已包含；進階防護每 100 萬次請求加收 US$5 | 本來就在 AWS 的團隊整合方便 | 自己組裝複雜，小站成本難估 |
 
 一句話總結：**小站先用 Cloudflare 免費層，買別家通常是買兩種東西——被駭後的清毒服務（Sucuri），或跟現有託管綁在一起的方便（Vercel、AWS）。**Akamai、Imperva 那種企業級方案是報價制，個人站和中小企業通常用不到。
 
@@ -143,7 +143,7 @@ Cloudflare 後台的 DNS 頁面裡，每筆紀錄右邊有一朵雲：
 
 橘雲是目前小網站性價比最高的資安投資：免費、不用改程式、打開就有 DDoS 和基礎 WAF 防護。但它只是門口的管理員，擋得住外面衝進來的人，擋不住你自己沒鎖的門。先檢查你的雲是橘色還是灰色，這一步不用錢，卻是最多人漏掉的一步。
 
-想先搞懂網域和 DNS 的基礎，可以看我之前寫的[網域與 Cloudflare 設定](/blog/cloudflare-domain/)；想看這個網站完整的 SEO 與資安實測，見 [SEO／AEO 案例](/blog/seo-aeo-site-case-study/)。
+想先搞懂網域和 DNS 的基礎，可以看我之前寫的[網域與 Cloudflare 設定](/blog/cloudflare-domain-github-pages/)；想看這個網站完整的 SEO 與資安實測，見 [SEO／AEO 案例](/blog/seo-aeo-site-case-study/)。
 
 ---
 
@@ -163,7 +163,7 @@ Cloudflare 後台的 DNS 頁面裡，每筆紀錄右邊有一朵雲：
 
 **後續：先看數據，再開防護。**Bot Fight Mode 我沒有馬上開。先累積 3 天請求數據，看各國流量、爬蟲種類和占比，再決定要不要開、要不要擋誰。防護開關很多，順序對了，才不會擋到自己人。
 
-整個過程實際操作不到半小時，卡最久的反而是權限那一段。橘雲本身沒有申請或審核，開關就在 DNS 頁面裡——難的不是開，是先發現自己一直沒開。
+整個過程卡最久的反而是權限那一段。橘雲本身沒有申請或審核，開關就在 DNS 頁面裡——難的不是開，是先發現自己一直沒開。
 
 ### 後續實測：3 天數據出來了，我加了一條 WAF 規則
 
@@ -184,13 +184,13 @@ Cloudflare 後台的 DNS 頁面裡，每筆紀錄右邊有一朵雲：
 (http.request.uri.path contains "wp-admin") or (http.request.uri.path contains "wp-login.php") or (http.request.uri.path contains "/.env") or (http.request.uri.path contains "/.git/")
 ```
 
-動作選 Block。表單下方會即時預覽這條規則在過去 30 天會命中多少請求——本站顯示 180 次、占全部流量 0.6%，全是掃描，沒有誤傷正常頁面的跡象，確認後按 Deploy。
+動作選 Block。表單下方會即時預覽這條規則會命中哪些過去的請求。本站命中的全是掃描，沒有誤傷正常頁面的跡象，確認後按 Deploy。
 
-![WAF 自訂規則表單：條件運算式、命中預覽 180 次、動作 Block](/images/cloudflare-waf-step-form-1.png)
+![WAF 自訂規則表單：規則名稱 block-scanner-paths，條件為 URI Path 包含 wp-admin、wp-login.php、/.env](../../assets/blog/cloudflare-orange-cloud-security/01-waf-rule-form.png)
 
 **第三步：確認生效。**Deploy 後規則出現在 Custom rules 清單（1/5），狀態 Active。
 
-![Deploy 後的 Custom rules 清單，block-scanner-paths 已啟用](/images/cloudflare-waf-step-deployed-1.png)
+![Deploy 後的 Custom rules 清單，block-scanner-paths 已啟用](../../assets/blog/cloudflare-orange-cloud-security/02-waf-rule-active.png)
 
 **第四步：實測驗證。**規則上線後直接打這兩個路徑測試：`/wp-admin/` 和 `/.env` 都回 403（被 Cloudflare 擋下），首頁維持 200 正常。擋的是掃描路徑，不是國家、不是爬蟲身分——Googlebot、ClaudeBot 和真人讀者完全不受影響。
 

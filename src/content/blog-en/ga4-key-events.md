@@ -1,15 +1,15 @@
 ---
-title: "GA4 Events Not Marked as Key Events: 13 Inquiries Showed Up as 0"
-description: If GA4 collects events but you never mark them as key events, conversions stay at 0. What key events are, the three costs of skipping them, and the star-click steps.
+title: "13 Inquiry Clicks, 0 in GA4: Mark Your Key Events"
+description: "GA4 collects events, but unmarked ones never count as results. What key events are and how to mark them with a star."
 pubDate: 2026-12-23
-cover: /images/ga4-key-events-cover.webp
+cover: /images/ga4-key-events-cover-en.webp
 tags: [SEO, Website Management]
 draft: true
 ---
 
-**In GA4, an "event" is every action your website records, while a "key event" is one of the few actions you personally circle as valuable to your business. Install events without marking them as key events, and your reports will show zero conversions forever — as if the site never brought in a single client. That is exactly what happened on my site: when I checked on 2026-12-23, LINE-click events had accumulated 10 times and email-click events 3 times, 13 inquiry actions in total, yet key events in the report read 0.**
+**In GA4, an "event" is every action your website records, while a "key event" is one of the few actions you personally circle as valuable to your business. Install events without marking them as key events, and your reports will show zero results forever — as if the site never brought in a single client. That is exactly what happened on my site: when I checked on 2026-12-23, LINE-click events had accumulated 10 times and email-click events 3 times, 13 inquiry clicks in total, yet key events in the report read 0.**
 
-![GA4 events not marked as key events: LINE and email inquiries came in, but the report showed 0 against 13 actual messages](/images/ga4-key-events-cover.webp)
+![GA4 events not marked as key events: visitors clicked LINE and email 13 times, but the report showed 0 key events](/images/ga4-key-events-cover-en.webp)
 
 Once GA4 is installed and events start flowing in, most people assume setup is done. I wrote up the installation in "[You Already Have Search Console — Why Install GA4 Too?](/en/blog/ga4-setup/)" and set up custom events for LINE and email clicks back then. What I skipped was the final step: marking those two events as key events. Without it, the data is collected but never counted as a result.
 
@@ -28,9 +28,9 @@ In plain terms, events are the full ledger, and key events are the sales you cir
 
 ## Three Things You Lose When Key Events Are Not Marked
 
-### Reports show no conversions, so the site looks useless
+### Reports show no results, so the site looks useless
 
-The most prominent results column on the GA4 home screen and in Acquisition reports counts key events. Leave events unmarked and that column stays at 0 forever. My site actually had 13 inquiry actions in 28 days (verified 2026-12-23), but anyone reading only the report would conclude "this website does nothing" and might cut content or ad budget that was actually working.
+The most prominent results column on the GA4 home screen and in Acquisition reports counts key events. Leave events unmarked and that column stays at 0 forever. My site actually had 13 inquiry clicks in 28 days (verified 2026-12-23), but anyone reading only the report would conclude "this website does nothing" and might cut content or ad budget that was actually working.
 
 ### You cannot tell which article or source brings inquiries
 
@@ -38,7 +38,7 @@ Once marked, GA4's Landing page and Acquisition reports show how many key events
 
 ### Google Ads later cannot learn who inquires
 
-Google Ads conversion import imports exactly GA4's key events. Without them, the ad system knows someone clicked but not whether they inquired, so bidding optimization runs on clicks alone. Mark them only when you start advertising and past inquiries do not backfill — the ads start learning from zero.
+Google Ads can create conversions from GA4 key events. Without them, the ad system knows someone clicked but not whether they inquired, so bidding optimization runs on clicks alone. Mark them only when you start advertising and past inquiries do not backfill — the ads start learning from zero.
 
 ## How to Mark Them: Admin → Data Display → Events → Star
 
@@ -49,9 +49,9 @@ Marking needs no code changes, as long as the event is already collecting data i
 3. Find the event to mark (for example `contact_line` or `contact_email`) and click the star next to its name.
 4. A message confirms it is now enabled as a key event; switch to the "Key events" list to verify both are listed.
 
-![GA4 key events list with filled stars next to contact_email and contact_line](/images/ga4-key-events-screenshot.webp)
+![GA4 key events list with filled stars next to contact_email and contact_line](../../assets/blog/ga4-key-events/01-key-events-starred.png)
 
-Two caveats. First, marking only affects data from that point on — my 13 earlier inquiries will not be added retroactively, so the earlier you mark, the better. Second, standard reports can take up to 24 hours to show the new numbers, while realtime reports update within minutes. Do not assume it failed just because the report still shows 0 right after marking.
+Two caveats. First, marking only affects data from that point on — my 13 earlier inquiry clicks will not be added retroactively, so the earlier you mark, the better. Second, standard reports can take up to 24 hours to show the new numbers, while realtime reports update within minutes. Do not assume it failed just because the report still shows 0 right after marking.
 
 ## Checklist: Did Your GA4 Skip This Step?
 
@@ -67,7 +67,7 @@ If GA4 is not installed yet, or the events are not set up, start with "[You Alre
 
 ### Are GA4 key events and conversions the same thing?
 
-Yes. Google renamed GA4 "conversions" to "key events" to align terminology with Google Ads. Older tutorials that say "set up a conversion" now mean "mark as a key event."
+Not anymore. What GA4 used to call "conversions" are now "key events," used to read your site's results. "Conversion" now means an item created from a key event so Google Ads can measure campaigns and optimize bids ([Google's explanation](https://support.google.com/analytics/answer/13965727)). When an older tutorial says "set up a conversion in GA4," it means "mark as a key event."
 
 ### Will past inquiries be added to reports after marking?
 

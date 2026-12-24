@@ -1,6 +1,6 @@
 ---
 title: MCP 是什麼？讓 AI 連上你的工具和資料，一篇搞懂
-description: MCP 是 AI 連接外部工具與資料的開放標準，像插座規格統一之後，AI 從只能聊天變成能動手做事。說明 MCP server 是什麼、跟 Gmail 連接差在哪，以及在 Claude Code 串接的完整步驟。
+description: MCP 是 AI 連接外部工具與資料的開放標準，讓 AI 從只能聊天變成能動手做事。說明 MCP server 是什麼、跟 Gmail 連接差在哪，以及在 Claude Code 串接的完整步驟。
 pubDate: 2026-12-24
 cover: /images/mcp-server-guide-cover.webp
 tags: [Claude Code, AI Agent, 開發工具]
@@ -49,7 +49,7 @@ MCP server 有兩種形態。一種是跑在你自己電腦上的程式（stdio�
 
 串接步驟放在後面，先講完概念再動手。以下用官方的檔案系統 server 示範，它不需要任何帳號或金鑰，適合第一次練習。Claude Code 的 MCP 指令在一般終端機執行，不是在 `claude` 對話裡面打。
 
-第一步，在終端機加入 server。`--` 後面是啟動這個 server 的指令，最後的路徑是你允許 AI 碰的資料夾——這就是權限的圍籬，AI 碰不到圍籬外面的檔案：
+第一步，先準備一個資料夾（下面用 `~/notes`，沒有就執行 `mkdir ~/notes` 建一個，再放一兩個文字檔），然後在終端機加入 server。`--` 後面是啟動這個 server 的指令，最後的路徑是你允許 AI 碰的資料夾——這就是權限的圍籬，AI 碰不到圍籬外面的檔案：
 
 ```bash
 claude mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem ~/notes
@@ -63,9 +63,9 @@ claude mcp list
 
 清單裡看到 `filesystem` 顯示 Connected，就代表串接成功。第一次執行時 `npx` 需要下載套件，可能要等幾秒；如果第一次顯示連線失敗，先再跑一次 `claude mcp list`，不要急著除錯。
 
-![在 Claude Code 串接 filesystem MCP server 的指令與連上後工具清單示意](/images/mcp-server-guide-screenshot.webp)
+![在 Claude Code 串接 filesystem MCP server 的指令與連上後工具清單示意](../../assets/blog/mcp-server-guide/01-filesystem-connected.png)
 
-第三步，啟動 `claude`，直接用講的使喚它：「用 filesystem 工具列出 notes 資料夾裡的檔案，告訴我這個專案在做什麼。」AI 會自己呼叫 server 提供的 `list_directory`、`read_text_file` 等工具，你不用背工具名稱。
+第三步，啟動 `claude`，直接用講的使喚它：「用 filesystem 工具列出 notes 資料夾裡的檔案，告訴我每個檔案在寫什麼。」AI 會自己呼叫 server 提供的 `list_directory`、`read_text_file` 等工具，你不用背工具名稱。
 
 想連遠端服務也是一行指令，把傳輸方式換成 HTTP、給它網址，之後照畫面登入授權即可：
 
@@ -77,13 +77,13 @@ claude mcp add --transport http twinkle-hub https://hub.twinkleai.tw/mcp
 
 ## 最新進展：server 現在還能附操作手冊
 
-MCP 生態最近長大了一步：Claude Code 的「Skills from MCP servers」已經可用。以前 MCP server 只給工具，AI 要自己想怎麼組合使用；現在 server 還能附帶 skill——等於工具櫃裡同時附一本操作手冊，寫明「做這件事的標準流程是這五步」。工具和用法一起交付，學生不用每次自己拼 prompt 和檢查清單。
+MCP 生態最近長大了一步：Claude Code 的「Skills from MCP servers」已經可用。以前 MCP server 只給工具，AI 要自己想怎麼組合使用；現在 server 還能附帶 skill——等於工具櫃裡同時附一本操作手冊，寫明「做這件事的標準流程是這五步」。工具和用法一起交付，你不用每次自己拼 prompt 和檢查清單。
 
-版本門檻要留意：使用 MCP server 的 skill 需要 Claude Code v2.1.331 以上，claude.ai connectors 的 skill 需要 v2.1.347 以上（[官方 skills 文件](https://code.claude.com/docs/en/skills)）。
+版本門檻要留意：使用 MCP server 的 skill 需要 Claude Code v2.1.331 以上，claude.ai connectors 的 skill 需要 v2.1.347 以上（[官方 skills 文件](https://code.claude.com/docs/en/skills)）。個人的 Pro、Max 方案預設開啟；Team 和 Enterprise 方案目前預設關閉，要由管理者開啟，官方預告 2027-01-21 起改為預設開啟（[官方 MCP 文件](https://code.claude.com/docs/en/mcp)）。
 
 現在真正附了 skill 的 MCP connector，Anthropic 官方點名三家：Shopify 的 skill 教 Claude 從頭到尾設計、更新商家商店；HubSpot 的 skill 教 Claude 幫新客戶完成導入設定；Atlassian 的 skill 教 Claude 用公司內部的專案脈絡做分析。Carta 的股權發行 skill 則還在「即將推出」。老實說，目前能連的主要是這三家大廠加少數早期採用者，免費公開、連上就能試手感的 server 還不多。
 
-用法不用另外學：在 claude.ai 的 connectors 連上這些服務，或在 Claude Code 加上 server，之後在 Claude Code 打 `/` 或 `/skills` 就能看到 skill 清單。skill 的命名是 `server:skill`，connector 的會加前綴，例如 `claude_ai_Docs:pdf`；也可以在 `/mcp` 裡點每個 server 的 View skills，看它帶了什麼。你不用特別呼叫，Claude 判斷任務需要時會自己載入。
+用法不用另外學：在 claude.ai 的 connectors 連上這些服務，或在 Claude Code 加上 server，之後在 Claude Code 打 `/` 或 `/skills` 就能看到 skill 清單。skill 的命名是 `server:skill`，connector 的會加前綴，例如 `claude_ai_Docs:pdf`；也可以在 `/mcp` 裡點每個 server 的 View skills，看它帶了什麼。你不用背名稱，Claude 判斷任務需要時會提出載入；在手動核准模式下會先跳出詢問，你同意之後才載入。
 
 有沒有 skill，差別拿 Shopify 開店來看最清楚。沒有 skill 時，Claude 連上 Shopify 只拿到工具（查產品、改價格、建頁面），你說「幫我開一家賣咖啡豆的店」，它自己即興組合步驟，可能漏掉運費、稅務、結帳流程檢查。有 skill 時，Shopify 把開店的正確順序和檢查點寫成 skill 跟工具一起給 Claude，它照官方流程走，漏步驟的機率低很多；而且 Shopify 更新流程時 skill 跟著更新，你不用改任何東西。沒有 skill 時，流程在你腦袋裡，你要一步步下指令；有 skill 時，流程在 server 那邊，連上就會。
 
@@ -97,7 +97,7 @@ MCP 生態最近長大了一步：Claude Code 的「Skills from MCP servers」�
 
 ### MCP 是免費的嗎？
 
-MCP 協定本身免費、開源。費用來自兩端：AI 工具本身的訂閱（例如 Claude Code 需要付費方案），以及某些 MCP server 的服務費（例如資料服務的進階方案）。官方範例 server 和許多開放資料 server 是免費的，練習不用花錢。
+MCP 協定本身免費、開源。費用來自兩端：AI 工具本身的訂閱（例如 Claude Code 需要付費方案，或用 API 按量計費），以及某些 MCP server 的服務費（例如資料服務的進階方案）。官方範例 server 和許多開放資料 server 是免費的，練習不用花錢。
 
 ### 我不會寫程式，也用得到 MCP 嗎？
 
@@ -107,4 +107,4 @@ MCP 協定本身免費、開源。費用來自兩端：AI 工具本身的訂閱�
 
 API 是給程式呼叫的介面，每家格式不同，AI 要逐一適配。MCP 是專門為 AI 設計的統一介面，server 會主動告訴 AI「我有哪些工具、每個工具怎麼用」，AI 不用事先寫死整合邏輯。外掛通常綁單一平台，MCP server 則是跨平台通用。
 
-想把 AI 真正接進你的工作流程，或想學怎麼用 Claude Code 打造自己的自動化小幫手，歡迎[加 LINE 聊聊](/contact/)，課程與陪跑方式都可以先問清楚再決定。
+想把 AI 真正接進你的工作流程，或想學怎麼用 Claude Code 打造自己的自動化小幫手，歡迎[跟我聊聊](/contact/)，課程與陪跑方式都可以先問清楚再決定。
