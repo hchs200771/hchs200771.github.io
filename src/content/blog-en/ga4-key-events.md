@@ -1,48 +1,48 @@
 ---
-title: "13 Inquiry Clicks, 0 in GA4: Mark Your Key Events"
-description: "GA4 collects events, but unmarked ones never count as results. What key events are and how to mark them with a star."
+title: "GA4 Logged 13 Contact Clicks. Why 0 Key Events?"
+description: "GA4 recorded LINE and email clicks, but key events read 0. How to star the right events and confirm it worked."
 pubDate: 2026-12-23
 cover: /images/ga4-key-events-cover-en.webp
 tags: [SEO, Website Management]
 draft: false
 ---
 
-**In GA4, an "event" is every action your website records, while a "key event" is one of the few actions you personally circle as valuable to your business. Install events without marking them as key events, and your reports will show zero results forever — as if the site never brought in a single client. That is exactly what happened on my site: when I checked on 2026-12-23, LINE-click events had accumulated 10 times and email-click events 3 times, 13 inquiry clicks in total, yet key events in the report read 0.**
+**On December 23, 2026, I checked the last 28 days in GA4 for my site. It had recorded 10 clicks on my LINE link and 3 on my email link, yet key events read 0. I had set up click tracking but forgot to mark those two events as key events. All 13 clicks were still there; they just weren't counted as key events.**
 
 ![GA4 events not marked as key events: visitors clicked LINE and email 13 times, but the report showed 0 key events](/images/ga4-key-events-cover-en.webp)
 
-Once GA4 is installed and events start flowing in, most people assume setup is done. I wrote up the installation in "[You Already Have Search Console — Why Install GA4 Too?](/en/blog/ga4-setup/)" and set up custom events for LINE and email clicks back then. What I skipped was the final step: marking those two events as key events. Without it, the data is collected but never counted as a result.
+I wrote about tracking LINE and email clicks in "[You Already Have Search Console — Why Install GA4 Too?](/en/blog/ga4-setup/)" and even told readers to click the star. Then I checked my own GA4 and found I had skipped that step myself.
 
 ## Events vs. Key Events: What Is the Difference?
 
-An event is GA4's basic unit for recording visitor actions: viewing a page, scrolling, clicking a button — each is an event. A key event (formerly called a "conversion") is one you pick out of all events to mean "the visitor actually reached out," such as tapping to add you on LINE, submitting a form, or completing a purchase.
+An event is GA4's basic unit for recording visitor actions: viewing a page, scrolling, clicking a button — each is an event. A key event (formerly called a "conversion") is one you pick out of all events because it matters to your goals, such as clicking your LINE link, submitting a form, or completing a purchase.
 
 | | Event | Key event |
 | --- | --- | --- |
 | Who decides | Whatever your site sends, GA4 records | You circle them yourself |
 | How many | Dozens of types per site | Up to 30 marked in a standard property |
 | Where they show | Listed one by one under Events | Extra column in Acquisition and Landing page reports |
-| What they mean | Actions that happened | Results that matter to the business |
+| What they mean | Actions that happened | Actions you want counted separately |
 
-In plain terms, events are the full ledger, and key events are the sales you circled. No matter how complete the ledger is, without circling anything, the month-end total reads zero.
+Think of GA4 as a ledger: every event is an entry, and key events are the entries you star because you want them totaled separately. A click on your LINE link does not mean the visitor sent a message, so treat key events as a signal, not a count of inquiries or sales.
 
-## Three Things You Lose When Key Events Are Not Marked
+## What Your Reports Gain Once Events Are Marked
 
-### Reports show no results, so the site looks useless
+### The key events column starts to fill in
 
-The most prominent results column on the GA4 home screen and in Acquisition reports counts key events. Leave events unmarked and that column stays at 0 forever. My site actually had 13 inquiry clicks in 28 days (verified 2026-12-23), but anyone reading only the report would conclude "this website does nothing" and might cut content or ad budget that was actually working.
+The GA4 home screen and Traffic acquisition report both have a key events column that counts only marked events. By default, GA4 treats only events like `purchase` as key events. On a site like mine, where people get in touch through LINE and email, the column stays at 0 until you mark them yourself, and you have to dig through the event list to see the clicks.
 
-### You cannot tell which article or source brings inquiries
+### You can compare which articles and sources lead to contact clicks
 
-Once marked, GA4's Landing page and Acquisition reports show how many key events each page and each source produced. Without marking, all you have is pageviews to guess from. High pageviews do not mean clients; the articles that produce inquiries are the ones worth writing more of.
+Even without key events, the event count in the Pages and screens report shows which page a visitor was on when they clicked LINE. Once events are marked, the Landing page and Traffic acquisition reports list key events directly, so you can compare which articles and sources bring in visitors who click to contact you. Say someone arrives on an SEO article and later clicks LINE on the contact page: the landing page is the SEO article, and the click happened on the contact page.
 
-### Google Ads later cannot learn who inquires
+### You can reuse these events for Google Ads later
 
-Google Ads can create conversions from GA4 key events. Without them, the ad system knows someone clicked but not whether they inquired, so bidding optimization runs on clicks alone. Mark them only when you start advertising and past inquiries do not backfill — the ads start learning from zero.
+If you plan to measure Google Ads with GA4 data, you can create Google Ads conversions from your key events so the ad system knows which clicks led to a contact action. Google Ads can also track conversions on its own, so if you already track the same action there, check your setup to avoid counting it twice.
 
 ## How to Mark Them: Admin → Data Display → Events → Star
 
-Marking needs no code changes, as long as the event is already collecting data in GA4:
+Marking needs no code changes, but you need the Editor role on the GA4 property. For events that are already collecting data:
 
 1. In GA4, click "Admin" at the bottom left.
 2. Under "Data display," click "Events" and open the "Recent events" list.
@@ -51,56 +51,33 @@ Marking needs no code changes, as long as the event is already collecting data i
 
 ![GA4 key events list with filled stars next to contact_email and contact_line](../../assets/blog/ga4-key-events/01-key-events-starred.png)
 
-Two caveats. First, marking only affects data from that point on — my 13 earlier inquiry clicks will not be added retroactively, so the earlier you mark, the better. Second, standard reports can take up to 24 hours to show the new numbers, while realtime reports update within minutes. Do not assume it failed just because the report still shows 0 right after marking.
+If you just set up an event and it is not in the list yet, you do not have to wait. On the same page, click "Create event," enter exactly the same name your site sends (for example `contact_line`), turn on "Mark as key event," and create it. Counting starts with the first event that arrives ([Google's instructions](https://support.google.com/analytics/answer/13128484)).
 
-## Checklist: Did Your GA4 Skip This Step?
+Two caveats. First, marking only affects data from that point on. My 13 earlier clicks will not be added, and neither will clicks from earlier the same day. Second, standard reports can take up to 24 hours to show the new numbers, while realtime reports update within minutes. Do not assume it failed just because the report still shows 0 right after marking.
 
-- Under "Admin → Data display → Events," inquiry actions like LINE taps, phone taps, and form submissions each have their own event name.
-- The star next to each inquiry event is filled in, meaning it is marked as a key event.
-- The key events column in Acquisition reports is not 0 (wait 24 hours after marking before checking).
-- The key events list contains only "visitor reached out" actions — downloads and scrolls do not belong there.
-- Keep count of your own test clicks and subtract them when reading the data; do not mistake yourself for a client.
+## How to Confirm It Worked
 
-If GA4 is not installed yet, or the events are not set up, start with "[You Already Have Search Console — Why Install GA4 Too?](/en/blog/ga4-setup/)" to finish installation and LINE click tracking, then come back and mark this step.
+1. Open the "Key events" list and check that the stars next to `contact_line` and `contact_email` are filled in.
+2. Open your own site, accept analytics cookies, and click your LINE link once.
+3. Wait a few minutes, then check the realtime report for `contact_line` and a key event.
+4. Allow up to 24 hours for standard reports. If nobody has clicked since you marked the events, 0 is normal.
+
+My site is about client work and course inquiries, so I mark contact clicks. An online store might mark purchases, and a site offering an e-book might mark downloads. Subtract your own test clicks so you do not count yourself as a client.
+
+If GA4 is not installed yet, or you cannot find an event like `contact_line`, start with Step 5 of "[You Already Have Search Console — Why Install GA4 Too?](/en/blog/ga4-setup/)" `contact_line` is a name I chose, so your site may not have it. GA4's enhanced measurement may already record LINE links as `click`, but do not mark `click` itself as a key event, or other outbound links will be counted too.
 
 ## Frequently Asked Questions
 
 ### Are GA4 key events and conversions the same thing?
 
-Not anymore. What GA4 used to call "conversions" are now "key events," used to read your site's results. "Conversion" now means an item created from a key event so Google Ads can measure campaigns and optimize bids ([Google's explanation](https://support.google.com/analytics/answer/13965727)). When an older tutorial says "set up a conversion in GA4," it means "mark as a key event."
+Not anymore. What GA4 used to call "conversions" are now "key events," used to read your site's results. A "conversion" is now what you use to measure ad campaigns and optimize bids, and you can create one from a key event ([Google's explanation](https://support.google.com/analytics/answer/13965727)). When an older tutorial says "set up a conversion in GA4," it means "mark as a key event."
 
-### Will past inquiries be added to reports after marking?
+### Will past clicks be added to reports after marking?
 
-No. Marking only affects data generated after you mark. Past event counts remain visible in the Events list, but they never become key events. That is why you should mark events the day they go live.
+No. Marking only affects data generated after you mark. Past event counts remain visible in the Events report, but they never become key events. That is why you should mark events the day they go live.
 
 ### How many key events can I mark?
 
-A standard GA4 property allows up to 30 events marked as key events. In practice, mark only actions that truly represent an inquiry or a sale; marking too many buries the signal.
+A standard GA4 property allows up to 30 events marked as key events. In practice, mark only the actions you really want to track; marking too many buries the signal.
 
-## Setting Up the Events: One for LINE Clicks, One for Email
-
-Before marking, the events have to exist. GA4 only records automatic events like page views and scrolls by default; an action like "tapped Add LINE" must be sent from your own site code. My site listens to every click on the page and checks what kind of link was clicked:
-
-```js
-document.addEventListener('click', (event) => {
-  const link = event.target.closest('a[href]');
-  if (!link || !window.gtag) return;
-  // Which part of the page the link sits in: header, footer, contact…
-  const link_location = link.closest('[data-track-location]')?.dataset.trackLocation || 'page';
-
-  if (link.href.startsWith('https://lin.ee/')) {
-    gtag('event', 'contact_line', { link_location });
-  } else if (link.protocol === 'mailto:') {
-    gtag('event', 'contact_email', { link_location });
-  }
-});
-```
-
-A few setup points:
-
-- Name the event after the action, not the position: `contact_line` reads clearly in reports, while button position goes in the `link_location` parameter so you can compare header versus article-footer LINE buttons.
-- One listener covers every link on the site, so new LINE buttons are tracked automatically without extra code.
-- After an event is first sent to GA4, it can take up to 24 hours to appear under "Admin → Data display → Events → Recent events," and only then can it be marked. If a new event is missing, wait a day or check the realtime report to confirm it is being sent.
-- On WordPress you do not need code: Google Tag Manager or a GA4 plugin can send the same custom event when a specified link is clicked.
-
-Installing GA4 itself and consent mode are covered in "[You Already Have Search Console — Why Install GA4 Too?](/en/blog/ga4-setup/)"; this article covers the step after events exist.
+For the code that sends click events and the consent mode setup, see "[You Already Have Search Console — Why Install GA4 Too?](/en/blog/ga4-setup/)"

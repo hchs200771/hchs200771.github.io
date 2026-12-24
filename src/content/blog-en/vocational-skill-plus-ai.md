@@ -1,14 +1,14 @@
 ---
-title: "Will AI Replace You? Why Trade Skills Plus AI Win"
-description: "US CS graduate unemployment hit 7.0% while trade enrollment kept growing. Why hands-on skills plus AI beat either alone."
+title: "Will AI Take Your Job? The Case for Trade Skills Plus AI"
+description: "What US and Taiwan job data can and cannot tell you about AI, and which desk work skilled tradespeople can hand to it."
 pubDate: 2026-12-24
 tags: [AI Agent, Claude Code]
 draft: false
 ---
 
-**Will learning AI get you replaced? The direction I see in the data: the door is narrowing for people whose only skill is producing text and code at a desk — but people with hands-on trade skills who also use AI get the best of both worlds. AI cannot replace work that requires showing up on site, and skilled practitioners can use AI to automate the desk work around their craft: quotes, scheduling, records, marketing. Their value goes up, not down.**
+**If you fix cars, do electrical work, or survey sites, start learning AI with the admin work you repeat every day. Let AI draft the quotes, schedules, and job records, then check them yourself. The data cannot yet prove which jobs are safest from AI, but hands-on work on site is hard for AI to take over today, and the desk work around it is something AI can already help with.**
 
-US employment and enrollment data already shows the shift, and Taiwan's numbers are showing the first signal. This post lays out the official statistics and surveys from both sides, then explains why "trade skills + AI" is the combination I would bet on.
+US employment and enrollment data already shows the shift, and Taiwan's numbers are showing the first signal. This post lays out the official statistics and surveys from both sides, then explains why I like the combination of trade skills and AI.
 
 ## The US moved first: CS unemployment at 7.0%, trade enrollment up three years straight
 
@@ -18,7 +18,7 @@ CS pay, however, has not fallen. NACE's survey of the Class of 2025 puts the ave
 
 The squeeze on junior engineers is concrete. Stanford research using ADP payroll data found employment of software developers aged 22–25 down about 20% from its late-2022 peak to July 2025 ([Stanford study](https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine)). Venture firm SignalFire found new graduates made up just 7% of Big Tech hires in 2024, with hiring volume down by more than half from 2019 ([SignalFire report](https://www.signalfire.com/blog/signalfire-state-of-talent-report-2025)).
 
-Meanwhile, US trade enrollment grew three years straight. National Student Clearinghouse data shows high-vocational public two-year colleges growing 11.7% in spring 2025, their third straight year of growth ([NSC spring report](https://www.studentclearinghouse.org/nscblog/vocational-focused-public-2-years-lead-enrollment-rise/)); in fall 2025, mechanic and repair technologies enrollment at two-year colleges rose 10.4% and engineering technologies 8.3% ([NSC preliminary fall report](https://www.studentclearinghouse.org/news/preliminary-fall-report-shows-steady-undergraduate-enrollment-growth/)). Four-year undergraduate computer science enrollment, by contrast, fell 8.1% in fall 2025 ([NSC analysis](https://www.studentclearinghouse.org/nscblog/computer-science-enrollment-is-cooling/)). Trade growth is slowing too: in spring 2026, the same group of colleges grew just 2.8%.
+Meanwhile, US trade enrollment grew three years straight. National Student Clearinghouse data shows high-vocational public two-year colleges growing 11.7% in spring 2025, their third straight year of growth ([NSC spring report](https://www.studentclearinghouse.org/news/postsecondary-spring-enrollment-continues-progress-toward-pre-pandemic-highs/)); in fall 2025, mechanic and repair technologies enrollment at two-year colleges rose 10.4% and engineering technologies 8.3% ([NSC preliminary fall report](https://www.studentclearinghouse.org/news/preliminary-fall-report-shows-steady-undergraduate-enrollment-growth/)). Four-year undergraduate computer science enrollment, by contrast, fell 8.4% in spring 2026 ([NSC analysis](https://www.studentclearinghouse.org/nscblog/computer-science-enrollment-is-cooling/)). Trade growth is slowing too: in spring 2026, the same group of colleges grew just 2.8%.
 
 | US indicator | Figure | Source |
 | --- | --- | --- |
@@ -26,19 +26,19 @@ Meanwhile, US trade enrollment grew three years straight. National Student Clear
 | CS starting salary (Class of 2025) | $91,517 on average, highest major category | NACE |
 | Developers aged 22–25 | About -20%, late-2022 peak to July 2025 | Stanford / ADP |
 | Vocational two-year college enrollment | +11.7% in spring 2025 (third straight year of growth) | NSC |
-| Four-year CS enrollment (fall 2025) | -8.1% | NSC |
+| Four-year CS enrollment (spring 2026) | -8.4% | NSC |
 
-## Taiwan: the CS bachelor's halo is gone, electrical programs heat up first
+## Taiwan: tech graduates start at the average, and electrical registrations grow
 
-Taiwan's Ministry of Labor statistics on first-job salaries show information and communications technology bachelor's graduates starting at NT$36,000 a month in 2025 — the same as the average university graduate, below health care at NT$42,000 and education at NT$40,000 — while master's graduates in the field start at NT$60,000, the highest of any field three years running ([Ministry of Labor](https://www.mol.gov.tw/1607/1632/1633/90149/)). In short, the Taiwan CS bachelor's halo is gone; the master's degree still pays best.
+Taiwan's Ministry of Labor statistics on first-job salaries show information and communications technology bachelor's graduates starting at NT$36,000 a month in 2025 — the same as the average university graduate, below health care at NT$42,000 and education at NT$40,000 — while graduate-degree holders in the field start at NT$60,000, the highest of any field three years running ([Ministry of Labor](https://www.mol.gov.tw/1607/1632/1633/90149/)). The category covers several tech-related majors, so it does not isolate computer science, and it reflects only first-job pay.
 
 Taiwan software job postings are shrinking too. 104 Job Bank reports software and internet industry hiring demand falling from about 80,000 a month in late 2024 to 63,000 in 2026 ([104 report](https://blog.104.com.tw/104data-tech-industry-recruit-2026/)); 1111 Job Bank says software engineer openings have fallen three years straight, down 23% year over year, yet software engineer remains the second-hardest role for employers to fill ([1111 survey](https://www.1111.com.tw/news/jobns/168193)). My reading: companies are short on people who can own outcomes, not on entry-level execution.
 
-On enrollment, Taiwan has not flipped the way the US has. Vocational exam registrations from the 2024 to 2026 school years fell in most hands-on categories — power machinery (including auto repair) -9.5%, hospitality -9.6%, health and nursing -12.0%, mechanical -2.3% — while electrical (+4.7%), chemical engineering (+3.0%), and early childhood care (+2.7%) grew ([TVET testing center](https://www.tcte.edu.tw/index.php?mod=TVETest/majtype/Page/115majtype_4Y)). Taiwan's low birth rate is shrinking the vocational pipeline faster than the academic one, a structural factor that should not be read as "trades have no value."
+On enrollment, Taiwan has not flipped the way the US has. Vocational exam registrations from the 2024 to 2026 school years fell in most hands-on categories — power machinery (including auto repair) -9.5%, hospitality -9.6%, health and nursing -12.0%, mechanical -2.3% — while electrical (+4.7%), chemical engineering (+3.0%), and early childhood care (+2.7%) grew ([TVET testing center](https://www.tcte.edu.tw/index.php?mod=TVETest/majtype/Page/115majtype_4Y)). Taiwan's low birth rate affects registration numbers, so a decline should not be read as "trades have no value."
 
 On the academic track, CS admission cutoffs have already loosened. In the 2026 university placement round, National Taiwan University's CS cutoff fell from 240.5 to 228.5 points in one year — down 12 points with the same subjects and weightings — and the average cutoff across 39 CS programs nationwide fell 13.06 points, far more than electrical engineering (-4.65), materials (-2.63), or chemical engineering (-0.97) ([TaiSounds](https://www.taisounds.com/news/content/91/284280)). National Cheng Kung University's CS cutoff fell from 257 to 242, and National Central, National Sun Yat-sen, and National Chung Cheng each fell 19–22 points ([Economic Daily News](https://money.udn.com/money/story/124480/9823283)). NTU's registrar suggests AI may have influenced how students ranked their choices; the dean of academic affairs at National Yang Ming Chiao Tung University points to a TSMC effect that moved electrical, materials, and physics up the rankings and pushed CS down. Two caveats: this year's math and physics exams were harder, so scores dipped overall, and one year of data does not yet make a long-term trend.
 
-My judgment: the US is the leading indicator, and Taiwan will likely follow. The flip will show up first in "hands-on plus license" fields — electrical, mechanical, nursing — with electrical registrations up 4.7% and loosening CS cutoffs as the first signals, roughly 2–4 years behind the US. Families' choices lag the job market by years.
+My view: rising electrical registrations and falling CS cutoffs in Taiwan look somewhat like the US pattern, but mechanical and nursing registrations are still shrinking. The two countries also measure different things: the US figures count enrolled students, while Taiwan's count exam registrations and admission scores. It is too early to say whether Taiwan will follow the same path.
 
 ## Honestly: AI replacing juniors is not proven yet
 
@@ -48,11 +48,11 @@ The claim that companies "hire fewer juniors and spend the budget on AI tokens i
 
 ## Best of both worlds: why trade skills are a moat in the AI era
 
-AI is good at producing text, code, and images at a desk. AI is bad at listening to a strange noise in an engine bay, judging how wiring actually runs through a wall, calling decisions during a dinner rush, or surveying slope displacement in the field. Those skills require being physically present, exercising experienced judgment, and taking responsibility for the result. No model is taking that over soon.
+AI is good at producing text, code, and images at a desk. AI is bad at listening to a strange noise in an engine bay, judging how wiring actually runs through a wall, calling decisions during a dinner rush, or surveying slope displacement in the field. Those skills require being physically present, exercising experienced judgment, and taking responsibility for the result. Today's AI has a hard time taking that over.
 
 What actually hurts practitioners is rarely the craft itself — it is the desk work around it: quotes, scheduling, client records, invoicing, marketing posts, their own website. That is precisely what AI agents (AI that operates tools and executes multi-step tasks) automate best. Put the two together and you get the best of both worlds:
 
-| Trade | What AI cannot replace | What AI can automate |
+| Trade | Work that needs professional judgment | Work AI can help with |
 | --- | --- | --- |
 | Auto and machine repair | On-site diagnosis, teardown, test-drive judgment | Quote estimates, service records, booking reminders |
 | Electrical work | On-site wiring, troubleshooting, safety judgment | Material lists, daily reports, invoicing |
@@ -60,17 +60,17 @@ What actually hurts practitioners is rarely the craft itself — it is the desk 
 | Nursing and care | Care procedures, clinical judgment | Shift rosters, patient education material, record summaries |
 | Surveying and monitoring | Field measurement, instrument work, interpretation | Data rollups, report generation, client delivery portals |
 
-The point is not "learn AI to replace your trade." It is "use AI to hand off the chores around your trade," so your time goes back to the on-site work that actually pays. That is how one person serves more clients without hiring an admin team.
+The point is not "learn AI to replace your trade." It is "use AI to hand off the chores around your trade," so your time goes back to the on-site work that actually pays. Treat every AI-made quote or record as a draft: check quantities and amounts before it goes to a client, and confirm a tool is suitable before giving it client or patient data.
 
 ## Demand is forming, but the entry point is pain, not agent concepts
 
-Enrollment is a lagging indicator, shaped by credential culture and demographics. To judge whether trades owners will actually use AI, watch earlier signals: the share of small businesses planning to use AI, the share of non-tech job postings starting to require AI tools, and whether owners will pay to automate quoting and scheduling. All three point the same way: demand is forming, but it is not yet a default habit.
+Enrollment is a lagging indicator, shaped by credential culture and demographics. To judge whether trades owners will actually use AI, watch earlier signals: the share of small businesses planning to use AI, the share of non-tech job postings starting to require AI tools, and whether owners will pay to automate quoting and scheduling. From the data available so far, interest is growing, but it is not yet a common habit.
 
 Taiwan's official figure is strikingly low. The SME AI adoption survey commissioned by the Small and Medium Enterprise and Startup Administration (June–July 2025, firms with 10–199 employees, 1,207 valid responses, published in the 2025 SME White Paper) found only 7.4% had adopted or were planning to adopt AI, with the top barrier being "no clear application need" at 63.9% ([White Paper page](https://www.sme.gov.tw/article-tw-2345-13928), [MOEA sample note](https://www.moea.gov.tw/mns/Populace/news/News.aspx?kind=1&menu_id=40&news_id=124671), [CNA report](https://www.cna.com.tw/news/afe/202608180282.aspx)). Note that the survey excludes micro-firms under 10 employees — exactly where most trades owners sit — and Taiwan has no public data on owners paying to automate quoting, scheduling, or phone answering.
 
-North America is ahead. Statistics Canada's Canadian Survey on Business Conditions (CSBC) puts actual AI use in construction at 9.2% in Q2 2026, below the 19.2% all-industry rate, while planned use in the next 12 months climbed from 3.2% in Q3 2024 to 18.3% in Q3 2026 ([StatCan actual use](https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026010-eng.htm), [StatCan planned use](https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026013-eng.htm)). US bank transaction data shows the other side: only 17.7% of small businesses had ever paid an AI provider, just 8.9% in construction, with median spend around $28–30 a month ([JPMorganChase Institute](https://www.jpmorganchase.com/institute/all-topics/business-growth-and-entrepreneurship/understanding-ai-use-by-small-businesses)). Definitions and samples differ across sources, so the percentages are not directly comparable — but the direction is consistent: intent is rising faster than actual payment.
+North America is ahead. Statistics Canada's Canadian Survey on Business Conditions (CSBC) puts actual AI use in construction at 9.2% in Q2 2026, below the 19.2% all-industry rate, while planned use in the next 12 months climbed from 3.2% in Q3 2024 to 18.3% in Q3 2026 ([StatCan actual use](https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026010-eng.htm), [StatCan planned use](https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026013-eng.htm)). US bank transaction data shows the other side: only 17.7% of small businesses had ever paid an AI provider, just 8.9% in construction, with median spend around $28–30 a month ([JPMorganChase Institute](https://www.jpmorganchase.com/institute/all-topics/business-growth-and-entrepreneurship/understanding-ai-use-by-small-businesses)). Definitions and samples differ across sources, so the percentages are not directly comparable, and they cannot tell us whether intent or actual payment is growing faster.
 
-What are paying owners using it for? A Jobber survey of 1,050 US home-service owners found 52% using AI; among AI users, the most common uses were quoting (54%) and invoicing (52%); among contractors already using AI, a ServiceTitan survey found 59% using features built into existing software and only 8% using custom-built systems ([Jobber survey](https://community.getjobber.com/discussions/operations-forum/ai-for-contractors-how-home-service-pros-are-using-ai-in-2026/9398), [ServiceTitan report](https://www.servicetitan.com/press/ai-in-the-skilled-trades-report-2025)). Both are vendor surveys skewed toward people already using tools, so discount the levels — but the ranking, quoting and invoicing first, is credible because those are the jobs that hurt every day.
+What are owners who already use AI doing with it? A Jobber survey of 1,050 US home-service owners found 52% using AI; among AI users, the most common uses were quoting (54%) and invoicing (52%); among contractors already using AI, a ServiceTitan survey found 59% using features built into existing software and only 8% using custom-built systems ([Jobber survey](https://community.getjobber.com/discussions/operations-forum/ai-for-contractors-how-home-service-pros-are-using-ai-in-2026/9398), [ServiceTitan report](https://www.servicetitan.com/press/ai-in-the-skilled-trades-report-2025)). Both are vendor surveys skewed toward people already using tools, so discount the levels — but the ranking, quoting and invoicing first, is credible because those are the jobs that hurt every day.
 
 Hiring is diffusing too. Taiwan's 104 Job Bank counted 99,000 AI-related openings in November 2025, up 38% year over year, with sales roles second at +76% ([104 press release](https://corp.104.com.tw/archive/storage/news/filename_1508.pdf)). AI skills are leaving the tech sector, though nobody in Taiwan publishes the breakdown for construction or admin roles yet.
 
@@ -78,7 +78,7 @@ As for whether owners want to buy a course or buy done-for-you service: honestly
 
 ## This is exactly what I teach
 
-I work as an AI agent coach: I teach people to automate their work with AI. I have taught a Claude Code beginner class for the NCKU alumni association, with students from many industries — product managers and working professionals whose common trait was having their own domain expertise and missing only the method to plug AI into their workflow. The advanced course follows the same logic: investment tools, e-commerce, and games are all "your domain + AI that does the work."
+I work as an AI agent coach: I teach people to automate their work with AI. I have taught a Claude Code beginner class for the NCKU alumni association, with students from many industries — PMs and working professionals whose common trait was having their own domain expertise and missing only the method to plug AI into their workflow. The advanced course follows the same logic: investment tools, e-commerce, and games are all "your domain + AI that does the work."
 
 I also build websites for e-commerce and personal brands. Teaching and client work look like two businesses, but the core is the same: freeing skilled people from desk-work bottlenecks. A tradesperson who can use AI agents can handle quotes, scheduling, records, marketing, and their own website without waiting on anyone — that is the best-of-both-worlds combination in practice.
 
@@ -88,11 +88,11 @@ So if you ask whether to learn AI or learn a trade, my answer is both, with the 
 
 ### Will learning AI get me replaced?
 
-The highest risk is for people who only operate AI to produce text and code without a domain of their own, because that is where models improve fastest. Trade expertise plus AI is a steadier position: AI amplifies your output and cannot replace your on-site judgment.
+No one can promise either way. The data only shows entry-level, pure-execution openings shrinking; no study here directly compares tradespeople who use AI with everyone else. My advice is to build your own expertise first, then use AI for the chores around it, so your time goes to work that needs your judgment.
 
 ### Are trade programs worth it now?
 
-US data shows trade enrollment up three years straight while CS enrollment falls, and Taiwan electrical program registrations are already up 4.7%. Choosing a "hands-on plus license" field — electrical, mechanical, nursing — and adding AI tool skills is the direction the data supports.
+Job and enrollment data cannot tell you which program is worth it. Enrollment at trade-focused US colleges is growing; in Taiwan, electrical registrations rose while mechanical and nursing fell. If you already like hands-on work, a program with a license and practical training, plus AI tool skills, is the direction I would consider.
 
 ### I already work full-time. Is it too late to learn AI agents?
 
@@ -100,7 +100,7 @@ No, and working experience helps. An AI agent's value is automating workflows yo
 
 ### How is an AI agent different from chat AI?
 
-Chat AI only answers questions. An AI agent operates tools and executes multi-step tasks — reading your files, preparing quotes, updating your website. Think consultant versus employee: one gives advice, the other gets the work done.
+Chat AI can now read files and work with spreadsheets too. An AI agent goes further and completes several steps in a row within the access you grant. Give it your repair items and a price list, for example, and it can draft a quote and save it to a folder. You check the quantities and amounts before sending it to the client.
 
 ### Should a trades owner buy a course or hire someone to set it up?
 
