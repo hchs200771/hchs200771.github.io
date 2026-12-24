@@ -22,7 +22,7 @@ export const SITE = {
   // 作者照片（結構化資料用的固定網址）
   authorImage: '/images/max.jpg',
   // 社群分享預覽圖的預設值
-  ogImage: { src: '/images/og-default.png', width: 1200, height: 630 },
+  ogImage: { src: '/og/default.png', width: 1200, height: 630 },
   social: {
     github: 'https://github.com/hchs200771',
     facebook: 'https://www.facebook.com/max.huang.7545',
