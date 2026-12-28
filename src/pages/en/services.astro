@@ -82,6 +82,39 @@ const projects = (
 
   <section class="section">
     <div class="section-head">
+      <h2 id="fit">Is your project a good fit?</h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <h3>Good fit</h3>
+        <ul class="fit-list">
+          <li>Your store platform’s fees, commissions or workflow limits are hurting your operation</li>
+          <li>You need payments, membership, inventory or other systems connected</li>
+          <li>You want full control of your domain, source code and data</li>
+          <li>Your AI-built website is stuck and needs someone to review and take over</li>
+        </ul>
+      </div>
+      <div class="pain-card">
+        <h3>Needs a review first</h3>
+        <ul class="fit-list">
+          <li>You’re just starting out with a few products: compare the long-term cost of a store platform and a simple online store first</li>
+          <li>You want to keep your existing site, but the state of its code and hosting is unclear</li>
+          <li>Your launch date is fixed, so we need to see which features can ship in stages</li>
+          <li>You have a large amount of product, member or order data to migrate</li>
+        </ul>
+      </div>
+      <div class="pain-card">
+        <h3>Not a fit right now</h3>
+        <ul class="fit-list">
+          <li>You want guaranteed Google rankings: I can improve the technical side, but nobody can guarantee a position</li>
+          <li>You need a fixed total price before the requirements are confirmed</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
       <h2 id="cases">Case Studies</h2>
       <a href="/en/portfolio/">All projects →</a>
     </div>
@@ -140,7 +173,7 @@ const projects = (
       </details>
       <details>
         <summary>Why not just use a store platform? Why build my own?</summary>
-        <p>When you're just starting out, a platform is usually better value. Your own website becomes worth the investment when monthly fees and commissions start to bite, when you need workflows the platform can't do, or when you want full control of your data. I'll advise based on your situation — no hard sell.</p>
+        <p>Not always. A platform gets you online quickly, but monthly fees and other fixed costs keep adding up, and a simple online store of your own doesn't necessarily cost more in the long run. Your own website is the better fit if commissions matter to you, you need workflows the platform can't do, or you want full control of your data. I'll compare the total cost of both options with you before making a recommendation — no hard sell.</p>
       </details>
       <details>
         <summary>Who do I contact if something goes wrong after launch?</summary>
@@ -178,5 +211,14 @@ const projects = (
 <style>
   .case-link {
     text-decoration: underline;
+  }
+
+  .fit-list {
+    margin: 0.6rem 0 0;
+    padding-inline-start: 1.2rem;
+  }
+
+  .fit-list li + li {
+    margin-top: 0.4rem;
   }
 </style>

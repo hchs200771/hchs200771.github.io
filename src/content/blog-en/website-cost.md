@@ -2,7 +2,7 @@
 title: How Much Does a Website Cost? Why Quotes Differ by 3x and 8 Things to Ask Before Signing
 description: Website cost in Taiwan ranges from NT$10,000 to NT$500,000+. Compare 2026 web design pricing by site type, yearly fees, and contract details to check.
 pubDate: 2026-12-09
-updatedDate: 2026-12-10
+updatedDate: 2026-12-28
 cover: /images/website-cost-cover-en.webp
 tags: [Website Management, E-commerce]
 draft: false
@@ -105,9 +105,24 @@ These are the questions every company's published articles mention, and the ones
 
 With a limited budget, you can allocate it like this:
 
-- **Just starting out, still validating the business**: use a store platform or a template website first, and keep your money for products and marketing.
+- **Just starting out, still validating the business**: for a brand website, start with a template and keep your money for products and marketing. If you need to sell online, compare a store platform with a simple online store first; the next section shows how.
 - **Brand already stable**: use a semi-custom build to get a branded look, and make sure the domain and hosting are in your own name.
-- **Special workflows, platform holding you back**: only when monthly fees and commissions keep rising and the platform cannot do the workflow you need is custom development worth the investment.
+- **Special workflows, platform holding you back**: only when monthly fees and commissions keep rising and the platform cannot do the workflow you need is full custom development worth the investment.
+
+### Is a store platform always cheaper when you're starting out?
+
+Not always. It depends on which plan you use and for how long. A store platform is like renting a shop: the rent is due whether business is good or bad. Your own online store is like buying a small shop: you pay more upfront, then mainly the domain, hosting, and maintenance each year.
+
+Here is the three-year math using the published rates above:
+
+| Option | Approximate three-year cost |
+| --- | --- |
+| Store platform | NT$10,000–100,000 per year × 3 = NT$30,000–300,000 |
+| Custom e-commerce website | From NT$200,000 to build, plus yearly domain, hosting, and maintenance |
+
+On a NT$10,000-per-year plan, a platform costs only NT$30,000 over three years, which is hard to beat with your own site. On a NT$100,000-per-year plan, it reaches NT$300,000, already above the starting rate for a custom e-commerce website. If the platform also takes a commission on sales, add that too.
+
+There is also a middle option: **a simple online store** with just product pages, a cart, checkout, and order notifications, leaving out tiered membership, coupons, and complex inventory for now. Fewer features mean less development time, so don't assume it costs as much as a full-featured custom store. There is no standard rate for this kind of site; the quote depends on the number of products and your payment and shipping needs. Ask the vendor to list the three-year total for both options side by side before you decide.
 
 Government subsidies are also worth checking. Both Domino and Awakening Design mention that Taiwan's Ministry of Economic Affairs runs programs such as the Cloud Marketplace (雲市集) and digital transformation subsidies, which eligible small and mid-sized businesses can use to offset part of the cost. Eligibility and deadlines change every year, so go by the official announcements from the responsible agency.
 

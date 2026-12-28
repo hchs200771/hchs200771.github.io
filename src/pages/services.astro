@@ -78,6 +78,39 @@ const projects = (
 
   <section class="section">
     <div class="section-head">
+      <h2 id="fit">這樣的需求適合找我嗎？</h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <h3>適合</h3>
+        <ul class="fit-list">
+          <li>開店平台的月費、抽成或流程限制已經影響營運</li>
+          <li>需要金流、會員、庫存或其他系統串接</li>
+          <li>想完全掌控網域、原始碼和資料</li>
+          <li>用 AI 做的網站卡住了，需要有人檢查和接手</li>
+        </ul>
+      </div>
+      <div class="pain-card">
+        <h3>需要先評估</h3>
+        <ul class="fit-list">
+          <li>剛起步、商品不多：先比較開店平台和簡單購物車網站的長期總費用</li>
+          <li>想沿用舊網站，但還不確定程式碼和主機狀況</li>
+          <li>上線日期已經固定，要先看哪些功能能分階段做</li>
+          <li>要搬移大量商品、會員或訂單資料</li>
+        </ul>
+      </div>
+      <div class="pain-card">
+        <h3>目前不適合</h3>
+        <ul class="fit-list">
+          <li>希望保證 Google 排名：我能改善技術面，但沒有人能保證名次</li>
+          <li>需求還沒確認，就要先給固定總價</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
       <h2 id="cases">案例</h2>
       <a href="/portfolio/">全部作品 →</a>
     </div>
@@ -136,7 +169,7 @@ const projects = (
       </details>
       <details>
         <summary>用開店平台不就好了，為什麼要自己做？</summary>
-        <p>剛起步用平台通常比較划算。當你在意月費抽成、需要平台做不到的流程，或想完全掌控資料時，自己的網站才值得投資。我會依你的狀況給建議，不會硬推。</p>
+        <p>不一定。平台上線快，但月費等固定費用會一直累積；功能單純的購物車網站，長期總費用不一定比較高。如果你在意抽成、需要平台做不到的流程，或想完全掌控資料，自己的網站會更合適。我會陪你比較兩種做法的總費用，再給建議，不會硬推。</p>
       </details>
       <details>
         <summary>上線後有問題找誰？</summary>
@@ -174,5 +207,14 @@ const projects = (
 <style>
   .case-link {
     text-decoration: underline;
+  }
+
+  .fit-list {
+    margin: 0.6rem 0 0;
+    padding-inline-start: 1.2rem;
+  }
+
+  .fit-list li + li {
+    margin-top: 0.4rem;
   }
 </style>

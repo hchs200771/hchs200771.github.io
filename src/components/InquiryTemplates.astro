@@ -13,7 +13,7 @@ const templates = en
       {
         id: 'website',
         title: 'Website project',
-        text: 'Hi Max, I’m interested in a website project.\n\nBusiness / website: \nWhat I need: \nGoals or key features: \nTimeline: \n\nCould you let me know the next steps?',
+        text: 'Hi Max, I’m interested in a website project.\n\nBusiness / website: \nWhat I need: \nGoals or key features: \nTimeline: \nWebsites I like: \nBudget range (not sure yet is fine): \n\nCould you let me know the next steps?',
         button: 'Copy website inquiry',
         copied: 'Website inquiry copied.',
       },
@@ -29,7 +29,7 @@ const templates = en
       {
         id: 'website',
         title: '網站合作',
-        text: '嗨 Max，我想詢問網站合作。\n\n品牌／目前網站：\n需求或遇到的問題：\n預期目標／重要功能：\n預計時程：\n\n想請你協助評估接下來怎麼進行，謝謝。',
+        text: '嗨 Max，我想詢問網站合作。\n\n品牌／目前網站：\n需求或遇到的問題：\n預期目標／重要功能：\n預計時程：\n喜歡的參考網站：\n預算範圍（還沒概念也可以）：\n\n想請你協助評估接下來怎麼進行，謝謝。',
         button: '複製網站合作範本',
         copied: '已複製網站合作範本。',
       },
@@ -51,7 +51,7 @@ const templates = en
       <article class="inquiry-card">
         <h3>{template.title}</h3>
         <label class="sr-only" for={`inquiry-${template.id}`}>{en ? `${template.title} message template` : `${template.title}詢問範本`}</label>
-        <textarea id={`inquiry-${template.id}`} rows="9">{template.text}</textarea>
+        <textarea id={`inquiry-${template.id}`} rows="12">{template.text}</textarea>
         <button class="btn copy-button" type="button" data-copy-target={`inquiry-${template.id}`} data-copied={template.copied}>
           {template.button}
         </button>
