@@ -3,7 +3,7 @@ title: 音樂教室獎勵系統
 description: 為鋼琴老師量身打造的學生獎勵管理系統，把練琴進度變成賺金幣、換獎品的遊戲。
 tags: [接案作品, 教育, Web App]
 client: true
-order: 6
+order: 7
 ---
 
 ## 這個案子在解決什麼

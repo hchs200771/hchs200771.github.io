@@ -7,6 +7,14 @@
     "voice": "zh-TW-HsiaoChenNeural",
     "generatedAt": "2026-12-22T15:02:14.096Z"
   },
+  "daily-blueprint-habit-tracker": {
+    "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/daily-blueprint-habit-tracker.mp3",
+    "durationSec": 444,
+    "bytes": 2666592,
+    "hash": "6b02a46b316fd8536fabcd9ffae4735e1b81f75e4649ac8a975db4a759069fdb",
+    "voice": "zh-TW-HsiaoChenNeural",
+    "generatedAt": "2026-12-28T12:46:47.389Z"
+  },
   "ga4-setup": {
     "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/ga4-setup.mp3",
     "durationSec": 576,

@@ -3,7 +3,7 @@ title: Music Studio Reward System
 description: A student reward system built for a piano teacher that turns practice progress into a game of earning coins and trading them for prizes.
 tags: [Client Work, Education, Web App]
 client: true
-order: 6
+order: 7
 ---
 
 ## The problem this project solves

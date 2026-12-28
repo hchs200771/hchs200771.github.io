@@ -5,7 +5,7 @@ url: https://maxdoit.com/apple-detector/
 repo: https://github.com/hchs200771/apple-detector
 cover: ../../assets/portfolio/apple-detector.jpg
 tags: [Real Estate, Web Scraping, Automation]
-order: 4
+order: 5
 ---
 
 ## The problem this project solves
