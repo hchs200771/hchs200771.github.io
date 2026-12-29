@@ -49,6 +49,9 @@ const topics: Record<string, keyof typeof offers> = {
   'geotwin-slope-monitoring-ai': 'custom',
   'daily-blueprint-habit-tracker': 'custom',
   'ga4-setup': 'seo',
+  'ga4-key-events': 'seo',
+  'webmcp-agent-ready-website': 'seo',
+  'cloudflare-orange-cloud-security': 'rescue',
 };
 const offer = offers[topics[slug] ?? 'courses'];
 const [title, detail, label] = offer[lang];

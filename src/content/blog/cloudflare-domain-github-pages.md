@@ -92,7 +92,7 @@ SSL/TLS 模式是在設定「Cloudflare 這個中間人和 GitHub 之間要不�
 
 **SSL/TLS 模式不要選 Flexible。** Flexible 代表 Cloudflare 用沒加密的 HTTP 連到 GitHub，而 GitHub 開了強制 HTTPS 會叫它改走 HTTPS，兩邊來回推，結果就是瀏覽器顯示「重新導向次數過多」，網站打不開。
 
-GitHub Pages 本身已經有 CDN（分散在世界各地的伺服器，讓各地訪客都能就近讀取網頁），不靠 Cloudflare 代理也夠快，剛接好網域時維持灰色雲朵最單純。這個網站是等憑證核發後，才把代理改成橘色雲朵。
+GitHub Pages 本身已經有 CDN（分散在世界各地的伺服器，讓各地訪客都能就近讀取網頁），不靠 Cloudflare 代理也夠快，剛接好網域時維持灰色雲朵最單純。這個網站是等憑證核發後，才把代理改成橘色雲朵。開啟後 3 天的流量實測和防護設定，寫在〈[Cloudflare 橘雲要開嗎？](/blog/cloudflare-orange-cloud-security/)〉。
 
 ## 第三步：在 GitHub 填自訂網域，再開強制 HTTPS
 

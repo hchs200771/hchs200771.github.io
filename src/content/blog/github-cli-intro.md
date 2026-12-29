@@ -6,7 +6,7 @@ updatedDate: 2026-12-02
 tags: [GitHub, 工具, Vibe Coding, 開發工具]
 ---
 
-如果你正在用 AI 寫程式（也就是俗稱的 Vibe Coding），GitHub CLI 是你一定要認識的工具。它讓你——還有你的 AI 助手——不用離開終端機就能完成 GitHub 上的大部分操作。
+**GitHub CLI（指令是 `gh`）是 GitHub 官方的免費命令列工具，讓你和 AI 助手不用離開終端機，就能開 Pull Request、管 issue、看 CI 結果。用 Claude Code 這類工具寫程式的人，裝好 `gh` 並登入，AI 就能直接幫你操作 GitHub。**
 
 ## GitHub CLI 是什麼？
 
@@ -94,5 +94,7 @@ Git 管的是你電腦上的程式碼版本，例如 commit、分支、合併。
 ## 小結
 
 GitHub CLI 學習成本很低，但對開發流程的加速非常有感。先把 `gh auth login` 做完，接著在日常開發裡刻意用 `gh pr create` 和 `gh run watch` 取代開瀏覽器，一兩週後你就回不去了。
+
+AI 能幫你推程式碼之後，下一步是別把金鑰一起推上去，做法在〈[用 AI 做網站前，一定要知道的 5 個資安秘訣](/blog/ai-website-security-5-tips/)〉；想讓 AI 少花額度，看〈[7 個省 Token 必須知道的秘訣](/blog/save-tokens-7-tips/)〉。
 
 有問題歡迎透過[聯絡頁](/contact/)找我聊。

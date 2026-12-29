@@ -230,4 +230,6 @@ Claude Code 負責讀程式、拆步驟、說明取捨，Codex 負責實作。�
 
 [線上示範站](https://ecommerce-storefront.ecommerce-api.workers.dev/)目前還是付款功能完成前的版本，可以逛、加購物車、下單，付款功能尚未部署上去。
 
+同一套「先規劃、再實作、最後驗收」的做法，我也用在監測平台上，見〈[邊坡監測預警平台不只看燈號](/blog/geotwin-slope-monitoring-ai/)〉。
+
 想學這套做法，或想做類似系統，歡迎透過[聯絡頁](/contact/)找我聊。

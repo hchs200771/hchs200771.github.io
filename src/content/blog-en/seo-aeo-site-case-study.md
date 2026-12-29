@@ -55,7 +55,7 @@ The second round checked whether what existed was good enough, and the gaps it f
 After the first two rounds, the SEO score was already 100, but when I measured the live site with Lighthouse, the checklist post itself scored only **87 on accessibility**. There were four reasons for the lost points:
 
 1. **Insufficient text contrast**: the gray supporting text and orange links had a contrast ratio of only about 3:1, against a standard of 4.5:1. I darkened the colors and changed the primary button from white text to dark brown text, keeping the original brand orange.
-2. **Checkboxes without labels**: a screen reader would read the checklist's 43 checkboxes as nothing but "checkbox." After the build, an "item to check" label is added automatically.
+2. **Checkboxes without labels**: a screen reader would read the checklist's checkboxes as nothing but "checkbox." After the build, an "item to check" label is added automatically.
 3. **In-text links without underlines**: links distinguished from regular text by color alone cannot be told apart by readers with color vision deficiency. In-text links now have underlines.
 4. **Skipped heading levels**: the portfolio and contact pages jumped straight from H1 to H3; they now use H2.
 
@@ -88,7 +88,7 @@ The checklist came out of experience with a WordPress e-commerce site, so a few 
 
 - **Only one caching plugin enabled** and **author URL is not the login account**: this is a static site with no WordPress and no login system.
 - **Product structured data** and **Google Merchant Center**: this site does not sell products.
-- **Cloudflare AI crawler blocking settings**: this site is deployed on GitHub Pages, and its DNS runs through the Cloudflare proxy (orange cloud), so traffic passes through Cloudflare. AI crawler blocking stays off, though: this site's strategy is to let AI search cite its content, and crawler traffic is being observed before deciding whether to block anything.
+- **Cloudflare AI crawler blocking settings**: this site is deployed on GitHub Pages, and its DNS runs through the Cloudflare proxy (orange cloud), so traffic passes through Cloudflare. AI crawler blocking stays off, though: this site's strategy is to let AI search cite its content. The crawler data behind that decision is in [Should You Turn On Cloudflare’s Orange Cloud?](/en/blog/cloudflare-orange-cloud-security/)
 
 Settings that live in admin dashboards, such as Search Console and Bing Webmaster Tools, are also outside the website code, so this post only records what the site itself achieves.
 

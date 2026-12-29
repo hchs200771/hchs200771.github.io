@@ -248,7 +248,7 @@ If it contains `Disallow: /` next to an AI crawler's name, AI can't read your we
 | PerplexityBot | Perplexity | Perplexity search results |
 | Google-Extended | Google | Controls whether content can be used for Gemini; doesn't affect Google Search |
 
-If you want AI to recommend you, **at minimum don't block the search crawlers**. If your website uses Cloudflare, also check the AI crawler blocking settings in its dashboard; some are on by default.
+If you want AI to recommend you, **at minimum don't block the search crawlers**. If your website uses Cloudflare, also check the AI crawler blocking settings in its dashboard; some are on by default. [Should You Turn On Cloudflare’s Orange Cloud?](/en/blog/cloudflare-orange-cloud-security/) covers which crawlers to allow, and [What WebMCP Is](/en/blog/webmcp-agent-ready-website/) covers letting AI operate your site directly.
 
 Also, remember to put `Sitemap: your-domain/sitemap_index.xml` on the last line of robots.txt.
 

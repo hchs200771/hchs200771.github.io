@@ -230,4 +230,6 @@ Once the plan is confirmed, implement in stages, and for each stage provide the 
 
 The [live demo site](https://ecommerce-storefront.ecommerce-api.workers.dev/) is still the version from before the payment feature was finished — you can browse, add items to the cart, and place orders, but payments have not been deployed to it yet.
 
+I used the same plan, build, verify approach on a monitoring platform: [A slope monitoring platform beyond status lights](/en/blog/geotwin-slope-monitoring-ai/).
+
 If you want to learn this approach, or build a similar system, feel free to reach me through the [contact page](/en/contact/).

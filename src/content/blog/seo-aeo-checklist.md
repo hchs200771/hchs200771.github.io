@@ -248,7 +248,7 @@ robots.txt 是網站門口的告示牌，告訴各家爬蟲哪些地方可以進
 | PerplexityBot | Perplexity | Perplexity 搜尋結果 |
 | Google-Extended | Google | 控制內容能否用於 Gemini，不影響 Google 搜尋 |
 
-想被 AI 推薦，**至少不要擋「搜尋用」的爬蟲**。網站有接 Cloudflare 的話，也去看一下後台的 AI 爬蟲封鎖設定，有些是預設開啟的。
+想被 AI 推薦，**至少不要擋「搜尋用」的爬蟲**。網站有接 Cloudflare 的話，也去看一下後台的 AI 爬蟲封鎖設定，有些是預設開啟的。該放行哪些、擋哪些，可以看〈[Cloudflare 橘雲要開嗎？](/blog/cloudflare-orange-cloud-security/)〉；想更進一步讓 AI 直接操作網站，看〈[WebMCP 是什麼](/blog/webmcp-agent-ready-website/)〉。
 
 另外，robots.txt 最後一行記得寫上 `Sitemap: 你的網址/sitemap_index.xml`。
 

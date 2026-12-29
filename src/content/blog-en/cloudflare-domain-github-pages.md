@@ -92,7 +92,7 @@ The SSL/TLS mode controls whether traffic between Cloudflare (the middleman) and
 
 **Do not choose Flexible for the SSL/TLS mode.** Flexible means Cloudflare connects to GitHub over unencrypted HTTP, while GitHub, with HTTPS enforced, tells it to use HTTPS instead. The two keep bouncing the request back and forth, and the browser ends up showing "too many redirects" — the website won't open.
 
-GitHub Pages already has a CDN (servers spread around the world so visitors everywhere can load pages from somewhere nearby), so it's fast enough without the Cloudflare proxy. Staying on the grey cloud is the simplest setup when you first connect a domain. This website switched to the orange cloud only after the certificate was issued.
+GitHub Pages already has a CDN (servers spread around the world so visitors everywhere can load pages from somewhere nearby), so it's fast enough without the Cloudflare proxy. Staying on the grey cloud is the simplest setup when you first connect a domain. This website switched to the orange cloud only after the certificate was issued. For 3 days of traffic data and the protection settings I chose, see [Should You Turn On Cloudflare’s Orange Cloud?](/en/blog/cloudflare-orange-cloud-security/)
 
 ## Step 3: Enter the custom domain in GitHub, then enforce HTTPS
 

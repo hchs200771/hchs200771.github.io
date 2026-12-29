@@ -199,3 +199,5 @@ No. Cloudflare masks the personal information in WHOIS by default at no extra ch
 ### Is it worth buying from a cheap registrar first, then transferring to Cloudflare?
 
 You don't save much. Take Namecheap: a new customer pays US$6.48 for the first year with a promo code, then after 60 days transfers to Cloudflare and pays another US$11.17 (including a one-year extension), for a two-year total of US$17.65. Buying two years directly at Cloudflare costs US$22.34. You save just US$4.69 over two years, but you have to do an extra transfer and rebuild your DNS records once — see "DNS Settings Can Go Wrong in the Move" above for the risks of getting that wrong. Unless the first-year discount is really large, it's easier to just buy from the registrar you plan to use long-term.
+
+A domain is only one part of the bill. For hosting, build, and maintenance costs, see [How Much Does a Website Cost?](/en/blog/website-cost/)

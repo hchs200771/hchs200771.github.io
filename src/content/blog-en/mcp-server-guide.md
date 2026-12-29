@@ -41,7 +41,7 @@ MCP servers come in two shapes. One is a program running on your own computer (s
 
 You may already use AI connected to Gmail, Google Calendar, or Notion and wonder if this is the same thing. At the core, yes: both are AI connecting to someone else's service to read and write data. The difference is who packaged it and how you connect.
 
-Platform-packaged connections (such as authorizing Gmail inside Muse or ChatGPT) hide the technical details, but the platform decides what you can connect and how. MCP is an open standard anyone can build a server for: your company's internal system, your own database, Taiwan's government open data — package it as an MCP server and your AI can connect, without waiting for a platform to build it for you.
+Platform-packaged connections (such as authorizing Gmail inside ChatGPT or a [cloud agent like Muse](/en/blog/remote-control-vs-cloud-agent/)) hide the technical details, but the platform decides what you can connect and how. MCP is an open standard anyone can build a server for: your company's internal system, your own database, Taiwan's government open data — package it as an MCP server and your AI can connect, without waiting for a platform to build it for you.
 
 In short, platform connections are outlets someone wired for you; MCP is the outlet spec itself. Learning MCP means you decide what your AI connects to, which is the key step in putting AI into your own workflow.
 
@@ -95,7 +95,7 @@ The MCP protocol itself is free and open source. Costs come from the two ends: y
 
 ### I don't write code. Can I still use MCP?
 
-Yes. Once Claude Code and Node.js are installed, connecting is usually one copied command, and after that you direct the AI in plain words — you never need to write a server yourself. Custom needs, like connecting AI to an internal company system, are where an engineer packages that system as an MCP server.
+Yes. Once Claude Code and Node.js are installed, connecting is usually one copied command, and after that you direct the AI in plain words — you never need to write a server yourself. Custom needs, like connecting AI to an internal company system, are where an engineer packages that system as an MCP server. If you are not sure what to hand to AI, start with a task you repeat every week, such as quotes: [Will AI Take Your Job?](/en/blog/vocational-skill-plus-ai/) has an example.
 
 ### How is MCP different from plugins and APIs?
 

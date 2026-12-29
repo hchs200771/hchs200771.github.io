@@ -97,4 +97,6 @@ If you only want to see the current Git branch, I would start with the built-in 
 
 A terminal does not need a whole framework to be pleasant to use. For my old Mac, syntax highlighting, autosuggestions, and the built-in Git branch prompt are already enough for daily use. If you are also hitting startup delays, first take stock of the features you need, then decide which settings to keep.
 
+Once your terminal feels right, the GitHub CLI is worth installing next. You can open PRs and check CI without switching to a browser: [What Is the GitHub CLI?](/en/blog/github-cli-intro/)
+
 If you have questions, feel free to reach me through the [contact page](/en/contact/).

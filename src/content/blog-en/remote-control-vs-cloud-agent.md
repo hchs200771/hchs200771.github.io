@@ -51,7 +51,7 @@ The test is simple: does the task need what's on your computer?
 ### When you'd want Remote Control
 
 - **The files and project are local**: a half-finished project, unpushed files, a local database — painful to move to the cloud, so let the AI keep working in place.
-- **You need logged-in state and your local tool environment**: private packages, logged-in accounts, or MCP settings that the cloud can't see.
+- **You need logged-in state and your local tool environment**: private packages, logged-in accounts, or [MCP](/en/blog/mcp-server-guide/) settings that the cloud can't see.
 - **You've stepped away but the computer is on, and you want to continue the local session**: hand off a long task (refactors, test runs, batch edits), and when the AI needs you to tap "allow" halfway through, approve it from your phone; while commuting or waiting in line, check which files changed and whether tests passed, and reply with a fix.
 - **You don't want the whole project in the cloud**: code and keys execute on your own computer (though the conversation transcript still syncs to the vendor's servers).
 - **You already have an always-on machine**: a low-power Mac mini or NAS is on 24/7 anyway, so running an AI on it costs almost nothing extra.

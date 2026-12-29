@@ -80,4 +80,4 @@ No. Marking only affects data generated after you mark. Past event counts remain
 
 A standard GA4 property allows up to 30 events marked as key events. In practice, mark only the actions you really want to track; marking too many buries the signal.
 
-For the code that sends click events and the consent mode setup, see "[You Already Have Search Console — Why Install GA4 Too?](/en/blog/ga4-setup/)"
+Once key events start showing numbers, look at which articles bring in contacts and write more on those topics. "[Understand Search Intent First](/en/blog/search-intent/)" explains how to choose them.

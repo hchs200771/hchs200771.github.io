@@ -6,7 +6,7 @@ updatedDate: 2026-12-02
 tags: [GitHub, Tools, Vibe Coding, Developer Tools]
 ---
 
-If you're writing code with AI (what people call Vibe Coding), the GitHub CLI is a tool you need to know. It lets you — and your AI assistant — handle most GitHub tasks without leaving the terminal.
+**The GitHub CLI (`gh`) is GitHub's free, official command-line tool. It lets you and your AI assistant open Pull Requests, manage issues and check CI without leaving the terminal. If you code with a tool like Claude Code, install `gh` and sign in, and the AI can work with GitHub directly.**
 
 ## What Is the GitHub CLI?
 
@@ -94,5 +94,7 @@ Because Claude Code works in the terminal, and opening PRs or reading CI failure
 ## Summary
 
 The GitHub CLI has a very low learning curve, but the speedup it brings to your development workflow is easy to feel. Get `gh auth login` done first, then deliberately use `gh pr create` and `gh run watch` in your daily development instead of opening the browser. A week or two later, you won't want to go back.
+
+Once AI can push code for you, make sure it doesn't push your keys too: see [5 Website Security Tips to Know Before Building a Website with AI](/en/blog/ai-website-security-5-tips/). To use less of your quota, read [7 Ways to Save Tokens](/en/blog/save-tokens-7-tips/).
 
 If you have questions, feel free to reach me through the [contact page](/en/contact/).

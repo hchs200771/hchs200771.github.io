@@ -167,7 +167,7 @@ document.addEventListener('click', (event) => {
 
 `link_location` records where on the page the button sits, so later you can compare whether "the LINE button in the header" or "the LINE button at the bottom of the article" gets more taps. GA4 attaches the current page automatically, so there is no need to send it yourself.
 
-Within 24 hours of an event first reaching GA4, it appears under "Admin → Events → Recent events." Click the star next to `contact_line` and `contact_email` to mark them as key events, and from then on your reports will show directly how many contacts each source and each article brings in.
+Within 24 hours of an event first reaching GA4, it appears under "Admin → Events → Recent events." Click the star next to `contact_line` and `contact_email` to mark them as key events, and from then on your reports will show directly how many contacts each source and each article brings in. This step is easy to miss, and I missed it myself. The full steps and checks are in [GA4 Logged 13 Contact Clicks. Why 0 Key Events?](/en/blog/ga4-key-events/)
 
 ## Step 6: Confirm GA4 Is Receiving Data
 
