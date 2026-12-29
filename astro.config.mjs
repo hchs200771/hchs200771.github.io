@@ -19,6 +19,8 @@ export default defineConfig({
     '/blog/seo-aeo-second-audit/': '/blog/seo-aeo-checklist/',
     '/en/blog/seo-aeo-for-personal-site/': '/en/blog/seo-aeo-checklist/',
     '/en/blog/seo-aeo-second-audit/': '/en/blog/seo-aeo-checklist/',
+    '/blog/claude-code-token-architecture/': '/blog/save-tokens-7-tips/',
+    '/en/blog/claude-code-token-architecture/': '/en/blog/save-tokens-7-tips/',
   },
   integrations: [
     {

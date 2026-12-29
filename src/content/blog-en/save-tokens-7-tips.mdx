@@ -2,7 +2,7 @@
 title: "7 Ways to Save Tokens You Need to Know: Stop Waiting for the Five-Hour Reset"
 description: Building with Claude Code or Codex and burning through quota? Learn how to save tokens with shorter output, prompt cache, files, and subagents.
 pubDate: 2026-09-30
-updatedDate: 2026-12-02
+updatedDate: 2026-12-29
 tags: [Claude Code, Token, Vibe Coding, Developer Tools]
 ---
 
@@ -16,25 +16,33 @@ Token management is not just a prompting problem; it is a **system architecture*
 
 ## 1. Beware the "Verbosity Compound Interest"
 
-Output tokens cost roughly 5 times as much per token as input. Worse, **this turn's output becomes part of the input for every later turn**.
+Output tokens cost more than input, often around 5 times as much per token depending on the model. Worse, **this turn's output becomes part of the input for every later turn**.
 
 One extra sentence of small talk, and the next ten turns all pay for it.
 
-**What to do**: add concise-output rules to your config file — no small talk, no restating what was done, no reprinting code that did not change.
+**What to do**: add concise-output rules to a config file such as `CLAUDE.md`:
+
+```text
+Get straight to the point. No small talk.
+Do not restate what has already been done.
+When editing code, do not reprint unchanged code.
+```
+
+The goal is not to make the AI cryptic. It is to save the space for information you need to make decisions.
 
 ## 2. Use Disk as Memory, Not Context as Memory
 
 Change your workflow to this:
 
 ```text
-Plan → 寫入 task.md → /clear → 照 task.md 實作 → 驗證 → Commit → /clear
+Plan → write task.md → /clear → build from task.md → verify → commit → /clear
 ```
 
 Leave progress-keeping to Git and the filesystem, and the context can keep the highest possible signal-to-noise ratio.
 
 ## 3. What Does /compact Actually Do? How Is It Different from /clear?
 
-First, how the cache works. The API is stateless, so on every turn Claude Code sends the whole package: "system prompt + tools + the entire conversation." Anthropic compares token by token from the first one; the leading portion that is completely identical hits the cache (reads cost only 0.1x), and from the first differing token onward, everything is recomputed at full price.
+First, how the cache works. The API is stateless, so on every turn Claude Code sends the whole package: "system prompt + tools + the entire conversation." Anthropic compares token by token from the first one; the leading portion that is completely identical hits the cache (reads cost a small fraction of the full price; see point 6), and from the first differing token onward, everything is recomputed at full price.
 
 So with each new turn, the earlier content all hits the cache and only the newly added part pays full price. That is why multi-turn agent conversations are affordable at all.
 
@@ -48,7 +56,7 @@ So with each new turn, the earlier content all hits the cache and only the newly
 
 So as far as the cache is concerned, `/compact` and `/clear` cost the same: "the conversation part starts over, the prefix part stays as is." There is only one difference: compact pays one extra summarization fee in exchange for not losing the thread of the task. **Which one to choose depends on "do I still need the earlier context," not on the cache.**
 
-- Halfway through a task and the context is nearly full → use `/compact`, with an instruction, e.g. `/compact keep the conclusions about X`
+- Halfway through a task and the context is nearly full → use `/compact`, with an instruction, e.g. `/compact keep the current requirements, confirmed decisions, and unfinished items`
 - Task finished and you are starting something unrelated → use `/clear`
 - Do not keep switching models within the same session: the cache is tied to the model, and every switch means paying for the full prefix again
 
@@ -74,9 +82,9 @@ Always-on config does get a cache discount, but it eats context space, triggers 
 - Split detailed rules into Skills: only the description stays resident, and the content loads on demand
 - `.claude/rules/*.md` files need a `paths:` field so they load only when matching files are touched — I have one myself where I forgot to add it, and it loads pointlessly in every session
 
-## 6. The Cache Is a 12.5x Difference, So Ask Questions Back to Back
+## 6. The Cache Is Up to a 25x Difference, So Ask Questions Back to Back
 
-Anthropic's prompt cache charges only 0.1x on a hit, while a miss costs 1.25x to write — **a 12.5x difference**.
+On Claude Opus 5.6 and Sonnet 5.6, a prompt cache hit costs 0.05x the base input price, while a miss costs 1.25x to write: **a 25x difference**. Most older models charge 0.1x on a hit, a 12.5x difference ([Anthropic docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)). This compares cache read and write rates. It does not mean your whole bill changes by that much.
 
 The cache lives for 5 minutes by default, and each hit resets the countdown (the API also offers a 1-hour option, where writes cost 2x; which one applies depends on your tool and plan). In a continuous back-and-forth, each turn pays only for the new part; come back after the cache has expired, and that turn has to pay for the entire context all over again.
 

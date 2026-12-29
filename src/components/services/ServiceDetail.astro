@@ -20,7 +20,7 @@ const resources = {
   website: [[`/blog/seo-aeo-site-case-study/`, en ? 'How this site was built and tested' : '本站建置與 SEO 實測案例']],
   seo: [[`/blog/seo-aeo-site-case-study/`, en ? 'Technical SEO case study' : '本站技術 SEO 實測案例'], [`/blog/seo-aeo-checklist/`, en ? 'SEO and AEO checklist' : 'SEO 與 AEO 健檢表']],
   payment: [[`/portfolio/ecommerce-shop/`, en ? 'Payment validation in an e-commerce project' : '電商付款驗證實作案例'], [`/blog/cloudflare-ecommerce-security/`, en ? 'Order and payment security' : '訂單與付款安全文章']],
-  'ai-website-rescue': [[`/blog/ai-website-security-5-tips/`, en ? 'Security review for AI-built websites' : 'AI 網站資安檢查指南'], [`/blog/claude-code-token-architecture/`, en ? 'Engineering practices for AI coding' : 'AI Coding 工程實務文章']],
+  'ai-website-rescue': [[`/blog/ai-website-security-5-tips/`, en ? 'Security review for AI-built websites' : 'AI 網站資安檢查指南'], [`/blog/prompt-ecommerce-security-performance/`, en ? 'Building a secure store with AI prompts' : '用 Prompt 做出安全的電商網站']],
 } as const;
 const deepLinks = resources[service.slug].map(([url, label]) => [en ? `/en${url}` : url, label] as const);
 const breadcrumbPath = en ? `/en${path}` : path;

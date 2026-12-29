@@ -1,8 +1,8 @@
 ---
 title: 7 個省 Token 必須知道的秘訣：別再等五小時重置
-description: 用 Claude Code 或 Codex 開發，帳單爆掉、常常等五小時冷卻，還覺得 AI 越聊越笨？Token 管理不只是提示詞，更是系統架構問題。這七件事做到，就能省下可觀的 token。
+description: 用 Claude Code 或 Codex 常常等五小時重置？整理 7 個省 Token 的做法：精簡輸出、用檔案記進度、分清 /compact 和 /clear、依任務選模型、連續提問用好快取。
 pubDate: 2026-09-30
-updatedDate: 2026-12-02
+updatedDate: 2026-12-29
 tags: [Claude Code, Token, Vibe Coding, 開發工具]
 ---
 
@@ -16,11 +16,19 @@ Token 管理不只是提示詞的問題，更是**系統架構**的問題。下�
 
 ## 一、警惕「囉嗦複利」
 
-Output token 的單價大約是 input 的 5 倍。更糟的是，**這一輪的 output 會變成後面每一輪的 input**。
+Output token 比 input 貴，以常見的 5 倍價差來看（實際倍數依模型而定），多寫一段就多付 5 倍單價。更糟的是，**這一輪的 output 會變成後面每一輪的 input**。
 
 多一句寒暄，後面十輪都在為它付費。
 
-**做法**：在設定檔裡加上精簡輸出的規則——不寒暄、不重述做過的事、不重印沒改的程式碼。
+**做法**：在 `CLAUDE.md` 這類設定檔裡，加上精簡輸出的規則：
+
+```text
+回答直接說重點，不需要寒暄。
+不要重述已經做過的事情。
+修改程式時，不要重印沒有變動的程式碼。
+```
+
+目的不是讓 AI 少講到看不懂，而是把篇幅留給你需要判斷的資訊。
 
 ## 二、用磁碟當記憶體，不用 Context 當記憶體
 
@@ -34,7 +42,7 @@ Plan → 寫入 task.md → /clear → 照 task.md 實作 → 驗證 → Commit 
 
 ## 三、/compact 到底做了什麼？跟 /clear 差在哪？
 
-先講 cache 怎麼運作。API 是無狀態的，Claude Code 每一輪都會把「system prompt + tools + 全部對話」整包送出去。Anthropic 從第一個 token 開始逐一比對，前面完全相同的那段就命中快取（讀取只收 0.1 倍），從第一個不同的 token 開始，後面全部原價重算。
+先講 cache 怎麼運作。API 是無狀態的，Claude Code 每一輪都會把「system prompt + tools + 全部對話」整包送出去。Anthropic 從第一個 token 開始逐一比對，前面完全相同的那段就命中快取（讀取只收原價的一小部分，見第六點），從第一個不同的 token 開始，後面全部原價重算。
 
 所以每多一輪，前面的內容都命中，只有新增的那段付原價。這就是 Agent 多輪對話還付得起的原因。
 
@@ -48,7 +56,7 @@ Plan → 寫入 task.md → /clear → 照 task.md 實作 → 驗證 → Commit 
 
 所以對 cache 來說，`/compact` 和 `/clear` 的代價一樣，都是「對話那段重來、前綴那段照舊」。差別只有一個：compact 多付一次摘要費，換來任務脈絡不中斷。**選哪個要看「還需不需要前面的脈絡」，而不是 cache。**
 
-- 同一個任務做到一半、context 快滿了 → 用 `/compact`，並帶上指令，例如 `/compact 保留 X 的結論`
+- 同一個任務做到一半、context 快滿了 → 用 `/compact`，並帶上指令，例如 `/compact 保留目前的需求、已確認的決策，以及還沒完成的項目`
 - 任務做完、要開始不相關的事 → 用 `/clear`
 - 別在同一個 session 裡反覆切換模型：cache 綁定模型，每切一次就要重付一次完整的前綴
 
@@ -74,9 +82,9 @@ Plan → 寫入 task.md → /clear → 照 task.md 實作 → 驗證 → Commit 
 - 詳細規範拆成 Skill：只有 description 常駐，內容按需載入
 - `.claude/rules/*.md` 要加上 `paths:`，才會只在碰到對應檔案時載入——我自己就有一個忘了加，每個 session 都在白載
 
-## 六、Cache 差 12.5 倍，所以問題要連續問
+## 六、Cache 最多差 25 倍，所以問題要連續問
 
-Anthropic 的 prompt cache 命中只收 0.1 倍，沒命中重新寫入要收 1.25 倍，**差了 12.5 倍**。
+以 Claude Opus 5.6 和 Sonnet 5.6 來說，prompt cache 命中只收 input 原價的 0.05 倍，沒命中重新寫入要收 1.25 倍，**差了 25 倍**；較舊的模型命中多半收 0.1 倍，差 12.5 倍（[Anthropic 官方文件](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)）。這是快取讀寫的單價差，不代表整張帳單會差這麼多。
 
 Cache 預設只活 5 分鐘，每次命中會重新倒數（API 也有 1 小時的選項，寫入改收 2 倍，實際用哪一種要看工具與方案）。連續來回時，每輪只付新增的部分；停超過時效再回來，那一輪就得把整段 context 重付一次。
 

@@ -104,7 +104,7 @@ The comparison is based on vendor marketing pages, not hands-on use; "not mentio
 
 ## How I built it
 
-1. **Split into three phases**: the monitoring dashboard is phase one and can earn a build fee and maintenance fees on its own; 3D is the differentiator; AI is a bonus. I built a clickable phase one for my friend first, because a screen someone can click gets them to say what they really want faster than ten pages of discussion.
+1. **Split into three phases**: the monitoring dashboard is phase one, the 3D scene is phase two, and AI trend forecasting is phase three. I built a clickable phase one for my friend first, because a screen someone can click gets them to say what they really want faster than ten pages of discussion.
 2. **Research before writing the spec**: the comparison table above is the result. Three alert levels, the site-wide alarm banner, handling records and scheduled reports all came from commercial products.
 3. **Answer open questions with defaults**: for example, data sources assume automated stations reporting periodically over LoRaWAN (a low-power, long-range wireless protocol) plus manual surveys, and public layers start as labeled illustrative data. People give feedback on a finished product much faster than they fill in a questionnaire.
 4. **Claude plans, Codex and sub-agents build**: Claude Code wrote the spec and shared interfaces; Codex built multi-project support, alarms, the survey database and reports; three sub-agents built the 3D twin, the AI assistant and the data catalog. Defining shared interfaces first is like fixing where the plumbing goes before several crews work on a house at once.

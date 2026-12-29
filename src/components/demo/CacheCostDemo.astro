@@ -1,7 +1,7 @@
 ---
 /**
  * Prompt cache 成本示意：每一輪把「固定前綴 + 全部對話」整包送出，
- * 命中的部分收 0.1 倍、新寫入的部分收 1.25 倍、output 收 5 倍。
+ * 命中的部分收 0.05 倍（Opus 5.6／Sonnet 5.6 費率）、新寫入的部分收 1.25 倍、output 收 5 倍。
  * 可以切換「中途離開超過快取時效」與「每輪多一段寒暄」，看總成本怎麼變。
  * 數字是示意用的相對單位（1 = 一個 input token 的原價），不是實際帳單。
  */
@@ -19,24 +19,24 @@ const STRINGS = {
     title: '同樣 10 輪對話，成本差在哪？',
     pause: '第 6 輪前離開超過快取時效',
     chatty: '每輪多 300 token 寒暄與重述',
-    legendRead: '快取命中（0.1×）',
+    legendRead: '快取命中（0.05×）',
     legendWrite: '新寫入快取（1.25×）',
     legendOut: 'Output（5×）',
     total: '10 輪總成本：',
     caption:
-      '假設固定前綴（system prompt + tools）2 萬 token、每輪你輸入 500 token、模型回 800 token。單位是「一個 input token 的原價」，只看相對大小。',
+      '假設固定前綴（system prompt + tools）2 萬 token、每輪你輸入 500 token、模型回 800 token。單位是「一個 input token 的原價」，只看相對大小。快取費率以 Opus 5.6、Sonnet 5.6 為準。',
   },
   en: {
     kicker: 'INTERACTIVE · RELATIVE COST',
     title: 'Same 10-turn conversation — where does the cost go?',
     pause: 'Step away past the cache TTL before turn 6',
     chatty: 'Add 300 tokens of small talk and restating every turn',
-    legendRead: 'Cache hit (0.1×)',
+    legendRead: 'Cache hit (0.05×)',
     legendWrite: 'New cache write (1.25×)',
     legendOut: 'Output (5×)',
     total: 'Total cost over 10 turns:',
     caption:
-      'Assumes a fixed prefix (system prompt + tools) of 20k tokens, 500 tokens of input from you per turn, and 800 tokens of model output. Units are "the list price of one input token" — only the relative size matters.',
+      'Assumes a fixed prefix (system prompt + tools) of 20k tokens, 500 tokens of input from you per turn, and 800 tokens of model output. Units are "the list price of one input token" — only the relative size matters. Cache rates are for Opus 5.6 and Sonnet 5.6.',
   },
 } as const;
 
@@ -172,7 +172,7 @@ const t = STRINGS[lang];
   const CHATTY = 300;
   const TURNS = 10;
   const PAUSE_BEFORE = 6;
-  const PRICE = { read: 0.1, write: 1.25, out: 5 };
+  const PRICE = { read: 0.05, write: 1.25, out: 5 };
 
   interface Turn {
     read: number;
