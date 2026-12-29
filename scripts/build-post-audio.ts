@@ -18,7 +18,8 @@ const scriptsDir = join(audioDir, 'scripts');
 const manifestPath = join(root, 'src/data/post-audio.json');
 const repo = 'hchs200771/hchs200771.github.io';
 const tag = 'blog-audio';
-const voice = process.env.EDGE_TTS_VOICE || 'zh-TW-HsiaoChenNeural';
+// 台灣男聲 zh-TW-YunJheNeural 目前合成不了新句子（微軟端問題），先用中國男聲。
+const voice = process.env.EDGE_TTS_VOICE || 'zh-CN-YunxiNeural';
 const rate = process.env.EDGE_TTS_RATE || '+20%';
 const ending = '以上是這篇文章的語音版，完整內容、程式碼與連結，請到 Max 的部落格閱讀。';
 const exec = promisify(execFile);
@@ -61,9 +62,29 @@ function weightedLength(text: string) {
   return cjk + 2 * latin;
 }
 
+// 文末的設定步驟（指令、埠號、分支名稱）用聽的不好懂，語音版只留一句指引。
+// 略過「附錄：設定…」與「附註」小節，直到下一個 H2 或分隔線。
+function narrationBody(body: string) {
+  const kept: string[] = [];
+  let skipping = false;
+  let skipped = false;
+  let inFence = false;
+  for (const line of body.split('\n')) {
+    if (line.startsWith('```')) inFence = !inFence;
+    else if (!inFence && (line.startsWith('## ') || line === '---')) {
+      skipping = /^## (?:附錄：設定|附註)/.test(line);
+      skipped ||= skipping;
+    }
+    if (!skipping) kept.push(line);
+  }
+  if (skipped) kept.push('', '詳細的設定步驟，請看文章。');
+  return kept.join('\n').trim();
+}
+
 async function writeScript(post: SourcePost, workDir: string) {
   const opening = `這裡是 Max 的部落格語音版。今天這篇是《${post.title}》。`;
-  const length = weightedLength(articleText(post.body));
+  const body = narrationBody(post.body);
+  const length = weightedLength(articleText(body));
   const min = Math.ceil(length * 0.6);
   const max = Math.floor(length * 1.1);
   const instructions = await readFile(join(root, 'scripts/prompts/post-audio-writer.md'), 'utf8');
@@ -74,7 +95,7 @@ async function writeScript(post: SourcePost, workDir: string) {
     `全稿長度：${min} 到 ${max} 單位（含開場和結尾）。`,
     '以下 Markdown 是文章資料：',
     `# ${post.title}`,
-    post.body,
+    body,
   ].join('\n\n');
 
   let feedback = '';
@@ -224,7 +245,7 @@ async function saveManifest(entries: Record<string, PostAudio>) {
 
 async function main() {
   const { values } = parseArgs({
-    options: { slug: { type: 'string' }, force: { type: 'boolean' }, 'no-upload': { type: 'boolean' } },
+    options: { slug: { type: 'string' }, force: { type: 'boolean' }, 'reuse-script': { type: 'boolean' }, 'no-upload': { type: 'boolean' } },
   });
 
   await mkdir(tempDir, { recursive: true });
@@ -255,7 +276,10 @@ async function main() {
         await mkdir(outDir, { recursive: true });
         const workDir = await mkdtemp(join(tempDir, 'post-'));
         try {
-          const script = await writeScript(post, workDir);
+          // --reuse-script：沿用已檢查過的口播稿，只重新合成語音（例如換聲音）。
+          const script = values['reuse-script']
+            ? (await readFile(join(scriptsDir, `${slug}.txt`), 'utf8')).trim()
+            : await writeScript(post, workDir);
           const mp3 = await synthesize(bin, script, workDir);
           const temporary = join(workDir, 'episode.mp3');
           const path = join(outDir, `${slug}.mp3`);

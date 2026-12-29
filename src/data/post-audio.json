@@ -41,11 +41,11 @@
   },
   "remote-control-vs-cloud-agent": {
     "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/remote-control-vs-cloud-agent.mp3",
-    "durationSec": 1412,
-    "bytes": 8471520,
+    "durationSec": 1017,
+    "bytes": 6103584,
     "hash": "1a2143e6373fe339d04060ef8b67b7c385fb0906c827627f0c647867779188ba",
-    "voice": "zh-TW-HsiaoChenNeural",
-    "generatedAt": "2026-12-29T15:19:36.278Z"
+    "voice": "zh-CN-YunxiNeural",
+    "generatedAt": "2026-12-29T15:43:04.899Z"
   },
   "search-intent": {
     "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/search-intent.mp3",
