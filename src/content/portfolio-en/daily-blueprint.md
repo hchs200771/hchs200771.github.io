@@ -1,7 +1,7 @@
 ---
 title: Daily Blueprint | A daily check-in tool for building habits
 description: Break a big goal into one step for today, then build the habit with daily check-ins, 30-day challenges and regular reviews. Missing a day doesn't end it.
-url: https://daily-blueprint.ecommerce-api.workers.dev/
+url: https://habit.maxdoit.com/
 cover: ../../assets/portfolio/daily-blueprint.jpg
 tags: [Habit Building, Goal Tracking, Web App]
 order: 4
@@ -68,6 +68,6 @@ Reminders fit into the calendar you already use: subscribe once, and your daily 
 
 Small steps, daily reports and regular reviews also suit course assignments, coaching programs, study groups and team habit challenges. If you're guiding a group toward a goal, the tool can be adapted to the way you run it.
 
-Daily Blueprint is free and open to everyone: [open the site](https://daily-blueprint.ecommerce-api.workers.dev/) and write down your first step. The interface is in Traditional Chinese, and the screenshots use sample data.
+Daily Blueprint is free and open to everyone: [open the site](https://habit.maxdoit.com/) and write down your first step. The interface is in Traditional Chinese, and the screenshots use sample data.
 
 For a full walkthrough of each feature, read [Missed a Day? A Habit Tracker That Helps You Come Back](/en/blog/daily-blueprint-habit-tracker/).

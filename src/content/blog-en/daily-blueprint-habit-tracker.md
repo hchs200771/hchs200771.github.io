@@ -8,7 +8,7 @@ tags: [Vibe Coding, Tools]
 
 **Habits often fail not from a lack of effort, but because one missed day turns into never coming back. I built Daily Blueprint around three ideas: take one step today, make it easy to return, and keep every bit of progress visible.**
 
-You can [sign up for free](https://daily-blueprint.ecommerce-api.workers.dev/) and use it on a phone or computer. The interface is in Traditional Chinese. This walkthrough follows one example, "run my first 10K in three months." The user and records in the screenshots are sample data.
+You can [sign up for free](https://habit.maxdoit.com/) and use it on a phone or computer. The interface is in Traditional Chinese. This walkthrough follows one example, "run my first 10K in three months." The user and records in the screenshots are sample data.
 
 ## Why one missed check-in becomes the last
 
@@ -119,4 +119,4 @@ You can reset it yourself with your recovery code. The app shows the code once w
 
 Other users can't. Each account can read and edit only its own records, and you can delete your account in settings.
 
-**A habit isn't something you never break. It's something you come back to.** [Write down your first step](https://daily-blueprint.ecommerce-api.workers.dev/) today, and make it small enough to feel almost too easy.
+**A habit isn't something you never break. It's something you come back to.** [Write down your first step](https://habit.maxdoit.com/) today, and make it small enough to feel almost too easy.

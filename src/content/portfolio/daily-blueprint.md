@@ -1,7 +1,7 @@
 ---
 title: 逐夢踏實｜每日打卡養成習慣的目標執行工具
 description: 把大目標拆成今天的一步，用每日打卡、30 天挑戰與定期回顧養成習慣。中斷一天也接得回來，累積的進步都看得見。
-url: https://daily-blueprint.ecommerce-api.workers.dev/
+url: https://habit.maxdoit.com/
 cover: ../../assets/portfolio/daily-blueprint.jpg
 tags: [習慣養成, 目標管理, Web App]
 order: 4
@@ -68,6 +68,6 @@ order: 4
 
 「拆成小步驟、每天回報、定期回顧」的流程，也適合課程作業追蹤、教練陪跑、讀書會或團隊的習慣挑戰。你如果正在帶一群人完成目標，可以依照你的進行方式調整成專屬工具。
 
-逐夢踏實開放免費註冊，[打開網站](https://daily-blueprint.ecommerce-api.workers.dev/)就能寫下你的第一步。頁面截圖使用示範資料。
+逐夢踏實開放免費註冊，[打開網站](https://habit.maxdoit.com/)就能寫下你的第一步。頁面截圖使用示範資料。
 
 想看每個功能怎麼用，讀[打卡斷一天就放棄？我做了一個接得回來的習慣養成工具](/blog/daily-blueprint-habit-tracker/)。
