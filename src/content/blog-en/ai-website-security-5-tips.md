@@ -347,4 +347,6 @@ AI can speed up how fast you build a website; security decides how far it can go
 
 In my AI teaching and AI Agent client work, I also include keys, data permissions, and post-launch maintenance in the checks. If you're not sure how to read your review results, or you'd like someone to check your project before launch, feel free to reach me through the [contact page](/en/contact/).
 
+To see how to write these requirements into your prompts from day one, read [How I Used Prompts to Build an E-Commerce Website That Balances Security and Performance](/en/blog/prompt-ecommerce-security-performance/).
+
 How many of these five checks has your website passed so far?

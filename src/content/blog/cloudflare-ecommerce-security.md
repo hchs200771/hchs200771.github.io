@@ -176,3 +176,5 @@ Cookie 本身的設定也都鎖上了：
 7. **權限檢查放在伺服器**，畫面上的隱藏按鈕只是體驗
 
 示範網站在[這裡](https://ecommerce-storefront.ecommerce-api.workers.dev/)，可以實際逛逛、加入購物車、下單（目前還不能付款，30 分鐘後訂單會自動取消）。想做類似的系統，歡迎透過[聯絡頁](/contact/)找我聊。
+
+想知道這套設計是怎麼對 AI 下指令做出來的，看〈[我怎麼用 Prompt 做出一個兼顧資安與效能的電商網站](/blog/prompt-ecommerce-security-performance/)〉。

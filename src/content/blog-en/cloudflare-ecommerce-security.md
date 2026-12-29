@@ -176,3 +176,5 @@ An honest list of what remains unfinished — all of it is planned:
 7. **Put permission checks on the server**; hidden buttons in the UI are only about experience
 
 The demo site is [here](https://ecommerce-storefront.ecommerce-api.workers.dev/) — feel free to browse, add items to the cart, and place an order (payment is not available yet, and orders auto-cancel after 30 minutes). If you would like a similar system, get in touch via the [contact page](/en/contact/).
+
+For the prompts behind this design, see [How I Used Prompts to Build an E-Commerce Website That Balances Security and Performance](/en/blog/prompt-ecommerce-security-performance/).
