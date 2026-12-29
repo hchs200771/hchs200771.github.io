@@ -1425,6 +1425,13 @@ a.btn[href*='line.me']:hover {
   scroll-margin-top: 5rem;
 }
 
+/* 手機導覽列會換行，點目錄跳轉時標題要再往下留空間 */
+@media (max-width: 640px) {
+  .prose h2[id] {
+    scroll-margin-top: 11rem;
+  }
+}
+
 /* 語言切換器 */
 .nav-links .lang-switch {
   border: 1px solid var(--border-strong);
