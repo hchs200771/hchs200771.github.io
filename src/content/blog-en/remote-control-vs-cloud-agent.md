@@ -1,52 +1,61 @@
 ---
-title: "Why Use a Cloud AI Agent When You Can Remote-Control the AI on Your Computer?"
-description: "Claude Code Remote Control, Codex remote, Tailscale, and cloud agents like Muse compared: does the AI use your computer or a cloud machine, and must yours stay on?"
+title: "Muse vs. Remote Control: What Runs With Your PC Off?"
+description: "Muse keeps running with your computer off. Phone remote control for Claude Code or Codex needs it on. Choose by task."
 pubDate: 2026-12-13
-updatedDate: 2026-12-14
+updatedDate: 2026-12-15
 tags: [Claude Code, AI Agent, Developer Tools, Vibe Coding]
 ---
 
-**Remote Control and Codex's phone remote let you "remote-control your own computer" from your phone. Cloud agents like Muse "rent a computer that never shuts down" to work for you. Neither replaces the other. The difference is which computer the AI works on, and whether you're fine leaving yours on.**
+**With your computer off, Muse can still organize the booking emails you've authorized it to read. To continue a local Claude Code or Codex session from your phone, you need to leave the computer running that session on.**
 
-I occasionally use Claude Code's Remote Control and Codex's phone remote, and I find them handy — but when I'm out, I mostly use Muse. Someone once asked me: "If your phone can already connect back to your own computer, why would you need an AI agent like Meta's Muse?" It's a good question, because it gets at the core difference between these tools.
+When I'm away from my desk, most tasks go to Muse. I only pick up a session with Remote Control or Codex remote when my computer happens to be on and the task needs my local setup. Someone once asked me: "If your phone can already connect back to your own computer, why do you need an AI agent like Meta's Muse?" It's a fair question, and it gets at the real difference: the two handle different jobs.
 
-There are roughly three ways to control an AI agent, and getting their roles straight makes the rest easy:
+When I’m out, I ask two questions. Where is the AI doing the work? How will I connect to it?
 
-- **Remote Control (remote-controlling a local session)**: the AI runs on your own computer and you pick up that session from your phone. Claude Code Remote Control and Codex's phone remote are this kind.
-- **Cloud agents (like Muse)**: the AI runs on the vendor's cloud computer, so your computer can be off.
-- **Tailscale (a private network)**: connect your devices into one private network, then connect in yourself. Tailscale isn't an AI feature itself; its advantages get a section below, without setup steps.
+Muse runs in the cloud. Remote Control lets me pick up a local Claude Code session from my phone. Tailscale connects devices on a private network, so I can pair it with SSH to run Claude Code on my home computer. Remote Control works without Tailscale.
 
-This article starts with the verdict and the trade-offs: when you'd want Remote Control, and when you need Muse. Read on for how they work and their limits; setup steps are in an appendix at the end, so you can skip them if you don't need them.
+## What Muse Can Do With Your Computer Off
 
+A cloud agent means the AI runs on the vendor's cloud virtual machine, and you give instructions from your phone or a browser. [Muse](https://about.fb.com/newsroom/introducing-muse-personal-ai-agent/), launched by Meta in September 2026, is one of these: everyone gets a dedicated cloud VM, and Muse keeps working on long tasks after you close the app, checking back with you before sending an email or making a payment.
 
-## The verdict first: ask "what does the AI need from my computer?"
+Cloud agents have clear benefits and costs:
 
-Back to my friend's question: "Why use Muse when Remote Control can just connect back to your own computer?" My answer is that Remote Control and Muse handle different jobs.
+- **Benefits**: your computer can shut down, you can run several tasks in parallel, and closing a laptop lid doesn't break anything.
+- **Costs**: no access to what's on your computer. Your local database, logged-in browser, configured dev environment, and unpushed files are invisible to the cloud unless you set them up or grant access separately.
 
-- Writing code, changing your own projects, needing your local environment → Remote Control or Codex remote.
-- Wanting many tools and willing to do your own setup → Tailscale + SSH.
-- Computer often off, tasks unrelated to your machine, parallel work → a cloud agent.
+### Away From My Desk, the New Blog Post Goes Live
 
-Most of the time I use Muse. I don't want to leave my computer on: having it plugged in all the time while I'm away from home still makes me uneasy, and the electricity adds up to a real cost month after month. So when I'm out, work basically goes to the cloud. Only when the computer happens to be on and the task needs my local environment do I occasionally pick it up with Remote Control or Codex remote.
+The best part of using Muse is that I can just say an idea out loud. When I'm away from my desk and think of a blog topic, I describe the direction I want to take into my phone. Muse gathers the material, writes the post, and publishes it to my blog. Once it's done, I open the site on my phone and the new post is already there, without waiting to get home and turn on my computer.
 
-## Pros and cons: the four approaches in one table
+Changing the project works the same way. Muse has its own cloud VM. As long as I've given it access to the project and set up deploy permissions in advance, and the change doesn't need any files that exist only on my computer, I can tell it what to change, and it finishes the edit and deploys it in the cloud. Then I refresh the page on my phone and see the result right away.
 
-An analogy first: Remote Control is like leaving your home computer on and using your phone as the remote. A cloud agent is like hiring an assistant who lives in a data center — they keep working even when your computer is off.
+### Signing in to Muse with a secondary account: is my main inbox safe?
+
+**It depends on which inbox you connect to Muse.** Even if you sign in to Muse with a secondary account, if you later connect your main inbox, Muse can still read that inbox's mail within the permissions you grant.
+
+Say you only want Muse to sort booking confirmation emails. You can either create a separate inbox or use an existing secondary one, connect only that inbox, and forward the few emails you need. Before forwarding, delete any unnecessary personal details, because Muse can still see the forwarded content.
+
+Per [Meta's announcement](https://about.fb.com/newsroom/introducing-muse-personal-ai-agent/), you can let Muse only read email, or authorize it to send on your behalf. To sort booking dates and hotel addresses, read-only access is enough.
+
+## Muse, Claude Code, and Codex in One Table: Which Ones Need Your Computer On
+
+Claude Code and Codex also offer cloud execution, but this comparison covers what I actually use day to day: controlling my local machine from my phone versus Muse.
 
 | Approach | Where the AI runs | Must your computer stay on? | Best for |
 | --- | --- | --- | --- |
+| Muse (cloud agent) | The vendor's cloud VM | No | People whose computer is often off, who run many tasks in parallel, or who aren't engineers |
 | Claude Code Remote Control | Your own computer | Yes, and the `claude` process must keep running | Developers already using Claude Code |
 | Codex remote (ChatGPT app) | Your own computer, or a host you reach over SSH | Yes — it disconnects if the computer sleeps or the app closes | Developers already using the Codex app |
-| Tailscale + SSH | Your own computer | Yes | People who want any tool and don't mind setup |
-| Cloud agents | The vendor's cloud VM | No | People whose computer is often off, who run many tasks in parallel, or who aren't engineers |
+## How to Choose: Does the Task Need Something on Your Computer?
 
-Cloud agents include Muse, Claude Code on the web and cloud scheduled tasks, Codex cloud, and Google Antigravity Remote Agents.
+Ask one question first: does the task need something on your computer? If not, hand it to the cloud. If so, consider a local approach. I don't want my computer running all the time, which is why I mostly use Muse. When I'm away from home, a computer left plugged in still makes me uneasy, and the electricity adds up month after month.
 
-In one line: remote-controlling your own computer (Remote Control, Codex remote, Tailscale) wins on using your local environment without putting files in the cloud, at the cost of keeping your computer on; cloud agents win on letting your computer shut down and running tasks in parallel, at the cost of no access to what's on your machine.
+### When you need a cloud agent like Muse
 
-## When you'd want Remote Control, and when you need Muse
-
-The test is simple: does the task need what's on your computer?
+- **It must run with your computer off**: if you have one laptop you carry around and close to sleep, no remote can reach a shut-down machine; a cloud agent doesn't care.
+- **Handing off things unrelated to your machine, from anywhere**: email, organizing information, looking things up — everyday and work errands that don't need your local files, assigned the moment you think of them.
+- **Scheduling and monitoring**: periodic checks, watching something over a long stretch, or running several tasks in parallel, without keeping a home computer on for it.
+- **You don't want to think about whether the computer is on**: no worrying about outages, network drops, or battery — that's the cloud's biggest relief.
 
 ### When you'd want Remote Control
 
@@ -56,20 +65,13 @@ The test is simple: does the task need what's on your computer?
 - **You don't want the whole project in the cloud**: code and keys execute on your own computer (though the conversation transcript still syncs to the vendor's servers).
 - **You already have an always-on machine**: a low-power Mac mini or NAS is on 24/7 anyway, so running an AI on it costs almost nothing extra.
 
-### When you need a cloud agent like Muse
-
-- **It must run with your computer off**: if you have one laptop you carry around and close to sleep, no remote can reach a shut-down machine; a cloud agent doesn't care.
-- **Handing off things unrelated to your machine, from anywhere**: email, organizing information, looking things up — everyday and work errands that don't need your local files, assigned the moment you think of them.
-- **Scheduling and monitoring**: periodic checks, watching something over a long stretch, or running several tasks in parallel, without keeping a home computer on for it.
-- **You don't want to think about whether the computer is on**: no worrying about outages, network drops, or battery — that's the cloud's biggest relief.
-
-Tailscale is the third path: for people who want any tool and don't mind setup, connect your devices into a private network and connect in yourself. Your computer still has to be on; its advantages are covered in the Tailscale section below.
-
-## Claude Code Remote Control: your phone is a window into your own computer
+## Claude Code Remote Control: Your Phone Is the Remote for Claude Code
 
 Claude Code Remote Control lets you pick up a Claude Code session running on your computer from the Claude mobile app or a browser. Run `claude remote-control` in the terminal (or type `/rc` inside a session), and a URL and QR code appear. Scan it with your phone and you're connected.
 
-The [official docs](https://code.claude.com/docs/en/remote-control) are clear: code execution and file access stay on your machine, and the web and mobile interfaces are just "a window into that local session," so your computer has to stay on and the `claude` process has to keep running. If your laptop sleeps or the network drops, it reconnects automatically when the machine comes back online.
+Remote Control works like a TV and its remote: the TV has to be plugged in and switched on for the remote to do anything. Unplug it, and pressing buttons won't help. From your phone you can send Claude Code instructions, check progress, and approve the actions it wants to run. It doesn't let you control your whole desktop.
+
+The [official docs](https://code.claude.com/docs/en/remote-control) are clear that code execution and file access stay on your machine, so your computer has to stay on and the `claude` process has to keep running. If your laptop sleeps or the network drops, it reconnects automatically when the machine comes back online.
 
 The security design of Remote Control: your machine only makes outbound HTTPS requests to Anthropic's servers and never opens inbound ports. In plain terms, outsiders have no door to knock on — your computer goes out and fetches its messages.
 
@@ -113,43 +115,33 @@ Once Codex remote is connected, your phone shows the terminal output, screenshot
 
 Phone screens are small, so before approving, check three things: which computer, which project, and the full command. For irreversible actions like mass deletions, deployments, or permission changes, it's better to confirm back at the computer.
 
-Codex adds an SSH mode: the desktop app can connect to another host and let Codex read files and run commands there. OpenAI advises against exposing the service directly on a public network and recommends a VPN or private networking tool for access from outside. That's where Tailscale comes in.
+Codex adds an SSH mode: the desktop app can connect to another host and let Codex read files and run commands there. OpenAI advises against exposing the service directly on a public network and recommends a VPN or private networking tool for access from outside. Tailscale fills that gap.
 
-## Tailscale: not an AI feature, but a private network for your devices
+## Muse Changed the Site. How Do You Check It on Your Phone With Tailscale First?
 
-Tailscale is a VPN tool that connects your computer, phone, NAS, and home machines into one private network. Think of Tailscale as a private hallway only your household has keys to — people outside can't even see which rooms are inside.
+Before, I always ran web changes and new features through localhost on my computer and only pushed once they passed. With Muse making the changes, that habit stays the same: before they go live, I still want to tap through them on my phone. For example, if Muse adds an "Enroll in Course" button to the homepage, I want to check whether a menu covers it when I scroll on my phone.
 
-Its advantage is in the "connecting back" itself:
+Suppose Muse runs the preview inside its cloud VM, at `localhost:4321` on that VM. (This is a hypothetical example, not Muse's default.) That `localhost` exists only inside the VM. On my phone, `localhost` means the phone itself, and my computer can't reach the VM's `localhost` either.
 
-- **No port forwarding, no static IP**: traditionally, reaching home from outside means opening ports on your router and dealing with a changing home IP. With Tailscale installed and signed in on both ends, devices find each other.
-- **Nothing exposed to the public internet**: your machines don't have to offer services for the whole world to scan; only devices in your private network can reach them.
-- **Outside feels like the same LAN**: connect back to a home or office machine to run an agent, log in over SSH, or view a locally hosted service, as if you were on the network next to that machine.
+[Tailscale's write-up on Meta's Muse integration](https://tailscale.com/blog/meta-muse-ai-agent-tailscale) says the official built-in integration only lets Muse connect outbound, so my phone can't connect directly into the Muse VM.
 
-In the AI era, Tailscale's real value goes one layer further: it forms a private LAN that turns your agents into a team. If you use Muse, Claude Code, and Codex at the same time and they share one private network, they can call, delegate to, and hand off to each other instead of each being trapped in its own tool. The most practical benefit is spreading quota across tools: when Claude Code runs out, switch to Codex and keep going; let one agent be the brain that plans and another be the hands that execute; send heavy work back to your local machine and leave long-running monitoring to the cloud. Once your tools can find each other, a single tool's quota and capability ceiling stops being your ceiling.
+One approach: I can authorize Muse to SSH into another preview host that's already powered on, either a VPS I rent or the Mac at home. Muse runs the preview there, and [Tailscale Serve](https://tailscale.com/kb/1312/serve) gives me a private address that only approved devices can open. Port 4321 stays bound to the host itself and isn't exposed publicly; the phone connects to that private address.
 
-That's why I call assembling your own agent team a hero skill for developers in the AI era: the point isn't mastering one tool, it's getting multiple agents to divide the work on one private network. Tailscale is the net that makes the team possible.
+Suppose I'm out and tell Muse by phone: "Add an 'Enroll in Course' button to the homepage. Don't deploy yet, and send me a private link." Muse makes the change on the preview host, starts the preview, and sends back a private HTTPS address that only my tailnet devices can open. I open it on my phone, scroll down, and find that a menu covers the button, so I reply: "Move the button up, and leave more space underneath." Once Muse updates it, I refresh, confirm it looks right, and only then authorize it to go live. That's the point of Tailscale here: I can tap the real button on a real phone before deploying, while visitors still see the old version.
 
-How it differs from the other two: Tailscale is the network layer and isn't tied to one tool — Claude Code, Codex CLI, Gemini CLI, even your own self-hosted sites all use the same path. Remote Control serves a single tool's session, but it's one QR code scan with a formatted conversation UI on your phone. Versus cloud agents, what you reach through Tailscale still lives on your own machines under your control; the cost is that the computer still has to be on and you do the setup yourself (install, sign in, configure SSH — no step-by-step here).
+The preview host can be a VPS you rent, so your home Mac can be off. If you use your home Mac as the preview host, it has to stay awake.
 
-Before the official Remote Control existed, many developers coded from their phones like this: Claude Code runs on the home computer, Tailscale handles the connection, the phone runs an SSH app (Termius is common on iOS, Termux on Android), and `tmux` keeps the session alive after a disconnect. `SSH` is a way to log in to another computer remotely with text commands; `tmux` keeps a terminal window alive after you leave. Typing terminal commands on a small phone screen is a worse experience than Remote Control's app UI — that's the trade-off.
+### A DIY Agent Setup: One Button, Two Machines
+
+Suppose the same "Enroll in Course" button needs a change, and I build a small agent setup myself to handle it. Claude Code reads the code on one machine, works out the fix, and names a branch. It passes the plan and branch name to Codex on another machine through a task interface I've configured and authorized. Codex makes the change on that branch, runs the tests, and sends the results back through the same interface for Claude Code to review.
+
+Each side bills to its own account or deducts from its own quota. On the same task, both Claude Code and Codex quotas can be put to use, but tokens never pass between them, and neither side hands over its keys. Tailscale only handles the network path: it doesn't merge quotas or hand off tasks. The task interface is yours to design. Decide in advance who can submit tasks, who can pick them up, which files can be read or written, and which commands can run.
+
+### Comparison: Tailscale, Remote Control, and Cloud Agents
+
+Tailscale is the network layer and isn't tied to one tool. Claude Code, Codex CLI, Gemini CLI, and your own self-hosted sites can all use the same path. Remote Control serves a single tool's session, but one QR code scan is enough and the phone shows a formatted conversation UI. Compared with cloud agents, what you reach through Tailscale still lives on your own machines under your control. The cost is that the computer has to stay on, and you do the setup yourself (steps in the note at the end).
 
 There are also third-party phone apps like Happy Coder. They also connect back to Claude Code on your computer, so the computer still has to be on.
-
-## Cloud agents: the AI works on someone else's computer, so yours can shut down
-
-A cloud agent means the AI runs on the vendor's cloud virtual machine, and you just give instructions from your phone or a browser. [Muse](https://about.fb.com/newsroom/introducing-muse-personal-ai-agent/), launched by Meta in September 2026, is one of these: everyone gets a dedicated cloud VM, and Muse keeps working on long tasks after you close the app, checking back with you before sending an email or making a payment.
-
-The cloud versions engineers use most are Claude Code on the web and Codex cloud: the AI clones your GitHub repo into a cloud environment, makes changes, and opens a PR for you to review. Claude's docs draw the line this way: cloud sessions run on cloud infrastructure, while Remote Control sessions run directly on your machine.
-
-Other common cloud options:
-
-- **Claude Code cloud scheduled tasks**: type `/schedule` in Claude Code to run a task on a schedule in Anthropic's cloud. The [official docs](https://code.claude.com/docs/en/web-scheduled-tasks) say it keeps running even when your computer is off. Scheduled runs work on a fresh copy of the repo, not the half-finished files on your computer.
-- **Google Antigravity Remote Agents**: switch Antigravity's runtime from "This Computer" to "Remote," and tasks run in a Google-managed cloud environment, continuing even when your laptop sleeps or the browser closes ([official docs](https://antigravity.google/docs/remote-agents)). It's currently limited to personal Google AI Pro and Ultra accounts.
-
-Cloud agents have clear benefits and costs:
-
-- **Benefits**: your computer can shut down, you can run several tasks in parallel, and closing a laptop lid doesn't break anything.
-- **Costs**: no access to what's on your computer. Your local database, logged-in browser, configured dev environment, and unpushed files are invisible to the cloud unless you set them up or grant access separately.
 
 ## Does leaving the computer on hurt the battery or waste power?
 
@@ -167,7 +159,7 @@ Leaving the computer on is the most common objection to Remote Control. After ch
 
 ### Can I shut down my computer while using Remote Control?
 
-No. With Remote Control, the AI runs on your own computer, so if the computer shuts down or the `claude` process quits, your phone can't reach it. If you need work to continue with the computer off, use a cloud option like Claude Code on the web or cloud scheduled tasks.
+No. With Remote Control, the AI runs on your own computer, so if the computer shuts down or the `claude` process quits, your phone can't reach it. If you need work to keep running with the computer off, hand it to a cloud agent like Muse.
 
 ### What should I do if Remote Control disconnects?
 
@@ -175,20 +167,27 @@ First check that the computer is on and online. After a laptop sleeps or the net
 
 ### Do I still need Tailscale if I have Remote Control?
 
-Not if you only use Claude Code or Codex. Both Remote Control and Codex remote relay through the vendor's servers, so you don't need to open ports or set up a VPN. Tailscale suits people who want other CLI tools or need to reach other services at home.
+Not if you only use Claude Code or Codex. Both Remote Control and Codex remote relay through the vendor's servers, so you don't need to open ports or set up a VPN. Tailscale becomes useful if you want other CLI tools, need to reach other services at home, or want to preview a dev server on your computer from your phone.
+
+### Why can't I see my computer's site at localhost:4321 on my phone?
+
+Because `localhost` on your phone means the phone itself. One way to see your computer's site on your phone is to share it with Tailscale Serve: put both devices on the same Tailscale network, then open the private address Serve gives you on your phone. Details are in the note at the end.
 
 ### Will keeping a laptop plugged in as a remote host ruin the battery?
 
 Staying at 100% for long periods ages the battery faster, but settings can prevent it. On a Mac, turn on Optimized Battery Charging; with Apple silicon and macOS Tahoe 26.4 or later, you can set a charge limit directly.
 
-### Is Muse the same as Claude Code on the web?
-
-Both are cloud agents, but they serve different purposes. Muse is a personal assistant for everyday tasks (email, shopping, organizing information), while Claude Code on the web is a coding tool that changes GitHub projects in the cloud.
-
-
 ## Appendix: setup steps
 
 Read only the part for the approach you picked; each is just a few simple steps, not a full tutorial.
+
+### How to use Muse to organize booking emails
+
+No setup on your own computer — sign in and hand off the task:
+
+1. Sign in to Muse with a secondary account, and authorize it to read only the mailbox that holds your booking confirmations.
+2. Forward the booking confirmation emails you need to that mailbox, deleting any unnecessary personal details first.
+3. Hand off the task, such as "Sort booking dates and hotel addresses." It keeps working in the cloud, even with your computer off.
 
 ### How to turn on Claude Code Remote Control
 
@@ -208,20 +207,55 @@ The Code tab in the Claude desktop app and the VS Code extension also support `/
 
 If you use a company ChatGPT workspace account, your admin may need to enable Remote Control access first. Each phone has to be paired with each computer separately, and OpenAI recommends pairing only devices you own and trust.
 
-### How to start with a cloud agent
-
-No setup on your own computer — pick a service, sign in, and hand off work:
-
-1. Pick a service: a personal agent like Muse for everyday tasks; Claude Code on the web or Codex cloud for coding.
-2. Sign in with your account and grant access to what it needs (for example a GitHub repo or your mailbox); it can't see anything you haven't granted.
-3. Hand off the task. For recurring work, use its scheduling feature — it runs even with your computer off.
-
-### How to add devices to Tailscale
-
-1. Install Tailscale on each device you want to reach (computer, phone, NAS).
-2. Sign in with the same account on each one; the devices appear in the same private network.
-3. From outside, connect back using the address Tailscale assigns, as if on the same LAN. To run an agent or SSH, that machine still has to be on.
-
 ---
 
-No tool is more advanced than the others — the only difference is which computer the AI uses. If you want AI to automate your daily work but aren't sure which approach fits, feel free to reach out through the [contact page](/en/contact/).
+The test is whether the task needs something on your computer, and whether you can live with it staying on. Hand booking confirmation emails to Muse, and keep your unpushed project on Remote Control. No tool is more advanced than the others — the only difference is which computer the AI uses. If you want AI to automate your daily work but aren't sure which approach fits, feel free to reach out through the [contact page](/en/contact/).
+
+## Note: Previewing Muse's Changes on Your Phone with Tailscale
+
+This covers the key setup points, not a full tutorial. Do the first-time setup once; for each preview, follow the steps under "Each preview."
+
+### First-time setup
+
+1. **Put devices on the same tailnet**: install Tailscale on your phone and on the dedicated host (a VPS or a Mac), and sign in with the same account. The devices then appear on the same private network.
+2. **Add a separate Tailscale connector for Muse**: in Muse, add a Tailscale connector, and approve the first connection on screen.
+3. **Set up a restricted SSH account on the host**: create a non-admin account used only by Muse. Use key-based login, turn off password login, limit access to the project directory, and don't grant `sudo`. `tailscale serve` should be run by the host owner, or set up in advance as a restricted operation, so Muse doesn't get admin rights.
+4. **Prepare project dependencies and a separate branch**: clone the project on the host and run `npm ci`. Muse's changes always go to a separate branch (for example, `preview/...`), never directly to `main`.
+5. **Tighten ACLs**: Tailscale's default access controls (ACLs) usually allow everything, so check your existing rules first. For this preview host, keep only two rules: Muse's connection can reach the host's SSH (port 22), and approved phones can reach the host's Serve HTTPS (port 443). Block everything else, including port 4321, so the preview is reachable only through Serve. Only check for overlapping permissions and minimal access on this preview host; leave unrelated existing rules and management connections alone.
+
+### Each preview
+
+1. **SSH into the host and pick the branch**: run the following in the project directory. The branch and content should match the change you want to check. This example assumes `preview/muse-homepage-cards` already exists and contains this redesign. If it doesn't, first create a separate branch from the base branch you specify and finish the change there.
+
+```bash
+cd ~/site                                   # project directory
+git fetch origin
+git switch preview/muse-homepage-cards      # the branch to check
+npm ci                                      # only needed when dependencies changed
+npx astro dev --background --host 127.0.0.1 --port 4321
+npx astro dev status                        # confirm port 4321 is running
+```
+
+2. **Check port 443, then share**:
+
+```bash
+tailscale serve status                      # confirm 443 isn't used by another service
+tailscale serve --bg --https=443 4321       # the first run prompts you to enable HTTPS; follow the prompt
+```
+
+3. **Get the URL and check on your phone**: Muse sends back the private HTTPS address shown by `tailscale serve status`. Open it on your phone and check the buttons, the layout, and anything that's covered. If it's not right, ask Muse to adjust, and refresh after it's updated.
+4. **If Astro rejects the host name**: if the page says the host isn't allowed, stop the dev server first, then add `--allowed-hosts` with only the full, actual host name. Don't use wildcards:
+
+```bash
+npx astro dev stop
+npx astro dev --background --host 127.0.0.1 --port 4321 --allowed-hosts mac-mini.example-tailnet.ts.net
+```
+
+5. **Clean up**: once you've finished checking, stop only this share and the dev server:
+
+```bash
+tailscale serve --https=443 4321 off
+npx astro dev stop
+```
+
+Deploying to the live site is a separate step that needs its own confirmation. For Serve details, see the [official docs](https://tailscale.com/kb/1312/serve), and for exact flags, the [tailscale serve CLI reference](https://tailscale.com/docs/reference/tailscale-cli/serve).

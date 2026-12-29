@@ -1,52 +1,63 @@
 ---
-title: 能遙控電腦裡的 AI，為什麼還要雲端 AI Agent？
-description: 比較 Claude Code Remote Control、Codex 手機遠端、Tailscale 與 Muse 這類雲端 Agent：差別在 AI 用你的電腦還是雲端電腦，以及電腦要不要一直開著。
+title: Muse 和手機遙控 AI 差在哪？電腦關機就知道
+description: Muse 這類雲端 Agent 關機也會繼續跑，手機遙控 Claude Code 或 Codex 則要電腦開著。比較兩者差在哪、各適合什麼任務，以及 Tailscale 怎麼搭配。
 pubDate: 2026-12-13
-updatedDate: 2026-12-14
+updatedDate: 2026-12-15
 tags: [Claude Code, AI Agent, 開發工具, Vibe Coding]
 ---
 
-**Remote Control 和 Codex 手機遠端，是用手機「遙控自己的電腦」；Muse 這類雲端 Agent，是「租一台不會關機的雲端電腦」幫你做事。兩者沒有誰取代誰，差在 AI 要用哪台電腦工作，以及你能不能接受電腦一直開著。**
+**出門前關掉電腦，Muse 還能在雲端整理你授權它讀取的訂房確認信。如果用手機接手家裡電腦上的 Claude Code 或 Codex，電腦一關，任務就停了。**
 
-我偶爾會用 Claude Code 的 Remote Control 和 Codex 的手機遠端功能，覺得很好用；但人在外面時，我大部分是用 Muse。有人問我：「既然手機就能連回自己電腦，為什麼還需要 Meta 的 Muse 這種 AI Agent？」這個問題很好，因為它剛好問到這幾種工具最根本的差異。
+我人在外面時，大部分任務是交給 Muse；電腦剛好開著、又需要本機環境時，才偶爾用 Remote Control 或 Codex 遠端接手。有朋友問：「既然手機就能連回自己電腦，為什麼還需要 Meta 的 Muse 這種 AI Agent？」這個問題問到了重點，因為兩者處理的是不同的事。
 
-控制 AI agent 大致有三種方式，先分清楚定位，後面就好懂了：
+人在外面交辦任務，先想兩件事：AI 在哪裡工作？你打算怎麼連上去？
 
-- **Remote Control（遙控本機 session）**：AI 在你自己的電腦上跑，你用手機接手那個對話。Claude Code Remote Control 和 Codex 手機遠端都是這一類。
-- **雲端 agent（如 Muse）**：AI 在廠商的雲端電腦上跑，你的電腦關機也不影響。
-- **Tailscale（私人網路）**：把你的裝置連成一個私人網路，再自己連進去操作。Tailscale 本身不是 AI 功能，後面會講它的優勢，但不展開設定。
+Muse 在雲端工作，Remote Control 讓你從手機接手本機對話，Tailscale 則負責把裝置連成私人網路。這些工具可以搭配使用，例如用 Tailscale 連回家裡的主機，再透過 SSH 操作 Claude Code。
 
-這篇先講結論和優劣：什麼時候想用 Remote Control、什麼時候需要 Muse。想深入了解原理、限制的人再往下看；設定步驟放在文末附錄，不想設定的人可以直接跳過。
+## Muse 在雲端工作，電腦關機後還能做什麼？
 
+雲端 Agent 的意思是 AI 跑在廠商的雲端虛擬機上，你只是透過手機或網頁下指令。[Muse](https://about.fb.com/newsroom/introducing-muse-personal-ai-agent/) 是 Meta 在 2026 年 9 月推出的這一類產品：每個人有一台專屬的雲端虛擬機，你關掉 App，Muse 還會繼續處理長時間的任務，要寄信或付款前再回來問你。
 
-## 先講結論：該不該用，先問「AI 需要我電腦上的什麼」
+雲端 Agent 的好處和代價都很明確：
 
-回到朋友的問題：「用 Remote Control 連回自己電腦就好，為什麼要用 Muse？」我的回答是，Remote Control 和 Muse 處理的是不同的事。
+- **好處**：電腦可以關機、可以同時開好幾個任務並行、不用擔心筆電闔上就斷線。
+- **代價**：拿不到你電腦上的東西。本機的資料庫、已經登入的瀏覽器、設定好的開發環境、還沒 push 的檔案，雲端都看不到，要另外設定或授權。
 
-- 寫程式、改自己的專案、需要本機環境 → Remote Control 或 Codex 遠端。
-- 想用多種工具、願意自己設定 → Tailscale ＋ SSH。
-- 電腦常關機、任務跟本機無關、要並行 → 雲端 Agent。
+### 人還在外面，部落格的新文章就上線了
 
-我自己大部分時間用 Muse。我不想讓電腦一直開著：人不在家，電腦卻一直插著電，心裡還是怕怕的；耗電量一個月一個月累積下來，也是一筆不小的費用。所以人在外面時，事情基本上交給雲端跑；只有剛好電腦開著、又需要本機環境時，才偶爾用 Remote Control 或 Codex 遠端接手。
+我用 Muse 最方便的地方，是想到一個點子就能直接開口交代。像我人在外面，突然想到一個部落格題目，對著手機把想寫的方向講給 Muse 聽，它就能幫我蒐集資料、寫成文章，再發到我的部落格。等它發完，我用手機打開網站就看得到新文章，不用等回家開電腦。
 
-## 優劣比較：一張表看懂四種做法
+改專案也一樣。Muse 有自己的雲端虛擬機（VM），只要事先讓它能存取專案、設定好部署權限，而且這次修改用不到只存在我電腦裡的檔案，我說一聲要改哪裡，它就能在雲端改完、部署。我再用手機重新整理網頁，就能直接看到改完的樣子。
 
-先用一個比喻：Remote Control 像是家裡的電腦開著，你在外面用手機當遙控器；雲端 Agent 像是請一位住在機房的助理，你家電腦關了也不影響他上班。
+### 用小帳登入 Muse，主信箱就安全了嗎？
+
+**要看你授權 Muse 讀哪個信箱。** 就算用小帳登入 Muse，後來連結的如果是主信箱，Muse 仍能在授權範圍內讀取主信箱的信件。
+
+假設你只想請 Muse 整理訂房確認信，有人會另外開一個信箱，或直接用現有的小帳信箱，只連結這個信箱，再把需要的幾封信轉寄過去。轉寄前先刪掉不需要的個資，因為 Muse 仍然看得到轉寄的內容。
+
+依照 [Meta 的說明](https://about.fb.com/newsroom/introducing-muse-personal-ai-agent/)，你可以讓 Muse 只讀信，也可以授權代寄。整理訂房日期和飯店地址，只開讀信權限就夠了。
+
+## Muse、Claude Code 和 Codex 一張表比較：誰需要你的電腦開著
+
+Claude Code 和 Codex 其實也提供雲端執行功能，本文比較的是我平常用的手機遠端操作本機，與 Muse 這類雲端 Agent。
 
 | 做法 | AI 在哪台電腦工作 | 你的電腦要開著嗎 | 適合誰 |
 | --- | --- | --- | --- |
+| Muse（雲端 Agent） | 廠商的雲端虛擬機 | 不用 | 電腦常關機、要並行跑很多任務、非工程師 |
 | Claude Code Remote Control | 你自己的電腦 | 要，而且 `claude` 程式要持續執行 | 已經在用 Claude Code 的開發者 |
 | Codex 遠端（ChatGPT App） | 你自己的電腦，或你用 SSH 連的主機 | 要，電腦睡眠或關 App 就斷線 | 已經在用 Codex App 的開發者 |
-| Tailscale ＋ SSH | 你自己的電腦 | 要 | 想用任何工具、願意自己架設的人 |
-| 雲端 Agent | 廠商的雲端虛擬機 | 不用 | 電腦常關機、要並行跑很多任務、非工程師 |
+## 怎麼選：先問任務需不需要你電腦上的東西
 
-雲端 Agent 包括 Muse、Claude Code 網頁版與雲端排程、Codex 雲端、Google Antigravity Remote Agents。
+判斷方法很簡單：任務不需要你電腦上的東西，就交給雲端；需要，才考慮本機的做法。
 
-一句話總結優劣：遙控自己電腦（Remote Control、Codex 遠端、Tailscale）的優勢是能用本機環境、檔案不用上雲，代價是電腦必須一直開著；雲端 Agent 的優勢是電腦可關機、可並行，代價是拿不到你電腦上的東西。
+我不想讓電腦一直開著，原因是人不在家，電腦卻一直插著電，心裡還是怕怕的；耗電量一個月一個月累積下來，也是一筆不小的費用。所以人在外面時，事情基本上交給雲端跑。
 
-## 什麼時候會想用 Remote Control，什麼時候需要 Muse
+### 需要 Muse 這類雲端 Agent 的時候
 
-判斷方法很簡單：任務需不需要你那台電腦上的東西。
+- **電腦關機也要能跑**：只有一台筆電而且常帶出門、闔上就睡眠，遙控再方便也連不到關機的電腦；雲端 agent 不受影響。
+- **隨時隨地交辦跟本機無關的事**：寄信、整理資料、查東西這類生活和工作雜事，不需要你電腦上的檔案，在外面想到就交辦。
+- **排程和監控**：定時檢查、長時間盯著一件事、同時並行好幾個任務，不用為了它讓家裡電腦一直開著。
+- **根本不想管電腦開不開**：不想擔心停電、斷網、電池，這就是雲端最省心的地方。
 
 ### 會想用 Remote Control 的時候
 
@@ -56,22 +67,15 @@ tags: [Claude Code, AI Agent, 開發工具, Vibe Coding]
 - **不想把整個專案放上雲端**：程式碼和金鑰留在自己電腦上執行（不過對話紀錄仍會同步到廠商伺服器）。
 - **家裡本來就有一台常開的主機**：省電的 Mac mini 或 NAS 本來就 24 小時開著，多跑一個 AI 幾乎沒有額外成本。
 
-### 需要 Muse 這類雲端 agent 的時候
-
-- **電腦關機也要能跑**：只有一台筆電而且常帶出門、闔上就睡眠，遙控再方便也連不到關機的電腦；雲端 agent 不受影響。
-- **隨時隨地交辦跟本機無關的事**：寄信、整理資料、查東西這類生活和工作雜事，不需要你電腦上的檔案，在外面想到就交辦。
-- **排程和監控**：定時檢查、長時間盯著一件事、同時並行好幾個任務，不用為了它讓家裡電腦一直開著。
-- **根本不想管電腦開不開**：不想擔心停電、斷網、電池，這就是雲端最省心的地方。
-
-Tailscale 則是第三條路：想用任何工具、願意自己架設的人，把裝置連成私人網路再連進去；電腦一樣要開著，優勢在後面 Tailscale 那節講。
-
-## Claude Code Remote Control：手機是一扇看進自己電腦的窗
+## Claude Code Remote Control：手機是 Claude Code 的遙控器
 
 Claude Code Remote Control 讓你在手機的 Claude App 或瀏覽器上，接手正在你電腦上跑的 Claude Code 對話。在終端機輸入 `claude remote-control`（或在對話中打 `/rc`），畫面會出現網址和 QR code，手機掃一下就連上了。
 
-[官方文件](https://code.claude.com/docs/en/remote-control)寫得很清楚：程式碼的執行和檔案存取都留在你的電腦上，網頁和手機介面只是「看進本機對話的一扇窗」，所以電腦要開著、`claude` 程式要持續執行。筆電睡眠或網路斷掉時，電腦恢復連線後會自動重連。
+Remote Control 的關係就像電視和遙控器：電視要插電、開著，遙控器按下去才有反應；拔掉插頭，遙控器再怎麼按都沒用。手機能做的是對 Claude Code 下指令、看進度、核准它要執行的動作，不是遙控整台桌面。
 
-Remote Control 在安全上的設計是：本機只會主動往外連 Anthropic 的伺服器（HTTPS），不會在你的電腦上開任何對外的連接埠。白話說，就是外面的人沒有一扇門可以敲，是你的電腦自己出去拿訊息。
+[官方文件](https://code.claude.com/docs/en/remote-control)寫得很清楚：程式碼的執行和檔案存取都留在你的電腦上，所以電腦要開著、`claude` 程式要持續執行。筆電睡眠或網路斷掉時，電腦恢復連線後會自動重連。
+
+Remote Control 在安全上的設計是：本機只會主動往外連 Anthropic 的伺服器（HTTPS），不會在你的電腦上開任何對外的連接埠。白話說，外面的人沒有門可以敲，是你的電腦自己出去拿訊息。
 
 使用條件：要用 claude.ai 帳號登入（Pro、Max、Team、Enterprise 等方案），只有 API Key 的設定不能用。Team 和 Enterprise 方案預設關閉，要由管理員在後台開啟。
 
@@ -113,43 +117,33 @@ Codex 遠端連上後，手機上看得到電腦傳回來的終端機輸出、�
 
 手機螢幕小，核准前要看清楚三件事：是哪一台電腦、哪個專案、要執行的完整指令。大量刪除、部署上線、改權限這類回不去的動作，建議回到電腦前再確認。
 
-Codex 多了一個 SSH 模式：桌面 App 可以連到另一台主機，讓 Codex 在那台主機上讀檔、跑指令。OpenAI 建議不要把服務直接開在公開網路上，要從外面連時改用 VPN 或私人網路工具，這就是 Tailscale 出場的地方。
+Codex 多了一個 SSH 模式：桌面 App 可以連到另一台主機，讓 Codex 在那台主機上讀檔、跑指令。OpenAI 建議不要把服務直接開在公開網路上，要從外面連時改用 VPN 或私人網路工具，Tailscale 正好能補上這個需求。
 
-## Tailscale：不是 AI 功能，是把裝置拉進同一個私人網路
+## Muse 改完網頁，怎麼用 Tailscale 在手機上先驗收？
 
-Tailscale 是一套 VPN 工具，把你的電腦、手機、NAS、家裡主機連成一個私人網路。你可以把 Tailscale 想成一條只有你家人拿得到鑰匙的專用走廊，走廊外的人看不到裡面有哪些房間。
+以前改完網頁或加功能，我都會先在電腦上開 localhost 點一輪，沒問題才 push。交給 Muse 完成之後，這個習慣還是不變，上線前我想在手機上再點一次。例如 Muse 在首頁新增了「報名課程」按鈕，我想確認手機往下滑時，按鈕會不會被底下的選單擋住。
 
-Tailscale 的優勢在「連回去」這件事本身：
+假設 Muse 在雲端 VM 裡跑預覽，預覽位址是 VM 裡的 `localhost:4321`（這只是假設的例子，不是 Muse 的預設）。這個 `localhost` 只存在那台 VM 裡：手機打開它，連到的是手機自己；電腦也碰不到那台 VM 的 `localhost`。
 
-- **不用開 port、不用固定 IP**：傳統從外面連回家，要在路由器開連接埠、還要處理家裡 IP 會變的問題；Tailscale 兩邊都裝好登入，就能互相找到對方。
-- **不暴露在公開網路上**：你的機器不用把服務開給全世界掃描，只有你私人網路裡的裝置連得到。
-- **人在外面像在同一個區網**：連回家裡或公司的機器跑 agent、用 SSH 登入、看本機架的服務，體驗就像坐在那台機器旁邊的網路裡。
+[Tailscale 談 Meta Muse 整合的文章](https://tailscale.com/blog/meta-muse-ai-agent-tailscale)指出，官方內建的整合只允許 Muse 主動向外連線，手機不能直接連進雲端 VM。
 
-Tailscale 真正的價值，在 AI 時代還多了一層：它形成一個私人區網，讓你的 agent 變成一個團隊。同時有 Muse、Claude Code、Codex 的人，如果它們共用同一個區網，就能彼此呼叫、交辦、接力，而不是各自困在自己的工具裡。最實際的好處是額度平均分配：Claude Code 額度用完，切 Codex 繼續做；一個 agent 當大腦負責規劃、另一個當手負責執行；重活丟回本機跑，長期盯事情交給雲端。工具之間能互相找到對方，單一工具的額度和能力上限就不再是天花板。
+一個做法是：我可以授權 Muse 透過 SSH 連到另一台開著的預覽主機（自己租的 VPS，或家裡的 Mac），由 Muse 在那台機器上跑預覽，再用 [Tailscale Serve](https://tailscale.com/kb/1312/serve) 給一個只有獲准裝置能打開的私人網址。4321 埠只綁在主機本機，不對外開放；手機連進來的，就是這個私人網址。
 
-這也是為什麼我說，組自己的 agent 團隊是 AI 時代開發者的 Hero Skill：重點不是把單一工具用到極致，而是讓多個 agent 在同一個區網裡分工。Tailscale 就是那張讓團隊成立的網。
+假設我人在外面，用手機跟 Muse 說：「在首頁新增一個『報名課程』按鈕，先別部署，給我私人連結。」Muse 在預覽主機上改好、把預覽跑起來，並回傳一個只有我的 tailnet 裝置打得開的網址。我用手機打開，往下滑時發現選單擋住了按鈕，就回覆：「把按鈕往上移，底下多留一點空間。」Muse 改好後，我重新整理、確認沒問題，才授權它上線。Tailscale 的價值就在這裡：上線前，我能用真手機點按鈕；在那之前，訪客看到的仍是舊版。
 
-跟另外兩種方式的差別：Tailscale 是網路層，不限單一工具——Claude Code、Codex CLI、Gemini CLI、自己架的網站，什麼服務都能走同一條路；Remote Control 則只服務單一工具的 session，但掃 QR code 就能用、手機上是排版好的對話介面。跟雲端 agent 相比，Tailscale 連回去的東西還是在自己機器上、自己掌控，代價是電腦一樣要開著、設定要自己來（安裝、登入、設定 SSH，本文不展開步驟）。
+預覽主機可以是自己租的 VPS，家裡的 Mac 就能關機；如果把家裡的 Mac 當預覽主機，它就得醒著。
 
-在官方的 Remote Control 出現之前，很多開發者是這樣在手機上寫程式的：家裡電腦跑 Claude Code，用 Tailscale 連線，手機裝 SSH App（iOS 常用 Termius，Android 用 Termux），再用 `tmux` 讓對話在斷線後繼續保留。`SSH` 是用文字指令遠端登入另一台電腦的方法，`tmux` 則是讓終端機視窗在你離開後繼續活著的工具。手機上打終端機指令字很小，體驗不如 Remote Control 的 App 介面，這是它的取捨。
+### 自組 Agent 平台：同一個按鈕，交給兩台機器分工
+
+假設同一個「報名課程」按鈕要改，我自己組一個小型 Agent 平台來處理。Claude Code 在一台機器上讀程式、規劃修正方式，並指定分支名稱；它透過我自己設定、有授權的任務介面，把計畫和分支名稱交給另一台機器上的 Codex。Codex 在那個分支上改按鈕、跑測試，結果再經同一個介面回傳給 Claude Code 審查。
+
+兩邊各用自己的帳號，分別計費或扣自己的額度。同一個任務，Claude Code 和 Codex 的額度都用得上，但 token 不互轉，也不交出金鑰。Tailscale 只負責網路路徑，不會合併額度，也不會替我交接任務。任務介面要事先設計好：誰能投遞、誰能領取、能讀寫哪些檔案、能執行哪些指令，都要訂清楚。
+
+### 比較：Tailscale、Remote Control 和雲端 Agent
+
+Tailscale 是網路層，不限單一工具，Claude Code、Codex CLI、Gemini CLI、自己架的網站都能走同一條路。Remote Control 只服務單一工具的 session，但掃 QR code 就能用，手機上是排版好的對話介面。相較於雲端 Agent，Tailscale 連回去的東西仍在自己機器上、自己掌控，代價是電腦要開著，設定也要自己來（步驟見文末附註）。
 
 另外也有 Happy Coder 這類第三方手機 App，同樣是連回你電腦上的 Claude Code，電腦一樣要開著。
-
-## 雲端 Agent：AI 在別人的電腦上工作，你的電腦可以關機
-
-雲端 Agent 的意思是 AI 跑在廠商的雲端虛擬機上，你只是透過手機或網頁下指令。Meta 在 2026 年 9 月推出的 [Muse](https://about.fb.com/newsroom/introducing-muse-personal-ai-agent/) 就是這一類：每個人有一台專屬的雲端虛擬機，你關掉 App，Muse 還會繼續處理長時間的任務，要寄信或付款前再回來問你。
-
-工程師常用的雲端版本則是 Claude Code 網頁版和 Codex 雲端：AI 把你的 GitHub 專案複製到雲端環境裡改，改完開 PR 給你看。Claude 官方文件對兩者的區分是：雲端對話跑在雲端基礎設施上，Remote Control 對話直接跑在你的電腦上。
-
-其他常見的雲端選項：
-
-- **Claude Code 雲端排程**：在 Claude Code 輸入 `/schedule`，就能讓任務定時在 Anthropic 的雲端執行，[官方文件](https://code.claude.com/docs/en/web-scheduled-tasks)寫明電腦關機也照跑。雲端排程拿到的是專案的全新複本，不是你電腦上改到一半的檔案。
-- **Google Antigravity Remote Agents**：把 Antigravity 的執行環境從「This Computer」切到「Remote」，任務就改在 Google 管理的雲端環境跑，筆電睡眠或關掉瀏覽器也會繼續（[官方文件](https://antigravity.google/docs/remote-agents)）。目前限 Google AI Pro、Ultra 的個人帳號。
-
-雲端 Agent 的好處和代價都很明確：
-
-- **好處**：電腦可以關機、可以同時開好幾個任務並行、不用擔心筆電闔上就斷線。
-- **代價**：拿不到你電腦上的東西。本機的資料庫、已經登入的瀏覽器、設定好的開發環境、還沒 push 的檔案，雲端都看不到，要另外設定或授權。
 
 ## 電腦一直開著，會不會傷電池、很耗電
 
@@ -167,7 +161,7 @@ Tailscale 真正的價值，在 AI 時代還多了一層：它形成一個私人
 
 ### Remote Control 可以讓電腦關機嗎？
 
-不行。Remote Control 的 AI 是在你自己的電腦上執行，電腦關機或 `claude` 程式關掉，手機就連不到。需要電腦關機後繼續跑，要改用 Claude Code 網頁版或雲端排程這類雲端方案。
+不行。Remote Control 的 AI 是在你自己的電腦上執行，電腦關機或 `claude` 程式關掉，手機就連不到。需要電腦關機後也能繼續跑，就用 Muse 這類雲端 Agent。
 
 ### Remote Control 斷線了怎麼辦？
 
@@ -175,20 +169,27 @@ Tailscale 真正的價值，在 AI 時代還多了一層：它形成一個私人
 
 ### 有了 Remote Control，還需要 Tailscale 嗎？
 
-只用 Claude Code 或 Codex 的話不需要。Remote Control 和 Codex 遠端都透過廠商的伺服器轉接，不用自己開連接埠或設 VPN。Tailscale 適合想用其他 CLI 工具、或要連回家裡其他服務的人。
+只用 Claude Code 或 Codex 的話不需要。Remote Control 和 Codex 遠端都透過廠商的伺服器轉接，不用自己開連接埠或設 VPN。但如果想用其他 CLI 工具、連回家裡其他服務，或在手機上預覽電腦上的開發伺服器，Tailscale 就派得上用場。
+
+### 手機打開 localhost:4321 為什麼看不到電腦上的網站？
+
+因為手機上的 `localhost` 指的是手機自己。讓手機看到電腦上的網站，其中一種做法是用 Tailscale Serve 分享：電腦和手機加入同一個 Tailscale 網路，再用手機打開 Serve 提供的私人網址。細節見文末附註。
 
 ### 筆電一直插電當遠端主機，電池會壞嗎？
 
 長期維持 100% 電量會加速電池老化，但可以用設定避免。在 Mac 上打開「最佳化電池充電」，Apple 晶片＋macOS Tahoe 26.4 以上可以直接設定充電上限。
 
-### Muse 和 Claude Code 網頁版一樣嗎？
-
-兩者都是雲端 Agent，但用途不同。Muse 是給一般人處理生活事務的個人助理（寄信、購物、整理資料），Claude Code 網頁版是在雲端改 GitHub 專案的寫程式工具。
-
-
 ## 附錄：設定步驟
 
 決定要用哪一種，再看對應那段就好；每種都只是簡單幾步，不是完整教學。
+
+### 怎麼用 Muse 整理訂房信
+
+不用設定自己的電腦，登入後交辦即可：
+
+1. 用小帳登入 Muse，只授權它讀取存放訂房確認信的信箱。
+2. 把需要整理的訂房確認信轉寄到該信箱，轉寄前先刪掉不需要的個資。
+3. 交辦任務，例如「整理訂房日期和飯店地址」。它在雲端持續處理，電腦關機也不影響。
 
 ### 怎麼開啟 Claude Code Remote Control
 
@@ -208,20 +209,55 @@ Claude 桌面 App 的 Code 分頁和 VS Code 外掛也能用 `/rc`，設定裡�
 
 如果你用的是公司的 ChatGPT 工作區帳號，可能要先請管理員開啟 Remote Control 權限。每一支手機要和每一台電腦分別配對，OpenAI 也建議只配對自己擁有、信任的裝置。
 
-### 雲端 agent 怎麼開始
-
-不用設定自己的電腦，重點是選一個服務、登入、交辦：
-
-1. 選服務：生活雜事用 Muse 這類個人 agent；寫程式用 Claude Code 網頁版或 Codex 雲端。
-2. 用自己的帳號登入，依需要授權它存取的東西（例如 GitHub 專案、信箱），沒授權的它看不到。
-3. 直接交辦任務；要定時跑的，用排程功能設定時間，電腦關機也會執行。
-
-### Tailscale 怎麼加入裝置
-
-1. 在要連的每台裝置（電腦、手機、NAS）安裝 Tailscale。
-2. 每台都用同一個帳號登入，裝置就會出現在同一個私人網路裡。
-3. 之後人在外面，用 Tailscale 分配的位址連回去即可，像在同一個區網；要跑 agent 或 SSH，記得那台機器要開著。
-
 ---
 
-工具沒有誰比較高級，差別只在 AI 用的是哪一台電腦。想讓 AI 幫你把日常工作自動化、但不知道該選哪一種，歡迎透過[聯絡頁](/contact/)找我聊。
+選擇的標準就是開頭那個問題：任務需不需要你那台電腦上的東西，以及你能不能接受電腦一直開著。工具沒有誰比較高級，差別只在 AI 用的是哪一台電腦。具體來說：整理訂房確認信，交給 Muse，電腦關著也能做；接手一個還沒 push 的專案，就用 Remote Control，出門前確認家裡電腦開著。想讓 AI 幫你把日常工作自動化、但不知道該選哪一種，歡迎透過[聯絡頁](/contact/)找我聊。
+
+## 附註：用 Tailscale 在手機上預覽 Muse 的改版
+
+這裡只列設定要點，不是完整教學。首次設定做一次就好，之後每次預覽照「每次預覽」的步驟操作。
+
+### 首次設定
+
+1. **裝置加入同一個 tailnet**：手機和專用主機（VPS 或 Mac）都安裝 Tailscale，用同一個帳號登入，裝置就會出現在同一個私人網路裡。
+2. **Muse 另開 Tailscale connector**：在 Muse 另外新增 Tailscale connector，第一次連線時在畫面上核准。
+3. **主機設定 SSH 受限帳號**：在主機上建一個只給 Muse 用的非管理員帳號，用金鑰登入、停用密碼登入，權限只限專案目錄，不給 `sudo`。`tailscale serve` 由主機擁有者自己執行，或事先安排成受限操作，不給 Muse 管理權。
+4. **準備專案依賴與獨立分支**：在主機上 clone 專案並執行 `npm ci`。Muse 的改動一律放在獨立分支（例如 `preview/...`），不直接動 `main`。
+5. **收斂 ACL**：Tailscale 預設的存取控制（ACL）通常全部放行，先檢查既有規則。針對這台預覽主機只保留兩條：Muse 的連線能到主機的 SSH（22 埠），核准的手機能到主機的 Serve HTTPS（443 埠）。其他一律不放行，包括 4321 埠，預覽只透過 Serve 進來。只針對這台預覽主機檢查疊加權限與最小授權；與這台主機無關的既有規則和管理連線保留不動。
+
+### 每次預覽
+
+1. **SSH 進主機，指定分支**：在專案目錄執行，分支與內容要對應這次要驗收的改動。此例假設 `preview/muse-homepage-cards` 分支已存在且包含這次的改版；若還沒建立，先從指定的基準分支建立獨立分支並完成改版。
+
+```bash
+cd ~/site                                   # 專案目錄
+git fetch origin
+git switch preview/muse-homepage-cards      # 這次要驗收的分支
+npm ci                                      # 只有依賴變動時才需要
+npx astro dev --background --host 127.0.0.1 --port 4321
+npx astro dev status                        # 確認 4321 埠確實在跑
+```
+
+2. **先確認 443，再分享**：
+
+```bash
+tailscale serve status                      # 確認 443 沒被其他服務占用
+tailscale serve --bg --https=443 4321       # 首次會提示啟用 HTTPS，依提示完成
+```
+
+3. **取得網址、手機驗收**：Muse 把 `tailscale serve status` 顯示的私人 HTTPS 網址回傳給你。用手機打開，檢查按鈕、版面和有沒有被遮住的元素。不滿意就請 Muse 調整，改完重新整理。
+4. **若 Astro 拒絕主機名**：畫面若顯示主機名不被允許，先停掉開發伺服器，再用 `--allowed-hosts` 只放實際的完整主機名稱，不要用萬用字元：
+
+```bash
+npx astro dev stop
+npx astro dev --background --host 127.0.0.1 --port 4321 --allowed-hosts mac-mini.example-tailnet.ts.net
+```
+
+5. **收尾**：驗收完只停止本次分享和開發伺服器：
+
+```bash
+tailscale serve --https=443 4321 off
+npx astro dev stop
+```
+
+部署上線另外確認，不屬於預覽流程。Serve 的用法請以[官方文件](https://tailscale.com/kb/1312/serve)為準，指令參數見 [tailscale serve 指令參考](https://tailscale.com/docs/reference/tailscale-cli/serve)。
