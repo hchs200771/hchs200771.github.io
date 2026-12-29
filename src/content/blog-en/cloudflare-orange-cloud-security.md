@@ -1,13 +1,14 @@
 ---
 title: "Should You Turn On Cloudflare’s Orange Cloud?"
-description: "Orange vs. gray cloud on Cloudflare: 3 days of real traffic, what the free plan blocks, and settings to watch."
+description: "Most static sites and blogs should turn on Cloudflare’s orange cloud. Here’s 3 days of real traffic, when to wait, and what the free plan blocks."
 pubDate: 2026-12-21
+updatedDate: 2026-12-29
 cover: /images/cloudflare-orange-cloud-security-cover-en.webp
 tags: [Cloudflare, Information Security, Website Management]
 draft: false
 ---
 
-**Putting your DNS on Cloudflare doesn’t mean your traffic goes through it. Check your site’s record on the DNS page: a gray cloud (DNS only) just hands out your server’s address, while an orange cloud (proxied) lets Cloudflare inspect requests first. Within 3 days of turning on the orange cloud, I saw about 492 requests scanning my site for suspicious paths.**
+**Most static sites and blogs should turn on Cloudflare’s orange cloud, and the free plan is enough. The exception is when your HTTPS certificate hasn’t been issued yet. A gray cloud (DNS only) just hands out your server’s address, while an orange cloud (proxied) lets Cloudflare inspect requests first. Within 3 days of turning on the orange cloud, I saw about 492 requests scanning my site for suspicious paths.**
 
 ![What you miss with Cloudflare’s orange cloud off: Max holds an orange shield in front of a website to block scanner bots](/images/cloudflare-orange-cloud-security-cover-en.webp)
 
@@ -23,6 +24,14 @@ On the DNS page in your Cloudflare dashboard, you’ll see a cloud to the right 
 - **Orange cloud (proxied)** — Cloudflare is the security guard at the entrance to your building. Everyone checks in with the guard before heading to your site. Analytics can show you which countries requests came from, what software they used, and which pages they asked for. The guard can turn away suspicious visitors at the door.
 
 So when someone says, “I use Cloudflare,” my first question is, “Are you using the phone book or the security guard?”
+
+### When should you wait before turning on the orange cloud?
+
+In the first two cases, stay on gray until you’ve fixed the issue. In the third, you can turn it on but should leave one switch off.
+
+- **Your HTTPS certificate hasn’t been issued.** GitHub Pages has to confirm that your domain points to it before issuing a certificate, and turning on the orange cloud too early blocks that check. The full order is in “[7 Things to Do After Connecting a Cloudflare Domain to GitHub Pages](/en/blog/cloudflare-domain-github-pages/).”
+- **Your SSL/TLS mode is Flexible and your host forces HTTPS.** The two sides keep redirecting each other and the site won’t load. Switch to Full (strict) first.
+- **Your site receives webhooks**, such as payment callbacks or GitHub notifications. The orange cloud is fine, but leave Bot Fight Mode off so it doesn’t block legitimate services.
 
 ## How Does Someone Replace Your Homepage?
 
@@ -61,7 +70,7 @@ The table sums up where the orange cloud fits. **It can filter traffic by volume
 The orange cloud is a reverse proxy. Visitors connect to Cloudflare, and Cloudflare connects to your server. That position is what makes all the protection possible. Since traffic has to pass through Cloudflare, it can inspect, block, or distribute requests.
 
 - **DDoS protection.** The problem in a DDoS attack is sheer volume. Cloudflare spreads the traffic across its network of locations around the world, where it absorbs and filters out attack traffic so far less of it reaches your server. Picture hundreds of guards on duty at the entrance. No matter how big the crowd gets, it can’t overwhelm the front desk. With CDN caching, Cloudflare can also serve files like images, CSS, and JavaScript directly. It doesn’t cache HTML pages by default, so that takes extra setup ([Cloudflare docs](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/)).
-- **Web application firewall (WAF).** The guard checks the contents of each request. If it matches a known attack pattern, like database commands in an input field (SQL injection) or code in an upload field, the guard blocks it before it reaches your server. The plan matters here. The free plan only includes the stripped-down Free Managed Ruleset, which covers high-impact, widely exploited vulnerabilities. You need Pro or higher for the full Cloudflare Managed Ruleset and the OWASP rules ([Cloudflare’s plan comparison](https://developers.cloudflare.com/waf/managed-rules/)). Cloudflare maintains and updates the rules, so when a new flaw goes public, the WAF often starts blocking attacks before site owners get around to updating the plugin.
+- **Web application firewall (WAF).** The guard checks the contents of each request. If it matches a known attack pattern, like database commands in an input field (SQL injection) or code in an upload field, the guard blocks it before it reaches your server. The plan matters here. The free plan only includes the stripped-down Free Managed Ruleset, which covers high-impact, widely exploited vulnerabilities. You need Pro or higher for the full Cloudflare Managed Ruleset and the OWASP rules ([Cloudflare’s plan comparison](https://developers.cloudflare.com/waf/managed-rules/)). Cloudflare maintains and updates the rules, so when a new flaw goes public, the WAF may block attacks for a while before you update your plugins. It doesn’t replace the update.
 - **Bot protection.** Cloudflare tries to tell whether there’s a person using a browser or a program making the request. It looks for signs of known bots and issues a computational challenge. A real visitor’s browser passes without the visitor noticing. A bot making lots of requests has to spend a lot of computing power, making scanning and spamming less worthwhile.
 - **Rate limiting.** Cloudflare blocks requests when too many come from the same source in a short time. Brute-force password attacks and form spam both depend on sending lots of requests fast. Slow them down and they lose much of their effectiveness.
 - **Hiding the origin IP.** With the orange cloud on, a public DNS lookup shows Cloudflare’s IP address and hides your server’s real IP. A hacker who wants to slip past the guard and go straight to the front desk first has to find it. That assumes your origin IP hasn’t leaked elsewhere, like in old DNS records or email headers.

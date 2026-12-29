@@ -1,16 +1,68 @@
 ---
-title: "Will AI Take Your Job? The Case for Trade Skills Plus AI"
-description: "What US and Taiwan job data can and cannot tell you about AI, and which desk work skilled tradespeople can hand to it."
+title: "Will AI Take Your Job? If You Have a Trade, Hand It the Quotes First"
+description: "How tradespeople can use AI for quotes, schedules and job records, with a quote prompt to copy and what US and Taiwan job data can and cannot prove."
 pubDate: 2026-12-24
+updatedDate: 2026-12-29
 tags: [AI Agent, Claude Code]
 draft: false
 ---
 
 **If you fix cars, do electrical work, or survey sites, start learning AI with the admin work you repeat every day. Let AI draft the quotes, schedules, and job records, then check them yourself. The data cannot yet prove which jobs are safest from AI, but hands-on work on site is hard for AI to take over today, and the desk work around it is something AI can already help with.**
 
-US employment and enrollment data already shows the shift, and Taiwan's numbers are showing the first signal. This post lays out the official statistics and surveys from both sides, then explains why I like the combination of trade skills and AI.
+This post starts with which work to hand over and how to try it, then lays out US and Taiwan job and enrollment data. The data shows openings and enrollment changing. It does not prove that AI is the cause.
 
-## The US moved first: CS unemployment at 7.0%, trade enrollment up three years straight
+## You do the site work, AI drafts the desk work
+
+AI is good at producing text, code, and images at a desk. AI is bad at listening to a strange noise in an engine bay, judging how wiring actually runs through a wall, calling decisions during a dinner rush, or surveying slope displacement in the field. Those skills require being physically present, exercising experienced judgment, and taking responsibility for the result. Today's AI has a hard time taking that over.
+
+What actually hurts practitioners is rarely the craft itself — it is the desk work around it: quotes, scheduling, client records, invoicing, marketing posts, their own website. That is precisely what AI agents (AI that operates tools and executes multi-step tasks) automate best. Here is how the work can be split:
+
+| Trade | Work that needs professional judgment | Work AI can help with |
+| --- | --- | --- |
+| Auto and machine repair | On-site diagnosis, teardown, test-drive judgment | Quote estimates, service records, booking reminders |
+| Electrical work | On-site wiring, troubleshooting, safety judgment | Material lists, daily reports, invoicing |
+| Food service | Cooking, timing, in-person service | Menu copy, reservations, social posts |
+| Nursing and care | Care procedures, clinical judgment | Shift rosters, patient education material, record summaries |
+| Surveying and monitoring | Field measurement, instrument work, interpretation | Data rollups, report generation, client delivery portals |
+
+The point is not "learn AI to replace your trade." It is "use AI to hand off the chores around your trade," so your time goes back to the on-site work that actually pays. Treat every AI-made quote or record as a draft: check quantities and amounts before it goes to a client, and confirm a tool is suitable before giving it client or patient data.
+
+## Try it today: have AI draft a quote
+
+You do not need to install anything for the first step. Open the AI chat tool you already use, paste this in, and add your own job items and price list:
+
+```text
+You are my quoting assistant. Turn the job items and price list below into a draft quote.
+
+Rules:
+1. Use only the item names and unit prices in the price list. If something is missing, mark it "to confirm". Do not estimate a price.
+2. List item, quantity, unit price and subtotal, then the total.
+3. At the end, list anything you are unsure about and need me to confirm.
+
+Job items:
+(paste your site notes)
+
+Price list:
+(paste item names and unit prices)
+```
+
+The first rule matters most. When data is missing, AI may fill in a number that merely looks reasonable, so tell it up front to mark the gap instead. Remove client names, phone numbers, and addresses before pasting, and check every quantity and amount before you send the quote.
+
+If it helps after a few tries, consider letting AI read the price list and job records on your computer so you can stop copying and pasting. "[What Is MCP? How AI Connects to Your Tools and Data](/en/blog/mcp-server-guide/)" explains how that connection works.
+
+## Owners already using AI start with quotes and invoices
+
+AI use among Taiwan's small businesses is still low. The SME AI adoption survey commissioned by the Small and Medium Enterprise and Startup Administration (June–July 2025, firms with 10–199 employees, 1,207 valid responses, published in the 2025 SME White Paper) found only 7.4% had adopted or were planning to adopt AI, with the top barrier being "no clear application need" at 63.9% ([White Paper page](https://www.sme.gov.tw/article-tw-2345-13928), [MOEA sample note](https://www.moea.gov.tw/mns/Populace/news/News.aspx?kind=1&menu_id=40&news_id=124671), [CNA report](https://www.cna.com.tw/news/afe/202608180282.aspx)). The survey excludes firms with fewer than 10 employees, so there is no official figure yet for small crews and one-person shops.
+
+North America is ahead. Statistics Canada's Canadian Survey on Business Conditions (CSBC) puts actual AI use in construction at 9.2% in Q2 2026, below the 19.2% all-industry rate, while planned use in the next 12 months climbed from 3.2% in Q3 2024 to 18.3% in Q3 2026 ([StatCan actual use](https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026010-eng.htm), [StatCan planned use](https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026013-eng.htm)). US bank transaction data shows the other side: only 17.7% of small businesses had ever paid an AI provider, just 8.9% in construction, with median spend around $28–30 a month ([JPMorganChase Institute](https://www.jpmorganchase.com/institute/all-topics/business-growth-and-entrepreneurship/understanding-ai-use-by-small-businesses)). Definitions and samples differ across sources, so the percentages are not directly comparable.
+
+What are owners who already use AI doing with it? A Jobber survey of 1,050 US home-service owners found 52% using AI; among AI users, the most common uses were quoting (54%) and invoicing (52%); among contractors already using AI, a ServiceTitan survey found 59% using features built into existing software and only 8% using custom-built systems ([Jobber survey](https://community.getjobber.com/discussions/operations-forum/ai-for-contractors-how-home-service-pros-are-using-ai-in-2026/9398), [ServiceTitan report](https://www.servicetitan.com/press/ai-in-the-skilled-trades-report-2025)). Both are vendor surveys skewed toward people already using tools, so discount the levels — but the ranking, quoting and invoicing first, is credible because those are the jobs that hurt every day.
+
+Hiring is diffusing too. Taiwan's 104 Job Bank counted 99,000 AI-related openings in November 2025, up 38% year over year, with sales roles second at +76% ([104 press release](https://corp.104.com.tw/archive/storage/news/filename_1508.pdf)). AI skills are leaving the tech sector, though nobody in Taiwan publishes the breakdown for construction or admin roles yet.
+
+If you are not sure where to start, look at what annoys you most each week: missed calls, slow quotes, messy scheduling, or unorganized field records. Fixing one of them is more practical than trying to learn every AI tool.
+
+## US data: CS graduate unemployment at 7.0%, trade enrollment up three years straight
 
 The Federal Reserve Bank of New York's graduate labor-market data (2024 data, ages 22–27) puts computer science graduate unemployment at 7.0% and computer engineering at 7.8%, against 4.2% for all majors and just 2.1% for nursing ([NY Fed data](https://www.newyorkfed.org/research/college-labor-market)). CS unemployment has risen three years in a row, from 4.3% to 7.0%.
 
@@ -42,47 +94,17 @@ My view: rising electrical registrations and falling CS cutoffs in Taiwan look s
 
 ## Honestly: AI replacing juniors is not proven yet
 
-To be fair to the data, the hiring contraction cannot all be blamed on AI. Most of the US software postings crash happened before ChatGPT, driven by interest-rate hikes and the correction of pandemic overhiring; a rough NY Fed estimate says remote work can explain 64% of the rise in young graduate unemployment ([NY Fed research](https://libertystreeteconomics.newyorkfed.org/2026/06/remote-work-leaves-younger-workers-sidelined/)). In employer surveys, most companies say they are not replacing entry-level jobs with AI.
+To be fair to the data, the hiring contraction cannot all be blamed on AI. Indeed found that nearly half of the net drop in US tech postings between the peak and July 2025 came before ChatGPT launched, with interest-rate hikes and pandemic overhiring as possible causes ([Indeed Hiring Lab](https://www.hiringlab.org/2025/07/30/the-us-tech-hiring-freeze-continues/)); a rough NY Fed estimate says remote work can explain 64% of the rise in young graduate unemployment between 2017–19 and 2022–24 ([NY Fed research](https://libertystreeteconomics.newyorkfed.org/2026/06/remote-work-leaves-younger-workers-sidelined/)). In the NY Fed's 2026 regional business survey, only 4% of service firms had laid off workers because of AI, though about 15% said they had hired fewer people because of it ([NY Fed business survey](https://libertystreeteconomics.newyorkfed.org/2026/09/businesses-are-using-ai-to-transform-work-not-cut-jobs/)).
 
 The claim that companies "hire fewer juniors and spend the budget on AI tokens instead" has no representative quantification in either Taiwan or the US — only anecdotes and small surveys. What is confirmed is a structural shift: entry-level, pure-execution openings are shrinking, and employers are selecting for judgment, accountability, and on-site presence. That is good news for skilled practitioners, because on-site judgment is exactly what AI is worst at copying.
-
-## Best of both worlds: why trade skills are a moat in the AI era
-
-AI is good at producing text, code, and images at a desk. AI is bad at listening to a strange noise in an engine bay, judging how wiring actually runs through a wall, calling decisions during a dinner rush, or surveying slope displacement in the field. Those skills require being physically present, exercising experienced judgment, and taking responsibility for the result. Today's AI has a hard time taking that over.
-
-What actually hurts practitioners is rarely the craft itself — it is the desk work around it: quotes, scheduling, client records, invoicing, marketing posts, their own website. That is precisely what AI agents (AI that operates tools and executes multi-step tasks) automate best. Put the two together and you get the best of both worlds:
-
-| Trade | Work that needs professional judgment | Work AI can help with |
-| --- | --- | --- |
-| Auto and machine repair | On-site diagnosis, teardown, test-drive judgment | Quote estimates, service records, booking reminders |
-| Electrical work | On-site wiring, troubleshooting, safety judgment | Material lists, daily reports, invoicing |
-| Food service | Cooking, timing, in-person service | Menu copy, reservations, social posts |
-| Nursing and care | Care procedures, clinical judgment | Shift rosters, patient education material, record summaries |
-| Surveying and monitoring | Field measurement, instrument work, interpretation | Data rollups, report generation, client delivery portals |
-
-The point is not "learn AI to replace your trade." It is "use AI to hand off the chores around your trade," so your time goes back to the on-site work that actually pays. Treat every AI-made quote or record as a draft: check quantities and amounts before it goes to a client, and confirm a tool is suitable before giving it client or patient data.
-
-## Demand is forming, but the entry point is pain, not agent concepts
-
-Enrollment is a lagging indicator, shaped by credential culture and demographics. To judge whether trades owners will actually use AI, watch earlier signals: the share of small businesses planning to use AI, the share of non-tech job postings starting to require AI tools, and whether owners will pay to automate quoting and scheduling. From the data available so far, interest is growing, but it is not yet a common habit.
-
-Taiwan's official figure is strikingly low. The SME AI adoption survey commissioned by the Small and Medium Enterprise and Startup Administration (June–July 2025, firms with 10–199 employees, 1,207 valid responses, published in the 2025 SME White Paper) found only 7.4% had adopted or were planning to adopt AI, with the top barrier being "no clear application need" at 63.9% ([White Paper page](https://www.sme.gov.tw/article-tw-2345-13928), [MOEA sample note](https://www.moea.gov.tw/mns/Populace/news/News.aspx?kind=1&menu_id=40&news_id=124671), [CNA report](https://www.cna.com.tw/news/afe/202608180282.aspx)). Note that the survey excludes micro-firms under 10 employees — exactly where most trades owners sit — and Taiwan has no public data on owners paying to automate quoting, scheduling, or phone answering.
-
-North America is ahead. Statistics Canada's Canadian Survey on Business Conditions (CSBC) puts actual AI use in construction at 9.2% in Q2 2026, below the 19.2% all-industry rate, while planned use in the next 12 months climbed from 3.2% in Q3 2024 to 18.3% in Q3 2026 ([StatCan actual use](https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026010-eng.htm), [StatCan planned use](https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026013-eng.htm)). US bank transaction data shows the other side: only 17.7% of small businesses had ever paid an AI provider, just 8.9% in construction, with median spend around $28–30 a month ([JPMorganChase Institute](https://www.jpmorganchase.com/institute/all-topics/business-growth-and-entrepreneurship/understanding-ai-use-by-small-businesses)). Definitions and samples differ across sources, so the percentages are not directly comparable, and they cannot tell us whether intent or actual payment is growing faster.
-
-What are owners who already use AI doing with it? A Jobber survey of 1,050 US home-service owners found 52% using AI; among AI users, the most common uses were quoting (54%) and invoicing (52%); among contractors already using AI, a ServiceTitan survey found 59% using features built into existing software and only 8% using custom-built systems ([Jobber survey](https://community.getjobber.com/discussions/operations-forum/ai-for-contractors-how-home-service-pros-are-using-ai-in-2026/9398), [ServiceTitan report](https://www.servicetitan.com/press/ai-in-the-skilled-trades-report-2025)). Both are vendor surveys skewed toward people already using tools, so discount the levels — but the ranking, quoting and invoicing first, is credible because those are the jobs that hurt every day.
-
-Hiring is diffusing too. Taiwan's 104 Job Bank counted 99,000 AI-related openings in November 2025, up 38% year over year, with sales roles second at +76% ([104 press release](https://corp.104.com.tw/archive/storage/news/filename_1508.pdf)). AI skills are leaving the tech sector, though nobody in Taiwan publishes the breakdown for construction or admin roles yet.
-
-As for whether owners want to buy a course or buy done-for-you service: honestly, no direct survey exists in Taiwan, Canada, or the US. Indirect evidence leans toward done-for-you and embedded tools, but that is not proof. What is clear is the entry point: pitching agent concepts or Claude Code itself to a trades owner does not work. Pitch missed calls, slow quotes, messy scheduling, unorganized field records. The offer is not "learn AI" — it is outsourcing the desk work to an agent so you can stay on site earning.
 
 ## This is exactly what I teach
 
 I work as an AI agent coach: I teach people to automate their work with AI. I have taught a Claude Code beginner class for the NCKU alumni association, with students from many industries — PMs and working professionals whose common trait was having their own domain expertise and missing only the method to plug AI into their workflow. The advanced course follows the same logic: investment tools, e-commerce, and games are all "your domain + AI that does the work."
 
-I also build websites for e-commerce and personal brands. Teaching and client work look like two businesses, but the core is the same: freeing skilled people from desk-work bottlenecks. A tradesperson who can use AI agents can handle quotes, scheduling, records, marketing, and their own website without waiting on anyone — that is the best-of-both-worlds combination in practice.
+I also build websites for e-commerce and personal brands. Teaching and client work look like two businesses, but the core is the same: freeing skilled people from desk-work bottlenecks. A tradesperson who can use AI agents gets a first draft of each quote, schedule, and record instead of starting from a blank page.
 
-So if you ask whether to learn AI or learn a trade, my answer is both, with the trade first: build the expertise, then amplify it with AI. People who already have hands-on skills may get the highest return on learning AI of anyone, because the piece they are missing is exactly the piece AI is best at.
+So if you ask whether to learn AI or learn a trade, my answer is both, with the trade first: build the expertise, then amplify it with AI. If you already have hands-on skills, you do not need to learn a new industry. Start with one admin task you repeat every week.
 
 ## FAQ
 
@@ -102,8 +124,8 @@ No, and working experience helps. An AI agent's value is automating workflows yo
 
 Chat AI can now read files and work with spreadsheets too. An AI agent goes further and completes several steps in a row within the access you grant. Give it your repair items and a price list, for example, and it can draft a quote and save it to a folder. You check the quantities and amounts before sending it to the client.
 
-### Should a trades owner buy a course or hire someone to set it up?
+### Should I learn AI myself or hire someone to set it up?
 
-No direct survey answers this yet; indirect evidence leans toward done-for-you and AI embedded in existing software, but that is not proof. In practice, start from the pain: whichever of quoting, scheduling, or missed calls hurts most, automate that first, then decide whether to learn it yourself.
+It depends on whether you want to change the workflow yourself. If your quoting rules and forms change often, learning to adjust them is more convenient. If the process is fixed and you just want it done, hiring someone or using the AI built into your current software is enough. No public survey has compared the results of the two. Try one task first, whichever of quoting, scheduling, or missed calls annoys you most, then decide.
 
 Want to plug AI into your professional workflow, or talk through course and coaching options? [Message me on LINE](/en/contact/) — happy to explain before you decide anything.

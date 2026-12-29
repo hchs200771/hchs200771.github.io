@@ -2,6 +2,7 @@
 title: Missed a Day? A Habit Tracker That Helps You Come Back
 description: Daily Blueprint is a free habit tracker I built. It turns a big goal into one step a day, keeps your challenge going after a miss, and prompts regular reviews.
 pubDate: 2026-12-28
+updatedDate: 2026-12-29
 tags: [Vibe Coding, Tools]
 ---
 
@@ -9,7 +10,7 @@ tags: [Vibe Coding, Tools]
 
 You can [sign up for free](https://daily-blueprint.ecommerce-api.workers.dev/) and use it on a phone or computer. The interface is in Traditional Chinese. This walkthrough follows one example, "run my first 10K in three months." The user and records in the screenshots are sample data.
 
-## Why check-ins often fade within two weeks
+## Why one missed check-in becomes the last
 
 Building a habit tends to break down in three places:
 
@@ -50,6 +51,8 @@ The rule in Daily Blueprint is **you can rest for a day, but don't miss two in a
 - **Your 30-day challenge**: it continues, and the days you've logged still count
 
 The streak does restart, but your total stays right beside it. The sample user has a 3-day streak and 16 total days. One gap doesn't erase those 16 days.
+
+Research points the same way. Dr. Lally's team followed 96 people building a new habit and found that [a single miss had no meaningful effect on forming it](https://doi.org/10.1002/ejsp.674). The finding covers the occasional miss, not frequent ones, so after two missed days the smallest possible step matters more.
 
 ## Decide what to do before you get stuck
 
@@ -92,7 +95,7 @@ You can add a note to a past day, but you can't backdate a check-in. If it says 
 
 Small steps, daily reports and regular reviews aren't only for individuals. Teachers, coaches, study groups and teams all need to know who is on track and who is stuck.
 
-Today's version is personal: each user sees only their own records. If you lead a group and need a view for a teacher or coach, [tell me how you run it](/en/contact/) and we can scope a first version. A shorter summary is in the [portfolio](/en/portfolio/daily-blueprint/).
+Today's version is personal: each user sees only their own records. If you lead a group and need a view for a teacher or coach, [tell me how you run it](/en/contact/) and we can scope a first version. A shorter summary is in the [portfolio](/en/portfolio/daily-blueprint/). To build a small tool of your own with AI, start with [how I prompted my way to a secure, fast online store](/en/blog/prompt-ecommerce-security-performance/).
 
 ## FAQ
 

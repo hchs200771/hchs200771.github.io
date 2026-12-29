@@ -1,13 +1,14 @@
 ---
 title: Cloudflare 橘雲要開嗎？灰雲少了哪些防護
-description: Cloudflare 橘雲和灰雲差在哪？用本站開啟代理後的 3 天流量實測，說明怎麼確認防護有沒有生效、免費版能擋什麼，以及哪些設定要小心。
+description: Cloudflare 橘雲要開嗎？多數靜態網站和部落格該開，免費版就能用。用本站 3 天流量實測，說明橘雲和灰雲差在哪、什麼時候先不要開、免費版能擋什麼。
 pubDate: 2026-12-21
+updatedDate: 2026-12-29
 cover: /images/cloudflare-orange-cloud-security-cover.webp
 tags: [Cloudflare, 資訊安全, 網站經營]
 draft: false
 ---
 
-**把 DNS 放在 Cloudflare，網站流量不一定會經過它。打開 Cloudflare 的 DNS 頁面看網站那筆紀錄：灰雲只負責提供連線地址，橘雲（代理）才會讓 Cloudflare 先檢查訪客的請求。我的網站開啟橘雲後，3 天內就看到約 492 次可疑路徑掃描。**
+**多數靜態網站和部落格，Cloudflare 橘雲該開，免費方案就能用；例外是 HTTPS 憑證還沒核發的時候。灰雲只負責提供連線地址，橘雲（代理）才會讓 Cloudflare 先檢查訪客的請求。我的網站開啟橘雲後，3 天內就看到約 492 次可疑路徑掃描。**
 
 ![Cloudflare 橘雲沒開，少了哪些防護：Max 把橘色盾牌擋在網站前面，攔住掃描機器人](/images/cloudflare-orange-cloud-security-cover.webp)
 
@@ -23,6 +24,14 @@ Cloudflare 後台的 DNS 頁面裡，網站用的紀錄（A、AAAA、CNAME 類�
 - **橘雲（Proxied）**：Cloudflare 是大樓門口的管理員。所有人先到它這裡登記、檢查，再被帶去你的網站。誰從哪個國家來、用什麼程式來、打了哪些頁面，都能在分析裡看到；可疑的可以直接擋在門口。
 
 所以「我有在用 Cloudflare」這句話要先問清楚：你用的是電話簿，還是管理員？
+
+### 什麼時候先不要開橘雲？
+
+前兩種情況先維持灰雲，處理好再打開；第三種可以開，但要避開一個開關：
+
+- **HTTPS 憑證還沒核發**：GitHub Pages 要先確認網域指向它才會發憑證，太早開橘雲會讓驗證卡住。完整順序寫在〈[Cloudflare 網域接 GitHub Pages 後要做的 7 件事](/blog/cloudflare-domain-github-pages/)〉。
+- **SSL/TLS 模式是 Flexible，主機又強制 HTTPS**：兩邊會互相轉址，網站打不開。先改成 Full (strict) 再開。
+- **網站有金流回呼、GitHub 通知這類 webhook**：橘雲可以開，但先不要開 Bot Fight Mode，避免擋到正常服務。
 
 ## 「首頁被換掉」到底是怎麼辦到的？
 
@@ -59,7 +68,7 @@ Cloudflare 後台的 DNS 頁面裡，網站用的紀錄（A、AAAA、CNAME 類�
 橘雲本質是「反向代理」：訪客連的是 Cloudflare，Cloudflare 再去連你的主機。所有防護都建立在這個位置上——它站在流量必經之路，所以能檢查、能擋、能分流：
 
 - **DDoS 防護**：攻擊的本質是「量太大」。Cloudflare 在全球有很多節點，攻擊流量先被分散到各地節點吸收和過濾，主機收到的攻擊流量會大幅減少。像大樓門口有上百個管理員同時站崗，人潮再多也擠不進櫃檯。再加上 CDN 快取，圖片、CSS、JavaScript 這類檔案可以直接由 Cloudflare 回應。網頁本身的 HTML 預設不會快取，要另外設定（[官方說明](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/)）。
-- **WAF（網站應用程式防火牆）**：管理員檢查每個請求的內容。請求裡如果帶著已知攻擊的特徵——例如輸入欄位裡塞了資料庫指令（SQL Injection）、上傳欄位裡塞了程式碼——就直接擋下，不送去主機。要注意方案差異：免費版只有精簡的 Free Managed Ruleset，針對影響大、被廣泛利用的漏洞；完整的 Cloudflare 託管規則和 OWASP 規則要 Pro 以上才有（[官方方案對照](https://developers.cloudflare.com/waf/managed-rules/)）。規則由 Cloudflare 維護更新，所以新漏洞公開後，WAF 常常比網站主自己更新外掛還快先擋住。
+- **WAF（網站應用程式防火牆）**：管理員檢查每個請求的內容。請求裡如果帶著已知攻擊的特徵——例如輸入欄位裡塞了資料庫指令（SQL Injection）、上傳欄位裡塞了程式碼——就直接擋下，不送去主機。要注意方案差異：免費版只有精簡的 Free Managed Ruleset，針對影響大、被廣泛利用的漏洞；完整的 Cloudflare 託管規則和 OWASP 規則要 Pro 以上才有（[官方方案對照](https://developers.cloudflare.com/waf/managed-rules/)）。規則由 Cloudflare 維護更新，新漏洞公開後，有機會在你更新外掛之前先擋一陣子，但不能取代更新。
 - **Bot 防護**：分辨來的是真人瀏覽器還是程式。看請求特徵像不像已知機器人，再丟計算挑戰給它：真人瀏覽器無感通過，機器人要大量發請求就得付出大量運算成本，掃描和灌水變得不划算。
 - **速率限制**：同一個來源短時間請求太多次就擋。暴力破解密碼和表單灌水都靠「快而多」，把速度壓下來，這兩招就失效大半。
 - **藏源站 IP**：橘雲開啟後，外界查 DNS 只看到 Cloudflare 的 IP，看不到你主機的真實 IP，駭客想繞過管理員直接打櫃檯，先得知道櫃檯在哪。前提是源站 IP 沒從其他地方外洩（例如舊 DNS 紀錄、郵件標頭）。

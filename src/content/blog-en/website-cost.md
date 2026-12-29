@@ -2,7 +2,7 @@
 title: How Much Does a Website Cost? Why Quotes Differ by 3x and 8 Things to Ask Before Signing
 description: Website cost in Taiwan ranges from NT$10,000 to NT$500,000+. Compare 2026 web design pricing by site type, yearly fees, and contract details to check.
 pubDate: 2026-12-09
-updatedDate: 2026-12-28
+updatedDate: 2026-12-29
 cover: /images/website-cost-cover-en.webp
 tags: [Website Management, E-commerce]
 draft: false
@@ -118,9 +118,11 @@ Here is the three-year math using the published rates above:
 | Option | Approximate three-year cost |
 | --- | --- |
 | Store platform | NT$10,000–100,000 per year × 3 = NT$30,000–300,000 |
-| Custom e-commerce website | From NT$200,000 to build, plus yearly domain, hosting, and maintenance |
+| Custom e-commerce website | From NT$200,000 to build + NT$8,000–280,000 for years two and three = from about NT$208,000 |
 
-On a NT$10,000-per-year plan, a platform costs only NT$30,000 over three years, which is hard to beat with your own site. On a NT$100,000-per-year plan, it reaches NT$300,000, already above the starting rate for a custom e-commerce website. If the platform also takes a commission on sales, add that too.
+On a NT$10,000-per-year plan, a platform costs only NT$30,000 over three years, which is hard to beat with your own site. On a NT$100,000-per-year plan, it reaches NT$300,000 and starts to overlap with the low end of custom e-commerce websites.
+
+Don't compare a platform's most expensive plan with the cheapest custom build. NT$200,000 is a starting rate, and a full-featured custom site can run past NT$500,000. If the platform also takes a commission on sales, add that too.
 
 There is also a middle option: **a simple online store** with just product pages, a cart, checkout, and order notifications, leaving out tiered membership, coupons, and complex inventory for now. Fewer features mean less development time, so don't assume it costs as much as a full-featured custom store. There is no standard rate for this kind of site; the quote depends on the number of products and your payment and shipping needs. Ask the vendor to list the three-year total for both options side by side before you decide.
 
