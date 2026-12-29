@@ -113,7 +113,7 @@ Yes, through your calendar. Add your private link to Google Calendar, and your d
 
 ### What if I forget my password?
 
-You'll need to contact me for a reset, because the app doesn't send reset emails. Save your password in a password manager when you sign up.
+You can reset it yourself with your recovery code. The app shows the code once when you sign up. Treat it like a spare key and save it in a password manager or on paper. Each code works once, then you get a new one. The app doesn't send reset emails, so contact me only if you lose the code too.
 
 ### Can other people see my records?
 
