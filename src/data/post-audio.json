@@ -9,11 +9,11 @@
   },
   "daily-blueprint-habit-tracker": {
     "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/daily-blueprint-habit-tracker.mp3",
-    "durationSec": 444,
-    "bytes": 2666592,
-    "hash": "6b02a46b316fd8536fabcd9ffae4735e1b81f75e4649ac8a975db4a759069fdb",
+    "durationSec": 471,
+    "bytes": 2827152,
+    "hash": "447eed4a2bbd41a0ee760117e01f99505090243942073ca5dc26c9549270518c",
     "voice": "zh-TW-HsiaoChenNeural",
-    "generatedAt": "2026-12-28T12:46:47.389Z"
+    "generatedAt": "2026-12-29T15:07:05.550Z"
   },
   "ga4-setup": {
     "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/ga4-setup.mp3",
@@ -41,11 +41,11 @@
   },
   "remote-control-vs-cloud-agent": {
     "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/remote-control-vs-cloud-agent.mp3",
-    "durationSec": 831,
-    "bytes": 4985856,
-    "hash": "ce80a43e3f204f5c0ba654bec008b8022a461272db189a4698ad2e3d833ecba2",
+    "durationSec": 1412,
+    "bytes": 8471520,
+    "hash": "1a2143e6373fe339d04060ef8b67b7c385fb0906c827627f0c647867779188ba",
     "voice": "zh-TW-HsiaoChenNeural",
-    "generatedAt": "2026-12-13T12:42:48.424Z"
+    "generatedAt": "2026-12-29T15:19:36.278Z"
   },
   "search-intent": {
     "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/search-intent.mp3",
