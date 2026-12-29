@@ -34,7 +34,7 @@ Turn the whole after-hours routine into one command, `npm run report`, producing
 
 ### 3. Capital rotation and chip positioning
 
-- **Sector rotation RRG**: 27 self-built industry baskets totaling 245 constituent stocks, plotting each sector's strength and momentum relative to the market across the four quadrants — Leading, Weakening, Lagging, Improving. You can also switch to three more rotation charts (US sectors, global assets, global markets), each with 120/60/20-day windows
+- **Sector rotation RRG**: 33 self-built industry baskets totaling 289 constituent stocks, plotting each sector's strength and momentum relative to the market across the four quadrants — Leading, Weakening, Lagging, Improving. You can also switch to three more rotation charts (US sectors, global assets, global markets), each with 120/60/20-day windows
 - **Automatic rotation-signal reading**: no need to stare at charts yourself — the script translates shifts like "mainstream topping out, momentum turning, new mainstream established, bottoming and rebounding" into text alerts; when many sectors show the same signal at once, it further distills them into a single market-level conclusion
 - **Big-holder chip positioning**: weekly changes in TDCC big-holder shareholdings, switchable between two views — "divergence" finds big holders buying before the price reflects it; "alignment" finds chip positioning and technicals trending together — with thresholds selectable from 200 to 1,000 lots
 
