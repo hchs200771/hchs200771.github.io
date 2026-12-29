@@ -5,7 +5,7 @@ description: 在這個網站新增或實質修改部落格文章時使用（寫�
 
 # 部落格發文流程
 
-文章放在 `src/content/blog/<slug>.md`，上線後網址是 `https://maxdoit.com/blog/<slug>/`。內容規則以 `CLAUDE.md` 的「內容規則」為準，這裡只補流程。
+文章放在 `src/content/blog/<slug>.md`，上線後網址是 `https://maxdoit.com/blog/<slug>/`。全站通用的內容規則見 `CLAUDE.md`，文章專屬的規則都在這裡。
 
 動筆前先用 `seo-writing` skill：模擬讀者問句、看 Google 前十名的搜尋意圖、排大綱；寫完再對照前十名檢查。
 
@@ -19,8 +19,8 @@ description: 在這個網站新增或實質修改部落格文章時使用（寫�
 - 檔頭：`title`、`description`（≤ 120 字，重點在前 80 字，全站不重複）、`pubDate`、`tags`（沿用既有標籤）、`draft: true`。
 - 開頭 2–3 句粗體結論。
 - `title`：內文寫完後，一律用 `headline-hook` skill 下標題（中文 30 字以內，附其他候選給站主挑）；英文版標題用同一個鉤子重寫。
-- H2 寫具體內容；操作流程文用「第一步：…」這類順序標題。
-- 每段都能獨立看懂，段首不用「這／它／那次」。
+- H2 寫具體內容（文章目錄由版型自動從 H2 產生，3 個以上才顯示；延伸閱讀與閱讀時間也是自動的）；操作流程文用「第一步：…」這類順序標題。
+- 每段都能獨立看懂，段首不用「這／它／那次」等跨段指代，寫出主詞；但不要在每段重複同一個長修飾語。
 - 讀者當成技術小白：專有名詞（DNS、CNAME、301、SPF、ICANN…）第一次出現時，用一句白話或生活比喻說明「它是什麼、為什麼要在意」，不要只丟名詞；指令（`curl`、`grep`）也說明用途。多個相關名詞可以集中成一段或一張「類型｜白話意思」表格。
 - 適合時在結尾加「常見問題」，問題當 H3、第一句直接回答。
 - 只寫實際做過、驗證過的事，附實測結果（指令輸出、分數、時間）。還沒做的步驟不要寫成已完成。
@@ -83,15 +83,21 @@ description: 在這個網站新增或實質修改部落格文章時使用（寫�
 - 每張圖原始寬度控制在 1600px 以內；必要時先裁切。
 - 第一次在文章放圖時，確認 `global.css` 有 `.prose img { max-width: 100%; height: auto; }` 之類的規則，並檢查 375px 不會溢出。
 
-## 4. 驗收
+## 4. 英文版（每篇新文章或大幅更新都要同步）
+
+- 在 `src/content/blog-en/` 建同 slug 的英文版：`title`、`description`、`tags`、圖片替代文字都翻譯，站內連結指向 `/en/` 對應頁，封面先共用同一檔。
+- 文章若用 MDX 互動元件（`src/components/demo/`），英文版要傳 `lang="en"`，元件介面文字（按鈕、標籤、提示、預設值）也要是英文。新增元件時就做 `lang` prop，預設中文。
+
+## 5. 驗收
 
 1. `npx astro build` 0 錯誤。
 2. 截圖檢查文章頁 375px 與 1280px（見 `CLAUDE.md` 驗收流程）。
 3. 把文章與截圖給站主看過，確認後才把 `draft: true` 拿掉。
-4. 產生語音版：`npm run audio -- --slug <slug>`，review `audio/scripts/<slug>.txt` 後一起 commit `src/data/post-audio.json` 與稿子。
+4. 產生語音版：`npm run audio -- --slug <slug>`（需本機 edge-tts、codex、gh 登入），review `audio/scripts/<slug>.txt` 後一起 commit `src/data/post-audio.json` 與稿子。
 5. 站主說「推」才 commit、push。
+6. 上線後確認 `https://maxdoit.com/en/blog/<slug>/` 回 200 且內容正確，中文版不受影響。
 
-## 5. 上線後不用手動做的事
+## 6. 上線後不用手動做的事
 
 - **sitemap**：由 `@astrojs/sitemap` 在建置時自動產生，文章的 `<lastmod>` 取自 `updatedDate`（沒有就用 `pubDate`），不用手改。
 - **IndexNow**：`.github/workflows/deploy.yml` 的 `indexnow` 工作在部署後自動執行 `scripts/indexnow.mjs`，把有改動的文章網址送給 Bing。
