@@ -2,7 +2,7 @@
 title: Missed a Day? A Habit Tracker That Helps You Come Back
 description: Daily Blueprint is a free habit tracker I built. It turns a big goal into one step a day, keeps your challenge going after a miss, and prompts regular reviews.
 pubDate: 2026-12-28
-updatedDate: 2026-12-29
+updatedDate: 2026-12-30
 cover: /images/daily-blueprint-habit-tracker-cover-en.webp
 tags: [Vibe Coding, Tools]
 ---
@@ -25,9 +25,9 @@ Habits also take longer than many people expect. Dr. Pippa Lally, who studies ha
 
 ## Write the goal, then work backwards
 
-![Goal card reading "run my first 10K in three months" in Chinese, with 70 days left, 60% complete and 6 of 10 km](../../assets/blog/daily-blueprint-habit-tracker/02-goal.jpg)
+![Goal card reading "run my first 10K in three months" in Chinese, with 70 days left, 60% complete, 6 of 10 km, and an average of about 1.8 km to add each month](../../assets/blog/daily-blueprint-habit-tracker/02-goal.jpg)
 
-A goal is one sentence with a number and a deadline. "Exercise more" is hard to judge. "Run 10K in three months" tells you how many days are left and how far along you are.
+A goal is one sentence with a number and a deadline. "Exercise more" is hard to judge. "Run 10K in three months" tells you how many days are left, how far along you are and how much to add each month on average.
 
 Next, work backwards from the finish: run 3 km without stopping, run three days a week, complete one 8 km practice. It works like GPS directions. You don't memorize the whole route; you only need the next turn.
 
@@ -41,7 +41,7 @@ The largest area on the home screen holds a single action, such as "jog for 20 m
 
 Beside it is a trigger sentence in the form "When…, I'll…". For example: "When I get home and put my bag down, I'll put on my running shoes." The trigger attaches a new habit to something that already happens, so you don't wait for motivation. In the same interview, Dr. Lally notes that a clear plan of when and where makes you more likely to act than a vague intention.
 
-When you finish, check in, write a one-line note and update your goal if the number has changed.
+When you finish, check in. Add a one-line note and update your goal number if you like. On a tiring day, you can leave both blank.
 
 ## A missed day doesn't reset everything
 
@@ -111,6 +111,14 @@ Yes. Open it in your phone's browser, or add it to your home screen and launch i
 ### Will it remind me to check in?
 
 Yes, through your calendar. Add your private link to Google Calendar, and your daily check-in time and milestones will appear there. Treat the link like a key, because anyone who has it can see the feed. If it leaks, generate a new one in settings.
+
+### Can I change my goal partway through?
+
+Yes. Choose "換一個目標" (change goal) on the goal page. Your old goal is stored with its progress history and milestones, so you can switch back later. Your check-in days stay as they are.
+
+### Can I have more than one goal?
+
+Yes, but there is only one main goal at a time, so you always know what comes first. Other things you care about, such as health or learning, go under "其他目標" (other goals). You can keep up to six, each with its own progress.
 
 ### What if I forget my password?
 

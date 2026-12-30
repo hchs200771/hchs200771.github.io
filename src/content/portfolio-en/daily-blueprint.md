@@ -28,7 +28,7 @@ Daily Blueprint handles all three in one place. Each day it asks a single questi
 1. **Write the goal, then work backwards**: one sentence with a number and a deadline, broken into steps such as "run 3 km without stopping" and "run three days a week"
 2. **Choose today's step**: for example, "jog for 20 minutes"
 3. **Tie it to a moment**: "When I get home and put my bag down, I'll put on my running shoes," so it doesn't depend on motivation
-4. **Check in when it's done**: leave a one-line note and update your progress
+4. **Check in when it's done**: one tap is enough, with an optional note and progress update
 5. **Pause on review days**: what you achieved, where you got stuck, and what to change next
 
 ![Today's step with its trigger sentence, streak, total days, goal progress and this week's check-ins](../../assets/blog/daily-blueprint-habit-tracker/01-today.jpg)
@@ -41,6 +41,7 @@ The home screen shows one thing to do today, next to your streak, total days and
 - **Rest is allowed; coming back is the point**: the rule is "you can rest for a day, but don't miss two in a row." A missed day doesn't reset the challenge, and after two the app asks for only the smallest possible step
 - **Obstacles are planned for**: write "if it rains, I'll walk indoors" in advance, along with your answer to "I'm too tired, I'll do it tomorrow"
 - **Challenges have an end and a review**: choose 30, 66 or 100 days, with a review on day 7 and at later milestones so the method can adapt to your life
+- **Goals can change**: switch to a new goal when your direction shifts; the old one is stored with its progress, and your check-in days are kept
 - **The record stays honest**: you can add notes to past days but not backdate a check-in, so the total is what you really did
 
 ![Planning cards for obstacles such as rain and for excuses such as being too tired](../../assets/blog/daily-blueprint-habit-tracker/03-obstacles.jpg)
