@@ -2,7 +2,6 @@
 title: 台股盤後自動分析報告
 description: 收盤後 AI 自動分族群找原因，疊上籌碼與資金輪動，統合成選股池，一條指令寄到信箱。
 url: https://maxdoit.com/100-up-and-down-stocks/
-repo: https://github.com/hchs200771/100-up-and-down-stocks
 cover: ../../assets/portfolio/up-down-stocks.jpg
 tags: [投資工具, AI 分析, 資料視覺化, 自動化]
 order: 3

@@ -2,7 +2,6 @@
 title: Taiwan Stock After-Hours Auto-Analysis Report
 description: After the close, AI automatically groups stocks into sectors to find the reasons behind moves, layers on chip positioning and capital rotation, consolidates everything into a stock pool, and emails it with one command.
 url: https://maxdoit.com/100-up-and-down-stocks/
-repo: https://github.com/hchs200771/100-up-and-down-stocks
 cover: ../../assets/portfolio/up-down-stocks.jpg
 tags: [Investing Tool, AI Analysis, Data Visualization, Automation]
 order: 3

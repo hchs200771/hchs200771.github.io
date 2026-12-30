@@ -2,7 +2,6 @@
 title: GeoTwin 監測雲｜邊坡與軌道監測預警、3D 數位孿生
 description: 從零打造的邊坡、捷運與鐵路自動化監測平台。三級管理值預警、降雨警戒、3D 點雲多期比對，標出可能滑動的位置。
 url: https://maxdoit.com/slope-monitor-demo/
-repo: https://github.com/hchs200771/slope-monitor-demo
 cover: ../../assets/portfolio/slope-monitor.jpg
 tags: [監測預警, 3D 數位孿生, 資料視覺化, Web App]
 order: 1

@@ -2,7 +2,6 @@
 title: RRG Capital Rotation Radar
 description: See at a glance where global capital is flowing, with a capital rotation chart that updates automatically every morning.
 url: https://maxdoit.com/rrg-radar/
-repo: https://github.com/hchs200771/rrg-radar
 cover: ../../assets/portfolio/rrg-radar.jpg
 tags: [Investing Tool, Data Visualization, Automation]
 order: 6

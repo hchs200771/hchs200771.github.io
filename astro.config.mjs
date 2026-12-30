@@ -45,6 +45,32 @@ export default defineConfig({
       },
     },
     {
+      // 外站連結一律開新分頁，讀者才回得來；Markdown 內文的連結也在這裡補上
+      name: 'external-links-new-tab',
+      hooks: {
+        'astro:build:done': async ({ dir }) => {
+          const files = await readdir(dir, { recursive: true });
+          const pages = new Set(files.map((f) => `/${f}`));
+          // 同網域但不是本站產生的頁面（例如 /rrg-radar/ 等獨立作品）也算外站
+          const isExternal = (/** @type {string} */ href) => {
+            const url = new URL(href.replaceAll('&amp;', '&'));
+            if (url.hostname !== 'maxdoit.com') return true;
+            const path = decodeURIComponent(url.pathname);
+            return !pages.has(path) && !pages.has(`${path.replace(/\/$/, '')}/index.html`);
+          };
+          for (const file of files.filter((f) => f.endsWith('.html'))) {
+            const url = new URL(file.split('/').map(encodeURIComponent).join('/'), dir);
+            const html = await readFile(url, 'utf8');
+            const linked = html.replace(/<a\s[^>]*?href="(https?:\/\/[^"]+)"[^>]*>/g, (tag, href) =>
+              /\starget=/.test(tag) || !isExternal(href)
+                ? tag
+                : `<a target="_blank"${/\srel=/.test(tag) ? '' : ' rel="noopener"'}${tag.slice(2)}`);
+            if (linked !== html) await writeFile(url, linked);
+          }
+        },
+      },
+    },
+    {
       name: 'sitemap-build-dir',
       hooks: {
         'astro:build:done': ({ dir }) => { buildDir = dir; },

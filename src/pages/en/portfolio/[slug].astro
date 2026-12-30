@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, description, url, repo, cover, tags, client } = project.data;
+const { title, description, url, cover, tags, client } = project.data;
 const { Content } = await render(project);
 
 const site = Astro.site!;
@@ -34,7 +34,7 @@ const projectLd = {
   creator: authorRef(site),
   inLanguage: 'en',
   // For live projects, link to the actual site and source code
-  ...(url && { sameAs: [url, ...(repo ? [repo] : [])] }),
+  ...(url && { sameAs: [url] }),
 };
 
 const crumbs = breadcrumbLd(site, [
@@ -54,13 +54,6 @@ const crumbs = breadcrumbLd(site, [
         url && (
           <a class="btn primary" href={url} target="_blank" rel="noopener">
             Visit website ↗
-          </a>
-        )
-      }
-      {
-        repo && (
-          <a class="btn" href={repo} target="_blank" rel="noopener">
-            GitHub Repo
           </a>
         )
       }

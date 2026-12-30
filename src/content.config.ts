@@ -33,9 +33,7 @@ const portfolioSchema = ({ image }: SchemaContext) => z.object({
   description: z.string(),
   // 已上線的作品填網址;還沒部署的留空,只放截圖
   url: z.string().url().optional(),
-  // GitHub repo 連結
-  repo: z.string().url().optional(),
-  // 私人接案:不放 Demo 與 repo,顯示「私人接案」標示
+  // 私人接案:不放 Demo,顯示「私人接案」標示
   client: z.boolean().default(false),
   // 從作品檔案指向 src/assets/portfolio/ 的相對路徑
   // 沒有可公開的截圖就省略，卡片與作品頁不顯示圖片

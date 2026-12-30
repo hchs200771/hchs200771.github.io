@@ -2,7 +2,6 @@
 title: Apple Detector ・ 591 Bargain Radar
 description: Automatically monitors new listings and price drops on 591 (Taiwan's largest property listing site), compares them against actual transaction records, and emails you when something is cheap enough.
 url: https://maxdoit.com/apple-detector/
-repo: https://github.com/hchs200771/apple-detector
 cover: ../../assets/portfolio/apple-detector.jpg
 tags: [Real Estate, Web Scraping, Automation]
 order: 5

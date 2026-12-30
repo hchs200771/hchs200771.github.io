@@ -27,7 +27,7 @@ const cards = en
         ],
         examples: [
           { label: 'Automate the chores and make time for the fun stuff', items: ['No more copy-pasting between Excel files', 'Drop in a transcript, get minutes and to-dos', 'A day of email in one short summary'] },
-          { label: 'Or build something of your own', items: ['A one-page personal website with its own URL', 'A mini game to share with friends', 'A habit tracker you check off every day'] },
+          { label: 'Or build something of your own', items: ['A one-page personal website with its own URL', 'A mini game to share with friends', { text: 'A habit tracker you check off every day', href: '/en/portfolio/daily-blueprint/' }] },
         ],
       },
       {
@@ -64,7 +64,7 @@ const cards = en
         ],
         examples: [
           { label: '雜事自動化，才有時間吃喝玩樂', items: ['不用再一份一份複製貼上 Excel', '丟進會議逐字稿，重點和待辦就出來', '一整天的信，濃縮成一封重點'] },
-          { label: '還能做出屬於自己的作品', items: ['一頁式個人形象網站，有自己的網址', '可以傳給朋友玩的小遊戲', '每天打卡的習慣養成工具'] },
+          { label: '還能做出屬於自己的作品', items: ['一頁式個人形象網站，有自己的網址', '可以傳給朋友玩的小遊戲', { text: '每天打卡的習慣養成工具', href: '/portfolio/daily-blueprint/' }] },
         ],
       },
       {
@@ -118,7 +118,7 @@ const line = SITE.social.line;
         {card.examples?.map((group) => (
           <div class="examples">
             <p>{group.label}</p>
-            <ul>{group.items.map((e) => <li>{e}</li>)}</ul>
+            <ul>{group.items.map((e) => <li>{typeof e === 'string' ? e : <a href={e.href}>{e.text}</a>}</li>)}</ul>
           </div>
         ))}
         <a class="btn primary" href={line || (en ? '/en/contact/' : '/contact/')} target={line ? '_blank' : undefined} rel={line ? 'noopener' : undefined}>
@@ -209,6 +209,14 @@ const line = SITE.social.line;
   .examples li {
     position: relative;
     padding-inline-start: 1.5rem;
+  }
+
+  .examples a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
   }
 
   .examples li::before {

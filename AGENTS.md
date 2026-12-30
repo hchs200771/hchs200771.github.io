@@ -33,6 +33,7 @@
 - 並排的卡片底色不要相同：第 1 張白底，第 2 張起依序用不同的淡底色（`--tint-*`，規則在 `global.css`）。
 - 重點色：教學線與全站用琥珀黃，接案線（`.theme-services`）用藍綠。
 - 顏色只用 `global.css` 的 CSS 變數，文字對比至少 4.5:1。主按鈕是深色字配 `--accent` 底。連到 LINE 的按鈕用官方綠底（`#06C755`）配深色字，不要改回白字（對比不足，無障礙拿不到 100）。
+- 外站連結一律開新分頁：元件裡寫 `target="_blank" rel="noopener"`，Markdown 內文由 `astro.config.mjs` 建置後自動補。站內連結不開新分頁。
 - 內文連結要有底線。標題層級不跳號；`PortfolioCard` 直接接在 H1 下時用 `headingLevel={2}`。
 - Astro 7 預設 Markdown 處理器不支援 rehype 外掛；要改輸出的 HTML，用 `astro.config.mjs` 的 `astro:build:done` hook 後處理。
 

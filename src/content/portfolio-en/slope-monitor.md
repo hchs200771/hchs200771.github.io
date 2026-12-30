@@ -2,7 +2,6 @@
 title: GeoTwin | Slope and rail monitoring alerts with a 3D digital twin
 description: A monitoring platform for slopes, metro lines and railways, built from scratch. Three-level alerts, rainfall warnings, and multi-epoch 3D point cloud comparison.
 url: https://maxdoit.com/slope-monitor-demo/
-repo: https://github.com/hchs200771/slope-monitor-demo
 cover: ../../assets/portfolio/slope-monitor.jpg
 tags: [Monitoring Alerts, 3D Digital Twin, Data Visualization, Web App]
 order: 1
