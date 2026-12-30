@@ -9,11 +9,11 @@
   },
   "daily-blueprint-habit-tracker": {
     "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/daily-blueprint-habit-tracker.mp3",
-    "durationSec": 471,
-    "bytes": 2827152,
-    "hash": "447eed4a2bbd41a0ee760117e01f99505090243942073ca5dc26c9549270518c",
-    "voice": "zh-TW-HsiaoChenNeural",
-    "generatedAt": "2026-12-29T15:07:05.550Z"
+    "durationSec": 447,
+    "bytes": 2681856,
+    "hash": "3323da91da9bc0eb8b67d476fd0096c9ba231c18011e60d28e6821637bfaeabc",
+    "voice": "zh-CN-YunxiNeural",
+    "generatedAt": "2026-12-30T06:49:21.909Z"
   },
   "ga4-setup": {
     "url": "https://github.com/hchs200771/hchs200771.github.io/releases/download/blog-audio/ga4-setup.mp3",
