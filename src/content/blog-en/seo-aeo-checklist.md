@@ -3,6 +3,7 @@ title: "Website SEO/AEO Checklist: 44 Checks So Google and AI Can Find You"
 description: "A 44-item SEO and AEO checklist from a real WordPress e-commerce audit, covering technical SEO, speed, content, and AI search visibility."
 pubDate: 2026-12-02
 updatedDate: 2026-12-22
+cover: /images/seo-aeo-checklist-cover-en.webp
 tags: [SEO, AEO, Website Management, WordPress]
 ---
 

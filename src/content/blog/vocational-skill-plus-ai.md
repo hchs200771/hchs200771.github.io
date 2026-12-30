@@ -3,6 +3,7 @@ title: AI 會取代我的工作嗎？有技術的人，先把報價和雜事交�
 description: 會修車、做水電的人怎麼用 AI？先讓 AI 擬報價單、排程和工作紀錄，再由你確認。附可直接複製的報價單 Prompt，並整理美國與台灣的就業、招生數據能說明什麼、不能說明什麼。
 pubDate: 2026-12-24
 updatedDate: 2026-12-29
+cover: /images/vocational-skill-plus-ai-cover.webp
 tags: [AI Agent, Claude Code]
 draft: false
 ---

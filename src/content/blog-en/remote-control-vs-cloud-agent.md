@@ -3,6 +3,7 @@ title: "Muse vs. Remote Control: What Runs With Your PC Off?"
 description: "Muse keeps running with your computer off. Phone remote control for Claude Code or Codex needs it on. Choose by task."
 pubDate: 2026-12-13
 updatedDate: 2026-12-15
+cover: /images/remote-control-vs-cloud-agent-cover-en.webp
 tags: [Claude Code, AI Agent, Developer Tools, Vibe Coding]
 ---
 

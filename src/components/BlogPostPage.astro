@@ -118,6 +118,17 @@ const crumbs = breadcrumbLd(site, [
         {tags.map((tag: string) => <a class="tag" href={toTag(tag)}>{tag}</a>)}
       </div>
     )}
+    {customCover && (
+      <img
+        class="post-cover"
+        src={image.src}
+        alt={en ? `Cover illustration: ${title}` : `封面插圖：${title}`}
+        width={image.width}
+        height={image.height}
+        loading="eager"
+        fetchpriority="high"
+      />
+    )}
     {audio && (
       <figure class="post-audio">
         <figcaption id="post-audio-label">收聽語音版（約 {audioMinutes} 分 {audioSeconds} 秒）</figcaption>
@@ -154,6 +165,11 @@ const crumbs = breadcrumbLd(site, [
 </Base>
 
 <style>
+  .post-cover {
+    width: 100%;
+    margin: 0 0 2rem;
+  }
+
   .post-audio {
     display: grid;
     gap: 0.5rem;

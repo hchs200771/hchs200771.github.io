@@ -3,6 +3,7 @@ title: 什麼是 GitHub CLI？Vibe Coding 必備的命令列工具
 description: 認識 gh 指令：不用開瀏覽器就能開 PR、管 issue、看 CI，讓你和 AI 協作寫程式時效率翻倍。
 pubDate: 2026-07-19
 updatedDate: 2026-12-02
+cover: /images/github-cli-intro-cover.webp
 tags: [GitHub, 工具, Vibe Coding, 開發工具]
 ---
 

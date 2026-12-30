@@ -3,6 +3,7 @@ title: 網站 SEO／AEO 健檢表：讓 Google 和 AI 都找得到你的 44 個�
 description: 從一次 WordPress 電商網站健檢整理出的檢查表，分成 SEO 架構、速度、內容、AEO 四塊，每一項都附「為什麼」和「怎麼自己檢查」。
 pubDate: 2026-12-02
 updatedDate: 2026-12-22
+cover: /images/seo-aeo-checklist-cover.webp
 tags: [SEO, AEO, 網站經營, WordPress]
 ---
 

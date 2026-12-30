@@ -3,6 +3,7 @@ title: 5 Website Security Tips to Know Before Building a Website with AI
 description: "Website security checks for AI-built websites: API keys, Git history, password hashing, and access control, plus a pre-launch checklist and AI prompts."
 pubDate: 2026-11-02
 updatedDate: 2026-12-02
+cover: /images/ai-website-security-5-tips-cover-en.webp
 tags: [Information Security, Vibe Coding, Claude Code, Website Management]
 ---
 

@@ -3,6 +3,7 @@ title: 打卡斷一天就放棄？我做了一個接得回來的習慣養成工�
 description: 逐夢踏實是我做的免費習慣養成打卡工具：把大目標拆成今天的一步，漏掉一天挑戰不歸零，還會引導你回顧與調整。用跑 10 公里的例子，帶你看完每個功能。
 pubDate: 2026-12-28
 updatedDate: 2026-12-29
+cover: /images/daily-blueprint-habit-tracker-cover.webp
 tags: [Vibe Coding, 工具]
 ---
 

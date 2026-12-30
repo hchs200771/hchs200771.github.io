@@ -3,6 +3,7 @@ title: "Will AI Take Your Job? If You Have a Trade, Hand It the Quotes First"
 description: "How tradespeople can use AI for quotes, schedules and job records, with a quote prompt to copy and what US and Taiwan job data can and cannot prove."
 pubDate: 2026-12-24
 updatedDate: 2026-12-29
+cover: /images/vocational-skill-plus-ai-cover-en.webp
 tags: [AI Agent, Claude Code]
 draft: false
 ---

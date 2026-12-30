@@ -2,6 +2,7 @@
 title: "Why Does Codex Talk Back? Voice Chat and Dictation"
 description: "I tried Mandarin in Claude Code’s English dictation mode. Here’s how language settings differ in Codex CLI and desktop."
 pubDate: 2026-12-14
+cover: /images/codex-claude-code-voice-dictation-cover-en.webp
 tags: [Claude Code, AI Agent, Developer Tools, Vibe Coding]
 draft: true
 ---

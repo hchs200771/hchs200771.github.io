@@ -3,6 +3,7 @@ title: Missed a Day? A Habit Tracker That Helps You Come Back
 description: Daily Blueprint is a free habit tracker I built. It turns a big goal into one step a day, keeps your challenge going after a miss, and prompts regular reviews.
 pubDate: 2026-12-28
 updatedDate: 2026-12-29
+cover: /images/daily-blueprint-habit-tracker-cover-en.webp
 tags: [Vibe Coding, Tools]
 ---
 

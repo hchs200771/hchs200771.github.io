@@ -3,6 +3,7 @@ title: 用 AI 做網站前，一定要知道的 5 個資安秘訣
 description: 用 AI 做網站前，先查 API Key、Prompt 與 Git 紀錄、密碼雜湊、越權存取和上線維護。附上線前清單、Claude Code／Codex 健檢 Prompt，以及在 commit 前攔下金鑰的設定。
 pubDate: 2026-11-02
 updatedDate: 2026-12-02
+cover: /images/ai-website-security-5-tips-cover.webp
 tags: [資訊安全, Vibe Coding, Claude Code, 網站經營]
 ---
 

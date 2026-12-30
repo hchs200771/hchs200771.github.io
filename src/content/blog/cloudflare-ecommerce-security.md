@@ -2,6 +2,7 @@
 title: 用 Cloudflare 從零打造電商：我怎麼處理超賣、重複下單與資安
 description: 拆解「海風日常」電商網站背後的設計：用 Durable Objects 防超賣、用冪等鍵防重複下單、用兩道計時器釋放庫存，以及密碼雜湊、Session、限流、上傳檢查這些資安細節。
 pubDate: 2026-10-01
+cover: /images/cloudflare-ecommerce-security-cover.webp
 tags: [Cloudflare, 架構設計, 資訊安全, 電商, 網站經營]
 ---
 

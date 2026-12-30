@@ -3,6 +3,7 @@ title: Articles Aren't About Writing Whatever You Want — Understand Search Int
 description: Search intent is what the searcher really wants to solve. Learn SEO keyword research, search volume, and how to read Google's top 10.
 pubDate: 2026-12-08
 updatedDate: 2026-12-22
+cover: /images/search-intent-cover-en.webp
 tags: [SEO, AEO, Website Management]
 draft: false
 ---

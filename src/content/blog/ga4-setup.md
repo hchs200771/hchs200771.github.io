@@ -2,6 +2,7 @@
 title: 已經有 Search Console，為什麼還要裝 GA4？從建立資源到追蹤 LINE 點擊
 description: Search Console 只看得到 Google 搜尋，GA4 看得到所有來源和進站後的行為。說明兩者差在哪、沒裝會少知道什麼，以及實際安裝 GA4、Cookie 同意提示和 LINE 點擊追蹤的完整步驟。
 pubDate: 2026-12-09
+cover: /images/ga4-setup-cover.webp
 tags: [SEO, 網站經營]
 draft: false
 ---

@@ -3,6 +3,7 @@ title: 7 Things to Do After Connecting a Cloudflare Domain to GitHub Pages
 description: "Connecting a Cloudflare domain to GitHub Pages: DNS records, the orange cloud, HTTPS, Search Console verification, and anti-spoofing email records."
 pubDate: 2026-12-07
 updatedDate: 2026-12-22
+cover: /images/cloudflare-domain-github-pages-cover-en.webp
 tags: [Cloudflare, Website Management, SEO]
 draft: false
 ---

@@ -3,6 +3,7 @@ title: Muse 和手機遙控 AI 差在哪？電腦關機就知道
 description: Muse 這類雲端 Agent 關機也會繼續跑，手機遙控 Claude Code 或 Codex 則要電腦開著。比較兩者差在哪、各適合什麼任務，以及 Tailscale 怎麼搭配。
 pubDate: 2026-12-13
 updatedDate: 2026-12-15
+cover: /images/remote-control-vs-cloud-agent-cover.webp
 tags: [Claude Code, AI Agent, 開發工具, Vibe Coding]
 ---
 

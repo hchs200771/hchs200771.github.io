@@ -2,6 +2,7 @@
 title: "Codex 為什麼會回話？從 Claude Code 聽寫說起"
 description: "Claude Code 聽寫沒列中文，為什麼英文模式還能聽懂國語？分享繁簡混用的實測經驗，比較 Codex CLI、桌面版和 Mac 的語音設定。"
 pubDate: 2026-12-14
+cover: /images/codex-claude-code-voice-dictation-cover.webp
 tags: [Claude Code, AI Agent, 開發工具, Vibe Coding]
 draft: true
 ---

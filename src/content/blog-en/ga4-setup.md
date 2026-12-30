@@ -2,6 +2,7 @@
 title: You Already Have Search Console — Why Install GA4 Too? From Creating a Property to Tracking LINE Clicks
 description: GA4 setup guide — how GA4 differs from Search Console, what you miss without it, plus cookie consent and LINE click tracking, step by step.
 pubDate: 2026-12-09
+cover: /images/ga4-setup-cover-en.webp
 tags: [SEO, Website Management]
 draft: false
 ---

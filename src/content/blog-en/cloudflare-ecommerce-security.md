@@ -2,6 +2,7 @@
 title: "Building an E-commerce Store from Scratch on Cloudflare: Handling Overselling, Duplicate Orders, and Security"
 description: How I built a Cloudflare e-commerce store that prevents overselling and duplicate orders, with Durable Objects, idempotency keys, and security details.
 pubDate: 2026-10-01
+cover: /images/cloudflare-ecommerce-security-cover-en.webp
 tags: [Cloudflare, Architecture, Information Security, E-commerce, Website Management]
 ---
 

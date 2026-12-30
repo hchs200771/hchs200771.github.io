@@ -3,6 +3,7 @@ title: What Is the GitHub CLI? The Essential Command-Line Tool for Vibe Coding
 description: "Meet the GitHub CLI (gh): open PRs, manage issues and watch CI from your terminal — no browser needed, and a must-have for Vibe Coding with AI."
 pubDate: 2026-07-19
 updatedDate: 2026-12-02
+cover: /images/github-cli-intro-cover-en.webp
 tags: [GitHub, Tools, Vibe Coding, Developer Tools]
 ---
 

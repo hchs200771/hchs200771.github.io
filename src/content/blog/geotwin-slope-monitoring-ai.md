@@ -2,6 +2,7 @@
 title: 邊坡監測預警平台不只看燈號：測量、3D 點雲與 AI 一次整合
 description: GeoTwin 是我從零打造的邊坡與軌道監測預警平台：三級管理值、降雨預警、測量 XYZ、3D 點雲多期比對與 AI 趨勢預測整合在一起。拆解每個功能的用途與跟一般平台的差異。
 pubDate: 2026-12-19
+cover: /images/geotwin-slope-monitoring-ai-cover.webp
 tags: [Vibe Coding, Claude Code, AI Agent]
 ---
 

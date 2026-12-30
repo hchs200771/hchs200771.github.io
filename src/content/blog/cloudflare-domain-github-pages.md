@@ -3,6 +3,7 @@ title: Cloudflare 網域接 GitHub Pages 後要做的 7 件事
 description: 用 Cloudflare 買網域接上 GitHub Pages 的實作紀錄：DNS 紀錄、為什麼先關橘色雲朵、HTTPS 憑證、Search Console 與 GitHub 網域驗證，以及防假冒寄信設定。
 pubDate: 2026-12-07
 updatedDate: 2026-12-22
+cover: /images/cloudflare-domain-github-pages-cover.webp
 tags: [Cloudflare, 網站經營, SEO]
 draft: false
 ---

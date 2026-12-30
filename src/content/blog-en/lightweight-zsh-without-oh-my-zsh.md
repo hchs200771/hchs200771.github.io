@@ -2,6 +2,7 @@
 title: Old Mac Terminal Feeling Slow? Replace Oh My Zsh with Two Lightweight Packages
 description: Keep syntax highlighting, autosuggestions, and zsh's built-in Git prompt to improve zsh performance and cut startup load on an old Mac terminal.
 pubDate: 2026-07-06
+cover: /images/lightweight-zsh-without-oh-my-zsh-cover-en.webp
 tags: [zsh, Terminal, Tools, Developer Tools]
 ---
 

@@ -3,6 +3,7 @@ title: 文章不是想寫什麼就寫什麼？先了解搜尋意圖
 description: 搜尋意圖就是「搜這個字的人真正想解決什麼問題」。用網站製作、咖啡、按摩等例子，說明怎麼選有人搜的關鍵字、怎麼從 Google 前十名看出讀者想看什麼。
 pubDate: 2026-12-08
 updatedDate: 2026-12-22
+cover: /images/search-intent-cover.webp
 tags: [SEO, AEO, 網站經營]
 draft: false
 ---

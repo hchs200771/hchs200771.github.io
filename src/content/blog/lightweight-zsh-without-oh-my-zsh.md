@@ -2,6 +2,7 @@
 title: 舊 Mac 終端機變慢？用兩個輕量套件取代 Oh My Zsh
 description: 用語法高亮、自動建議與 zsh 內建 Git 提示，保留常用功能，減少舊 Mac 終端機的啟動負擔。
 pubDate: 2026-07-06
+cover: /images/lightweight-zsh-without-oh-my-zsh-cover.webp
 tags: [zsh, 終端機, 工具, 開發工具]
 ---
 

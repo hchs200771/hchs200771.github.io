@@ -2,6 +2,7 @@
 title: "A slope monitoring platform beyond status lights: surveys, 3D point clouds and AI in one view"
 description: GeoTwin is a slope and rail monitoring platform I built from scratch, combining three-level alerts, rainfall warnings, survey XYZ data, multi-epoch 3D point clouds and AI trend forecasts. What each feature is for and how it differs.
 pubDate: 2026-12-19
+cover: /images/geotwin-slope-monitoring-ai-cover-en.webp
 tags: [Vibe Coding, Claude Code, AI Agent]
 ---
 

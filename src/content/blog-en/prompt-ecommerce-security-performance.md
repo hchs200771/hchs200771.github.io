@@ -2,6 +2,7 @@
 title: How I Used Prompts to Build an E-Commerce Website That Balances Security and Performance
 description: How I prompt AI for e-commerce website security and performance, from planning and payments to verification, with copy-ready prompt templates.
 pubDate: 2026-11-11
+cover: /images/prompt-ecommerce-security-performance-cover-en.webp
 tags: [Vibe Coding, Claude Code, E-commerce, Information Security, Cloudflare, Website Management]
 ---
 

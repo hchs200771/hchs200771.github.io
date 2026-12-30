@@ -2,6 +2,7 @@
 title: 我怎麼用 Prompt 做出一個兼顧資安與效能的電商網站
 description: 從規劃、資安、效能、金流到驗證，拆解我每一步怎麼對 AI 下指令。附可直接複製的 Prompt，讓安全與效能從一開始就是需求。
 pubDate: 2026-11-11
+cover: /images/prompt-ecommerce-security-performance-cover.webp
 tags: [Vibe Coding, Claude Code, 電商, 資訊安全, Cloudflare, 網站經營]
 ---
 
