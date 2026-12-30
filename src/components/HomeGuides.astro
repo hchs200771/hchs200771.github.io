@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { getCollection } from 'astro:content';
 import type { Lang } from '../i18n';
 
@@ -10,7 +11,7 @@ const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
 const all = await getCollection(en ? 'blogEn' : 'blog');
 const ids = ['website-cost', 'seo-aeo-checklist', 'where-to-buy-domain'];
-const tints = ['tint-2', 'tint-mint', 'tint-aqua'];
+const guideIcons = ['receipt', 'form', 'globe'] as const;
 const max = en ? 110 : 60;
 const cut = (t: string) => (t.length > max ? t.slice(0, max).trimEnd() + '…' : t);
 const guides = ids.map((id) => all.find((p) => p.id === id)).filter((p) => p !== undefined);
@@ -25,7 +26,8 @@ const base = en ? '/en/blog/' : '/blog/';
   <div class="home-cards">
     {
       guides.map((p, i) => (
-        <article class="home-card" style={`--card-tint: var(--${tints[i]}); --card-border: var(--${tints[i]}-border)`}>
+        <article class="home-card">
+          <Icon name={guideIcons[i]} />
           <h3>
             <a href={`${base}${p.id}/`}>{p.data.title}</a>
           </h3>

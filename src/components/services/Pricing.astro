@@ -1,0 +1,82 @@
+---
+import Icon from '../Icon.astro';
+import { formatPrice, pricing } from '../../data/pricing';
+import type { Lang } from '../../i18n';
+
+interface Props {
+  lang?: Lang;
+  service?: string;
+}
+
+const { lang = 'zh', service } = Astro.props;
+const en = lang === 'en';
+const items = service ? pricing.filter((item) => item.service === service) : pricing;
+const iconOf = { website: 'browser', ecommerce: 'cart', payment: 'card', seo: 'search', 'ai-website-rescue': 'shield' } as const;
+const hasYearlyCosts = !service || service === 'website' || service === 'ecommerce';
+---
+
+<div class:list={['services-grid', service ? 'single' : 'all']}>
+  {
+    items.map((item) => (
+      <div class="service-card">
+        <Icon name={item.name === '一頁式網站' ? 'page' : iconOf[item.service]} />
+        <h3>{en ? item.nameEn : item.name}</h3>
+        <p class="price">{formatPrice(item, en)}</p>
+        <p>{en ? item.scopeEn : item.scope}</p>
+        {item.more && <p class="more">{en ? item.moreEn : item.more}</p>}
+        <p class="extra">{en ? `Quoted separately: ${item.extraEn}.` : `另外報價：${item.extra}。`}</p>
+      </div>
+    ))
+  }
+</div>
+<p class="price-note">
+  {
+    en
+      ? 'These are reference prices in New Taiwan dollars. You get a formal quote once the scope is confirmed.'
+      : '以上是參考價格，確認範圍後會給正式報價。'
+  }
+  {hasYearlyCosts && (en ? ' Yearly costs such as the domain and hosting are separate and stay under your own accounts.' : '網域、主機等年費另計，並登記在你自己的帳號下。')}
+  {!service && (en ? ' AI-built website reviews are quoted after a look at the code.' : 'AI 網站健檢與接手要先看過程式碼狀況才能報價。')}
+</p>
+
+<style>
+  /* 5 張卡：上排 3 張、下排 2 張，不留空格 */
+  @media (min-width: 900px) {
+    .all {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .all > * {
+      grid-column: span 2;
+    }
+
+    .all > :nth-child(n + 4) {
+      grid-column: span 3;
+    }
+  }
+
+  .single {
+    margin-top: 1rem;
+  }
+
+  .service-card .price {
+    margin-bottom: 0.6rem;
+    color: var(--accent-dim);
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  .service-card .more {
+    margin-top: 0.6rem;
+  }
+
+  .service-card .extra {
+    margin-top: 0.6rem;
+    font-size: 0.88rem;
+  }
+
+  .price-note {
+    margin-top: 1.25rem;
+    color: var(--text-muted);
+  }
+</style>

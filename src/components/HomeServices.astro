@@ -1,5 +1,8 @@
 ---
+import Icon from './Icon.astro';
 import type { Lang } from '../i18n';
+import { SITE } from '../consts';
+import { formatFrom, pricing } from '../data/pricing';
 
 interface Props {
   lang?: Lang;
@@ -7,68 +10,231 @@ interface Props {
 
 const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
-const items = en
+const prices = pricing.filter((p) => p.homeLabel);
+const cards = en
   ? [
       {
-        crumb: 'courses',
-        title: 'AI automation coaching',
-        href: '/en/courses/',
-        desc: "No coding required. Stuck sorting spreadsheets, answering the same emails, or writing weekly reports? Pick the task that eats the most time, and I'll help you build an AI assistant that handles it.",
+        id: 'course',
+        title: 'Doing the same tedious work every day?',
+        lead: 'What you need is workflow automation.',
+        results: [
+          {
+            crumb: 'courses',
+            title: 'AI automation course and 1-on-1 coaching',
+            href: '/en/courses/',
+            desc: 'No coding required. Pick the task you most want off your plate, and I’ll help you build an AI assistant for it.',
+          },
+        ],
+        examples: [
+          { label: 'Automate the chores and make time for the fun stuff', items: ['No more copy-pasting between Excel files', 'Drop in a transcript, get minutes and to-dos', 'A day of email in one short summary'] },
+          { label: 'Or build something of your own', items: ['A one-page personal website with its own URL', 'A mini game to share with friends', 'A habit tracker you check off every day'] },
+        ],
       },
       {
-        crumb: 'services',
-        title: 'E-commerce and business websites',
-        href: '/en/services/',
-        desc: 'Business websites built by a backend engineer with years of e-commerce experience, including payments, technical SEO, and security.',
-      },
-      {
-        crumb: 'services › seo',
-        title: 'Technical SEO / AEO audit',
-        href: '/en/services/seo/',
-        desc: "Have content but don't show up in search, and AI tools never cite you? I check indexing, structured data and search intent, then rank what's worth fixing first.",
+        id: 'website',
+        title: 'Want a website that sells?',
+        results: [
+          {
+            crumb: 'services',
+            title: 'E-commerce and brand websites',
+            href: '/en/services/',
+            desc: 'Discuss, build and review your site directly with an engineer. You own the site and its source code.',
+          },
+          {
+            crumb: 'services › seo',
+            title: 'SEO / AEO audit',
+            href: '/en/services/seo/',
+            desc: 'Not showing up in search or cited by AI? Find out what’s worth fixing first.',
+          },
+        ],
       },
     ]
   : [
       {
-        crumb: 'courses',
-        title: 'AI 自動化課程與一對一陪跑',
-        href: '/courses/',
-        desc: '不用會寫程式。每天被整理 Excel、回覆重複信件、做週報卡住嗎？挑一件最耗時的日常工作，帶你做出專屬的自動化小幫手。',
+        id: 'course',
+        title: '每天都在做一樣又繁瑣的工作嗎？',
+        lead: '你需要的是工作流程自動化。',
+        results: [
+          {
+            crumb: 'courses',
+            title: 'AI 自動化課程與一對一陪跑',
+            href: '/courses/',
+            desc: '不用會寫程式。挑一件你最想擺脫的工作，帶你做出專屬的自動化小幫手。',
+          },
+        ],
+        examples: [
+          { label: '雜事自動化，才有時間吃喝玩樂', items: ['不用再一份一份複製貼上 Excel', '丟進會議逐字稿，重點和待辦就出來', '一整天的信，濃縮成一封重點'] },
+          { label: '還能做出屬於自己的作品', items: ['一頁式個人形象網站，有自己的網址', '可以傳給朋友玩的小遊戲', '每天打卡的習慣養成工具'] },
+        ],
       },
       {
-        crumb: 'services',
-        title: '電商與品牌網站開發',
-        href: '/services/',
-        desc: '從品牌官網到購物網站，直接和工程師討論需求、開發與驗收。網站與原始碼由你掌握。',
-      },
-      {
-        crumb: 'services › seo',
-        title: '技術 SEO／AEO 健檢',
-        href: '/services/seo/',
-        desc: '網站有內容卻搜不到、AI 也不引用？先檢查索引、結構化資料與搜尋意圖，排出最值得先修的順序。',
+        id: 'website',
+        title: '想做個賺錢的網站嗎？',
+        results: [
+          {
+            crumb: 'services',
+            title: '電商與品牌網站開發',
+            href: '/services/',
+            desc: '直接和工程師討論需求、開發與驗收，網站與原始碼由你掌握。',
+          },
+          {
+            crumb: 'services › seo',
+            title: 'SEO／AEO 健檢',
+            href: '/services/seo/',
+            desc: 'Google 搜不到、AI 也不引用？幫你排出最值得先修的順序。',
+          },
+        ],
       },
     ];
 const prefix = en ? 'en › ' : '';
+const line = SITE.social.line;
 ---
 
-<section class="section">
-  <div class="section-head">
-    <h2>{en ? 'Services' : '服務'}</h2>
-  </div>
-  <p class="serp-count">{en ? 'About 3 results' : '約有 3 項結果'}</p>
-  <div class="serp-list">
-    {
-      items.map((it) => (
-        <article class="serp-card">
-          <p class="serp-crumb">
-            <strong>maxdoit.com</strong> › {prefix}{it.crumb}
+<div class="paths">
+  {
+    cards.map((card) => (
+      <section class="path" aria-labelledby={`path-${card.id}`} data-track-location={`home_${card.id}`}>
+        <Icon name={card.id === 'course' ? 'robot' : 'store'} size={64} />
+        <h2 id={`path-${card.id}`}>{card.title}</h2>
+        {card.lead && <p class="lead">{card.lead}</p>}
+        {card.id === 'website' && (
+          <p class="lead prices">
+            {prices.map((p) => (
+              <a href={en ? '/en/services/#pricing' : '/services/#pricing'}>{en ? p.homeLabelEn : p.homeLabel} {formatFrom(p, en)}</a>
+            ))}
           </p>
-          <h3>
-            <a href={it.href}>{it.title}</a>
-          </h3>
-          <p>{it.desc}</p>
-        </article>
-      ))
+        )}
+        {card.results.map((r) => (
+          <article class="serp-card">
+            <p class="serp-crumb">
+              <strong>maxdoit.com</strong> › {prefix}{r.crumb}
+            </p>
+            <h3>
+              <a href={r.href}>{r.title}</a>
+            </h3>
+            <p>{r.desc}</p>
+          </article>
+        ))}
+        {card.examples?.map((group) => (
+          <div class="examples">
+            <p>{group.label}</p>
+            <ul>{group.items.map((e) => <li>{e}</li>)}</ul>
+          </div>
+        ))}
+        <a class="btn primary" href={line || (en ? '/en/contact/' : '/contact/')} target={line ? '_blank' : undefined} rel={line ? 'noopener' : undefined}>
+          {line ? (en ? 'Chat on LINE' : '加 LINE 聊聊') : en ? 'Contact me' : '聯絡我'}
+        </a>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .paths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    text-align: left;
+  }
+
+  .path {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1.6rem;
+    border: 1px solid var(--border);
+    border-top: 6px solid var(--accent);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: 0 12px 32px rgba(31, 41, 51, 0.14);
+  }
+
+  /* 接案入口：藍綠，和接案頁同色 */
+  .path:nth-child(2) {
+    --accent: var(--teal);
+    --card: var(--teal-soft);
+    border-color: var(--teal-border);
+    border-top-color: var(--accent);
+  }
+
+  .path:nth-child(2) .serp-card {
+    background: var(--bg);
+  }
+
+  .path > :global(.icon) {
+    align-self: center;
+  }
+
+  .path h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .lead {
+    margin: 0 0 0.3rem;
+    text-align: center;
+  }
+
+  .prices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1.25rem;
+  }
+
+  .lead a {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    white-space: nowrap;
+  }
+
+  .examples p {
+    margin: 0.4rem 0 0.5rem;
+    font-weight: 700;
+  }
+
+  .examples ul {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0 0 0.4rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .examples li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+  }
+
+  .examples li::before {
+    content: '✓' / '';
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--accent-dim);
+    font-weight: 700;
+  }
+
+  .path .btn {
+    margin-top: auto;
+    text-align: center;
+  }
+
+  @media (max-width: 760px) {
+    .paths {
+      grid-template-columns: minmax(0, 1fr);
     }
-  </div>
-</section>
+
+    .path {
+      padding: 1.25rem;
+    }
+
+    .path h2 {
+      font-size: 1.4rem;
+    }
+  }
+</style>

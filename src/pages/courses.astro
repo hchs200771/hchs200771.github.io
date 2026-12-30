@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import Testimonials from '../components/Testimonials.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../consts';
@@ -25,15 +26,15 @@ import { SITE } from '../consts';
       <h2 id="who">適合誰</h2>
     </div>
     <div class="services-grid">
-      <div class="service-card">
+      <div class="service-card"><Icon name="clock" />
         <h3>想省時間的上班族</h3>
         <p>每天花時間整理資料、回信、追新聞，想交給 AI 處理。</p>
       </div>
-      <div class="service-card">
+      <div class="service-card"><Icon name="store" />
         <h3>小店老闆與接案者</h3>
         <p>一個人顧很多事，想要一個幫手處理重複工作。</p>
       </div>
-      <div class="service-card">
+      <div class="service-card"><Icon name="bulb" />
         <h3>想自己做出東西的人</h3>
         <p>有想法但不會寫程式，想學會用 AI 把它做出來。</p>
       </div>
@@ -46,19 +47,19 @@ import { SITE } from '../consts';
       <p>以下以原本的手動流程和自動化後的成果對照；課堂依你的需求挑案例，不代表每位學員都會完成全部項目。</p>
     </div>
     <div class="services-grid split-grid">
-      <article class="service-card"><h3>整理多份 Excel</h3><p><strong>原本：</strong>逐檔開啟、複製資料、手動清理欄位，再整理成報表。</p><p><strong>完成後：</strong>工具合併與清理檔案並產出報表；換一批資料時可以再次執行。</p></article>
-      <article class="service-card"><h3>追蹤每日資訊</h3><p><strong>原本：</strong>每天分別查看行情、新聞或通知信，再手動整理重點。</p><p><strong>完成後：</strong>設定資料來源與執行時間，讓摘要自動整理並寄到信箱。</p></article>
-      <article class="service-card"><h3>收集報名資料</h3><p><strong>原本：</strong>在訊息或紙本收資料，再人工抄進試算表並通知負責人。</p><p><strong>完成後：</strong>表單送出後寫入 Google 試算表，並自動寄出通知信。</p></article>
+      <article class="service-card"><Icon name="table" /><h3>整理多份 Excel</h3><p><strong>原本：</strong>逐檔開啟、複製資料、手動清理欄位，再整理成報表。</p><p><strong>完成後：</strong>工具合併與清理檔案並產出報表；換一批資料時可以再次執行。</p></article>
+      <article class="service-card"><Icon name="news" /><h3>追蹤每日資訊</h3><p><strong>原本：</strong>每天分別查看行情、新聞或通知信，再手動整理重點。</p><p><strong>完成後：</strong>設定資料來源與執行時間，讓摘要自動整理並寄到信箱。</p></article>
+      <article class="service-card"><Icon name="form" /><h3>收集報名資料</h3><p><strong>原本：</strong>在訊息或紙本收資料，再人工抄進試算表並通知負責人。</p><p><strong>完成後：</strong>表單送出後寫入 Google 試算表，並自動寄出通知信。</p></article>
     </div>
     <div class="course-stage">
       <h3>第一步：把工具裝好</h3>
       <p>先備好開發環境，再練習保存和還原修改。</p>
       <div class="services-grid">
-        <div class="service-card">
+        <div class="service-card"><Icon name="laptop" />
           <h4>安裝 VS Code 與 Claude Code</h4>
           <p>從零裝好開發環境，第一次跟 AI 對話就請它幫你建立檔案。</p>
         </div>
-        <div class="service-card">
+        <div class="service-card"><Icon name="branch" />
           <h4>Git 與 GitHub 入門</h4>
           <p>學會保存版本，AI 改壞了也能回到上一版。</p>
         </div>
@@ -68,11 +69,15 @@ import { SITE } from '../consts';
       <h3>做出看得到的成果</h3>
       <p>把網站和表單上線，讓別人也能使用。</p>
       <div class="services-grid">
-        <div class="service-card">
-          <h4>個人形象網站</h4>
-          <p>做出自己的網站並免費上線，拿到一個能分享的網址。</p>
+        <div class="service-card"><Icon name="globe" />
+          <h4>一頁式個人形象網站</h4>
+          <p>用一頁介紹自己和作品並免費上線，拿到一個能分享的網址。</p>
         </div>
-        <div class="service-card">
+        <div class="service-card"><Icon name="game" />
+          <h4>個人小遊戲</h4>
+          <p>用自己的點子做一款網頁小遊戲，把網址傳給朋友就能玩。</p>
+        </div>
+        <div class="service-card"><Icon name="form" />
           <h4>報名表單＋試算表</h4>
           <p>網頁表單送出後，資料會寫進 Google 試算表，並寄信通知你。</p>
         </div>
@@ -82,15 +87,15 @@ import { SITE } from '../consts';
       <h3>讓 AI 幫你處理資料</h3>
       <p>用手邊的表格、明細或文件練習整理資料。</p>
       <div class="services-grid">
-        <div class="service-card">
+        <div class="service-card"><Icon name="table" />
           <h4>Excel 資料處理</h4>
           <p>把多份 Excel 檔案合併、清理並算出報表，省下手動複製貼上的時間。</p>
         </div>
-        <div class="service-card">
+        <div class="service-card"><Icon name="receipt" />
           <h4>記帳與對帳小工具</h4>
           <p>上傳明細就能自動分類、加總，數字對不上時會提醒你。</p>
         </div>
-        <div class="service-card">
+        <div class="service-card"><Icon name="doc" />
           <h4>會議與文件整理</h4>
           <p>把錄音或長文件交給 AI，自動整理出重點與待辦。</p>
         </div>
@@ -100,21 +105,21 @@ import { SITE } from '../consts';
       <h3>每天自動跑的小幫手</h3>
       <p>設定執行時間和通知條件，讓小工具自動運作。</p>
       <div class="services-grid split-grid">
-        <div class="service-card">
+        <div class="service-card"><Icon name="chart" />
           <h4>每日股票報告</h4>
           <p>收盤後自動整理行情與新聞，寄到你的信箱。</p>
           <p><a href="/portfolio/up-down-stocks/">實際作品：台股盤後自動分析報告</a></p>
         </div>
-        <div class="service-card">
+        <div class="service-card"><Icon name="mail" />
           <h4>每日信件整合電子報</h4>
           <p>把一天收到的電子報和通知信，整理成一封摘要。</p>
         </div>
-        <div class="service-card">
+        <div class="service-card"><Icon name="tag" />
           <h4>降價與新物件通知</h4>
           <p>自動查看購物或租屋網站，找到符合條件的商品或物件就通知你。</p>
           <p><a href="/portfolio/apple-detector/">實際作品：Apple 偵測器・591 撿便宜雷達</a></p>
         </div>
-        <div class="service-card">
+        <div class="service-card"><Icon name="chat" />
           <h4>LINE 提醒推播</h4>
           <p>用 LINE 官方帳號（Messaging API）把重要事項推播給自己或客戶。</p>
         </div>
@@ -128,13 +133,13 @@ import { SITE } from '../consts';
       <h2 id="format">上課方式</h2>
     </div>
     <div class="services-grid split-grid">
-      <div class="service-card">
+      <div class="service-card"><Icon name="users" />
         <h3>實作工作坊</h3>
         <p>適合想跟著共同步驟入門的人。從安裝與基本操作開始，依工作坊主題完成一個可操作的成果。</p>
         <p><strong>適合：</strong>想先建立 Claude Code 與 AI 自動化的基本操作方式。</p>
         <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">詢問工作坊</a>
       </div>
-      <div class="service-card">
+      <div class="service-card"><Icon name="mentor" />
         <h3>一對一陪跑</h3>
         <p>適合有明確工作流程或工具構想的人。從你的資料與目標出發，逐步拆解、實作並處理操作問題。</p>
         <p><strong>適合：</strong>想改善自己的報表、表單、文件整理或日常流程。</p>
@@ -191,7 +196,7 @@ import { SITE } from '../consts';
 </Base>
 
 <style>
-  .course-stage + .course-stage {
+  .course-stage {
     margin-top: 2rem;
   }
 

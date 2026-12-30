@@ -4,7 +4,6 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PortfolioCard from '../components/PortfolioCard.astro';
 import HomeHero from '../components/HomeHero.astro';
-import HomeServices from '../components/HomeServices.astro';
 import HomeProof from '../components/HomeProof.astro';
 import HomeGuides from '../components/HomeGuides.astro';
 import HomeFaq from '../components/HomeFaq.astro';
@@ -35,8 +34,6 @@ const websiteLd = {
 
 <Base jsonLd={websiteLd}>
   <HomeHero />
-
-  <HomeServices />
 
   <section class="section">
     <div class="section-head">

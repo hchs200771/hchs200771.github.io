@@ -1,4 +1,7 @@
 ---
+import Icon from '../../components/Icon.astro';
+import StepBadge from '../../components/StepBadge.astro';
+import Pricing from '../../components/services/Pricing.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
@@ -36,15 +39,15 @@ const projects = (
       <h2>Do these situations sound familiar?</h2>
     </div>
     <div class="pain-grid">
-      <div class="pain-card">
+      <div class="pain-card"><Icon name="receipt" />
         <p class="pain-q">"The store platform's monthly fees and commissions keep going up, and the templates and workflows are locked in."</p>
         <p class="pain-a">→ Build an e-commerce website you control, with features that follow your workflow.</p>
       </div>
-      <div class="pain-card">
+      <div class="pain-card"><Icon name="searchOff" />
         <p class="pain-q">"The website is done, but it just doesn't show up on Google."</p>
         <p class="pain-a">→ Check the structure, speed and markup from a technical angle, so search engines can understand your website.</p>
       </div>
-      <div class="pain-card">
+      <div class="pain-card"><Icon name="alert" />
         <p class="pain-q">"I built a website with AI myself, but I'm not sure it's secure."</p>
         <p class="pain-a">→ I'll audit it for common vulnerabilities such as leaked keys, permissions and input validation.</p>
       </div>
@@ -56,24 +59,24 @@ const projects = (
       <h2 id="services">What I can do for you</h2>
     </div>
     <div class="services-grid split-grid">
-      <div class="service-card">
+      <div class="service-card"><Icon name="cart" />
         <h3><a href="/en/services/ecommerce/">E-commerce Website Development</a></h3>
         <p>Membership, inventory, checkout and order management shaped around your operation, delivered in reviewable stages.</p>
       </div>
-      <div class="service-card">
+      <div class="service-card"><Icon name="card" />
         <h3><a href="/en/services/payment/">Payment & Third-Party Integration</a></h3>
         <p>Handle callback verification, duplicate notifications, timeouts and failures beyond the happy path.</p>
       </div>
-      <div class="service-card">
+      <div class="service-card"><Icon name="search" />
         <h3><a href="/en/services/seo/">Technical SEO</a></h3>
         <p>Review indexing, site structure, performance and structured data, with verifiable fixes.</p>
         <p><a class="case-link" href="/en/blog/seo-aeo-site-case-study/">This site is the proof: 100 across all four Lighthouse categories on its main pages →</a></p>
       </div>
-      <div class="service-card">
+      <div class="service-card"><Icon name="shield" />
         <h3><a href="/en/services/ai-website-rescue/">AI-Built Website Review & Rescue</a></h3>
         <p>Review secrets, permissions, input validation and deployment issues, then unblock the project.</p>
       </div>
-      <div class="service-card">
+      <div class="service-card"><Icon name="browser" />
         <h3><a href="/en/services/website/">Business Websites</a></h3>
         <p>Clear service architecture, mobile experience and contact paths, built on maintainable SEO foundations.</p>
       </div>
@@ -82,10 +85,17 @@ const projects = (
 
   <section class="section">
     <div class="section-head">
+      <h2 id="pricing">Pricing</h2>
+    </div>
+    <Pricing lang="en" />
+  </section>
+
+  <section class="section">
+    <div class="section-head">
       <h2 id="fit">Is your project a good fit?</h2>
     </div>
     <div class="pain-grid">
-      <div class="pain-card">
+      <div class="pain-card"><Icon name="check" />
         <h3>Good fit</h3>
         <ul class="fit-list">
           <li>Your store platform’s fees, commissions or workflow limits are hurting your operation</li>
@@ -94,7 +104,7 @@ const projects = (
           <li>Your AI-built website is stuck and needs someone to review and take over</li>
         </ul>
       </div>
-      <div class="pain-card">
+      <div class="pain-card"><Icon name="scale" />
         <h3>Needs a review first</h3>
         <ul class="fit-list">
           <li>You’re just starting out with a few products: compare the long-term cost of a store platform and a simple online store first</li>
@@ -103,7 +113,7 @@ const projects = (
           <li>You have a large amount of product, member or order data to migrate</li>
         </ul>
       </div>
-      <div class="pain-card">
+      <div class="pain-card"><Icon name="cross" />
         <h3>Not a fit right now</h3>
         <ul class="fit-list">
           <li>You want guaranteed Google rankings: I can improve the technical side, but nobody can guarantee a position</li>
@@ -136,25 +146,25 @@ const projects = (
     </div>
     <ol class="flow">
       <li>
-        <span class="flow-no" aria-hidden="true">1</span>
+        <StepBadge n={1} />
         <h3>Requirements Interview</h3>
         <p>First, we talk about your business and goals to confirm the real problem to solve.</p>
         <p class="flow-out">Outcome: the problem and goals</p>
       </li>
       <li>
-        <span class="flow-no" aria-hidden="true">2</span>
+        <StepBadge n={2} />
         <h3>Proposal & Quote</h3>
         <p>The scope of delivery, timeline and cost are spelled out clearly — anything not written down won't turn into an extra charge.</p>
         <p class="flow-out">Outcome: scope, timeline and quote</p>
       </li>
       <li>
-        <span class="flow-no" aria-hidden="true">3</span>
+        <StepBadge n={3} />
         <h3>Development & Acceptance</h3>
         <p>Delivered in stages, and at every stage you get a working version you can actually use.</p>
         <p class="flow-loop">Each stage: deliver → try → feedback</p>
       </li>
       <li>
-        <span class="flow-no" aria-hidden="true">4</span>
+        <StepBadge n={4} />
         <h3>Launch & Maintenance</h3>
         <p>I help deploy the site, and the scope of maintenance is agreed in advance.</p>
         <p class="flow-out">Outcome: live site and maintenance terms</p>
@@ -169,7 +179,7 @@ const projects = (
     <div class="faq">
       <details>
         <summary>How is pricing calculated?</summary>
-        <p>Quotes are based on the scope of features. We start with a free discussion of your needs, and once the scope is confirmed, I provide a formal quote. For market rates and what to watch for when comparing quotes, start with <a class="case-link" href="/en/blog/website-cost/">How Much Does a Website Cost?</a></p>
+        <p>Reference prices are listed under <a class="case-link" href="#pricing">Pricing</a>. We start with a free discussion of your needs, and once the scope is confirmed, I provide a formal quote. For market rates and what to watch for when comparing quotes, start with <a class="case-link" href="/en/blog/website-cost/">How Much Does a Website Cost?</a></p>
       </details>
       <details>
         <summary>Why not just use a store platform? Why build my own?</summary>

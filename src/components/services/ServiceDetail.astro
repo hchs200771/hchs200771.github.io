@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Pricing from './Pricing.astro';
 import { SITE } from '../../consts';
+import { pricing } from '../../data/pricing';
 import type { services } from '../../data/services';
 
 type Service = (typeof services)[number];
@@ -14,6 +16,7 @@ const description = local(service.description, service.descriptionEn);
 const problem = local(service.problem, service.problemEn);
 const deliverables = local(service.deliverables, service.deliverablesEn);
 const faqs = local(service.faqs, service.faqsEn);
+const hasPrice = pricing.some((item) => item.service === service.slug);
 const href = en ? '/en/contact/' : '/contact/';
 const resources = {
   ecommerce: [[`/portfolio/ecommerce-shop/`, en ? 'E-commerce implementation project' : '電商系統實作案例'], [`/blog/cloudflare-ecommerce-security/`, en ? 'E-commerce security and performance' : '電商資安與效能文章']],
@@ -55,6 +58,12 @@ const jsonLd = {
       <h2>{en ? 'What the project can include' : '可依需求規劃的交付內容'}</h2>
       <ul class="deliverables">{deliverables.map((item) => <li>{item}</li>)}</ul>
     </section>
+    {hasPrice && (
+      <section class="section" id="pricing">
+        <h2>{en ? 'Pricing' : '費用參考'}</h2>
+        <Pricing service={service.slug} lang={lang} />
+      </section>
+    )}
     <section class="section">
       <h2>{en ? 'Relevant experience' : '相關經驗與驗證方式'}</h2>
       <p>{local(service.evidence, service.evidenceEn)}</p>
@@ -67,18 +76,18 @@ const jsonLd = {
     </section>
     <section class="cta-band" data-track-location="cta">
       <h2>{en ? 'Tell me what you are trying to solve' : '說說你目前想解決的問題'}</h2>
-      <p>{en ? 'Share the current setup and desired outcome. Scope and quote are discussed before work begins.' : '簡單說明現況與目標，確認範圍後再提供報價。費用一律依需求洽詢。'}</p>
+      <p>{en ? 'Share the current setup and desired outcome. Scope and quote are discussed before work begins.' : '簡單說明現況與目標，確認範圍後再提供正式報價。'}</p>
       <div class="cta-row"><a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">{en ? 'Contact on LINE' : 'LINE 洽詢'}</a><a class="btn" href={href}>{en ? 'Other contact options' : '其他聯絡方式'}</a></div>
     </section>
   </div>
 </Base>
 
 <style>
-  .service-detail { padding-bottom: 4rem; }
+
   .crumb { padding-top: 1.5rem; color: var(--text-muted); }
-  .crumb a, .service-detail section a { text-decoration: underline; }
+  .crumb a, .service-detail section a:not(.btn) { text-decoration: underline; }
   .crumb a, .service-detail section li a, .service-detail section p > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
-  .service-detail .hero { padding-block: 3rem 2rem; }
+  .service-detail .hero { margin-top: 1.5rem; }
   .service-detail ul { padding-left: 1.4rem; }
   .deliverables li { margin-block: .65rem; }
 </style>

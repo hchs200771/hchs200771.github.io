@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../consts';
@@ -25,15 +26,15 @@ import { SITE } from '../../consts';
       <h2 id="who">Who It's For</h2>
     </div>
     <div class="services-grid">
-      <div class="service-card">
+      <div class="service-card"><Icon name="clock" />
         <h3>Professionals Who Want to Save Time</h3>
         <p>You spend time every day organizing data, replying to email, and keeping up with the news, and you want AI to handle it.</p>
       </div>
-      <div class="service-card">
+      <div class="service-card"><Icon name="store" />
         <h3>Small Business Owners and Freelancers</h3>
         <p>You juggle a lot on your own and want a helper to take care of repetitive work.</p>
       </div>
-      <div class="service-card">
+      <div class="service-card"><Icon name="bulb" />
         <h3>People Who Want to Build Things Themselves</h3>
         <p>You have ideas but don't know how to code, and you want to learn how to build them with AI.</p>
       </div>
@@ -46,19 +47,19 @@ import { SITE } from '../../consts';
       <p>Each example shows the manual workflow and the tool you can build. Sessions choose examples that fit your needs; you will not necessarily build every item listed.</p>
     </div>
     <div class="services-grid split-grid">
-      <article class="service-card"><h3>Combine Multiple Excel Files</h3><p><strong>Before:</strong> Open each file, copy rows, clean columns by hand, then assemble a report.</p><p><strong>After:</strong> Run a tool that merges and cleans the files and generates a report. Reuse it with the next batch.</p></article>
-      <article class="service-card"><h3>Track Daily Information</h3><p><strong>Before:</strong> Check prices, news, or notification emails in separate places and compile the key points by hand.</p><p><strong>After:</strong> Set data sources and a schedule so a summary is prepared and emailed automatically.</p></article>
-      <article class="service-card"><h3>Collect Registration Details</h3><p><strong>Before:</strong> Gather details through messages or paper, copy them into a spreadsheet, and notify the organizer.</p><p><strong>After:</strong> Form submissions go into Google Sheets and trigger an email notification.</p></article>
+      <article class="service-card"><Icon name="table" /><h3>Combine Multiple Excel Files</h3><p><strong>Before:</strong> Open each file, copy rows, clean columns by hand, then assemble a report.</p><p><strong>After:</strong> Run a tool that merges and cleans the files and generates a report. Reuse it with the next batch.</p></article>
+      <article class="service-card"><Icon name="news" /><h3>Track Daily Information</h3><p><strong>Before:</strong> Check prices, news, or notification emails in separate places and compile the key points by hand.</p><p><strong>After:</strong> Set data sources and a schedule so a summary is prepared and emailed automatically.</p></article>
+      <article class="service-card"><Icon name="form" /><h3>Collect Registration Details</h3><p><strong>Before:</strong> Gather details through messages or paper, copy them into a spreadsheet, and notify the organizer.</p><p><strong>After:</strong> Form submissions go into Google Sheets and trigger an email notification.</p></article>
     </div>
     <div class="course-stage">
       <h3>Step One: Set Up Your Tools</h3>
       <p>First, get your development environment ready, then practice saving and restoring changes.</p>
       <div class="services-grid">
-        <div class="service-card">
+        <div class="service-card"><Icon name="laptop" />
           <h4>Install VS Code and Claude Code</h4>
           <p>Set up your development environment from scratch, and in your very first conversation with AI, ask it to create a file for you.</p>
         </div>
-        <div class="service-card">
+        <div class="service-card"><Icon name="branch" />
           <h4>Git and GitHub Basics</h4>
           <p>Learn how to save versions, so if AI breaks something, you can go back to the previous version.</p>
         </div>
@@ -68,11 +69,15 @@ import { SITE } from '../../consts';
       <h3>Build Results You Can See</h3>
       <p>Put websites and forms online so other people can use them too.</p>
       <div class="services-grid">
-        <div class="service-card">
-          <h4>A Personal Website</h4>
-          <p>Build your own website and put it online for free, with a URL you can share.</p>
+        <div class="service-card"><Icon name="globe" />
+          <h4>A One-Page Personal Website</h4>
+          <p>Introduce yourself and your work on one page and put it online for free, with a URL you can share.</p>
         </div>
-        <div class="service-card">
+        <div class="service-card"><Icon name="game" />
+          <h4>A Mini Game</h4>
+          <p>Turn your own idea into a small browser game that friends can play from a link.</p>
+        </div>
+        <div class="service-card"><Icon name="form" />
           <h4>Sign-Up Form + Spreadsheet</h4>
           <p>When someone submits a web form, the data is written to a Google Sheet and you get an email notification.</p>
         </div>
@@ -82,15 +87,15 @@ import { SITE } from '../../consts';
       <h3>Let AI Handle Your Data</h3>
       <p>Practice organizing data with the spreadsheets, statements, or documents you already have.</p>
       <div class="services-grid">
-        <div class="service-card">
+        <div class="service-card"><Icon name="table" />
           <h4>Excel Data Processing</h4>
           <p>Merge and clean multiple Excel files and generate reports, saving the time you'd spend copying and pasting by hand.</p>
         </div>
-        <div class="service-card">
+        <div class="service-card"><Icon name="receipt" />
           <h4>Bookkeeping and Reconciliation Tools</h4>
           <p>Upload a statement and it automatically categorizes and totals everything, alerting you when the numbers don't add up.</p>
         </div>
-        <div class="service-card">
+        <div class="service-card"><Icon name="doc" />
           <h4>Meeting and Document Summaries</h4>
           <p>Hand recordings or long documents to AI and get key points and action items organized automatically.</p>
         </div>
@@ -100,21 +105,21 @@ import { SITE } from '../../consts';
       <h3>Assistants That Run Automatically Every Day</h3>
       <p>Set the run time and notification conditions, and let your tools work on their own.</p>
       <div class="services-grid split-grid">
-        <div class="service-card">
+        <div class="service-card"><Icon name="chart" />
           <h4>Daily Stock Report</h4>
           <p>After the market closes, it automatically compiles prices and news and sends them to your inbox.</p>
           <p><a href="/en/portfolio/up-down-stocks/">Real project: Automated Taiwan Stock Market Report</a></p>
         </div>
-        <div class="service-card">
+        <div class="service-card"><Icon name="mail" />
           <h4>Daily Email Digest Newsletter</h4>
           <p>Turn a day's worth of newsletters and notification emails into a single summary.</p>
         </div>
-        <div class="service-card">
+        <div class="service-card"><Icon name="tag" />
           <h4>Price Drop and New Listing Alerts</h4>
           <p>Automatically check shopping or rental sites and get notified when a product or listing matches your criteria.</p>
           <p><a href="/en/portfolio/apple-detector/">Real project: Apple Detector / 591 Bargain Radar</a></p>
         </div>
-        <div class="service-card">
+        <div class="service-card"><Icon name="chat" />
           <h4>LINE Reminder Notifications</h4>
           <p>Use a LINE Official Account (Messaging API) to push important reminders to yourself or your clients. LINE is the messaging app most people in Taiwan use.</p>
         </div>
@@ -128,13 +133,13 @@ import { SITE } from '../../consts';
       <h2 id="format">Course Formats</h2>
     </div>
     <div class="services-grid split-grid">
-      <div class="service-card">
+      <div class="service-card"><Icon name="users" />
         <h3>Hands-On Workshop</h3>
         <p>For people who want to learn through shared, guided steps. Start with installation and core workflows, then build a usable result based on the workshop topic.</p>
         <p><strong>Good fit:</strong> You want a practical introduction to Claude Code and AI automation.</p>
         <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">Ask About Workshops</a>
       </div>
-      <div class="service-card">
+      <div class="service-card"><Icon name="mentor" />
         <h3>One-on-One Coaching</h3>
         <p>For people with a specific workflow or tool idea. Start from your data and goal, then break down, build, and troubleshoot the solution together.</p>
         <p><strong>Good fit:</strong> You want to improve your own reports, forms, document work, or daily process.</p>
@@ -191,7 +196,7 @@ import { SITE } from '../../consts';
 </Base>
 
 <style>
-  .course-stage + .course-stage {
+  .course-stage {
     margin-top: 2rem;
   }
 

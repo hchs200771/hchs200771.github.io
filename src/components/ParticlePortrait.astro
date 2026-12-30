@@ -79,15 +79,13 @@ const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
               c: small
                 ? lum < 0.3
                   ? '#2c3d5c'
-                  : Math.random() < 0.16
-                    ? '#e86a17'
-                    : lum < 0.55
-                      ? '#546b8c'
-                      : '#7e97b5'
+                  : lum < 0.55
+                    ? '#546b8c'
+                    : '#7e97b5'
                 : lum < 0.35
                   ? '#22304a'
                   : Math.random() < 0.16
-                    ? '#e86a17'
+                    ? '#f0a500'
                     : '#8fa3bd',
             });
           }

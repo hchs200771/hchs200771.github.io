@@ -1,4 +1,7 @@
 ---
+import Icon from '../components/Icon.astro';
+import StepBadge from '../components/StepBadge.astro';
+import Pricing from '../components/services/Pricing.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -32,15 +35,15 @@ const projects = (
       <h2>這些狀況，你熟嗎？</h2>
     </div>
     <div class="pain-grid">
-      <div class="pain-card">
+      <div class="pain-card"><Icon name="receipt" />
         <p class="pain-q">「開店平台月費、抽成越來越高，版型和流程又被綁死。」</p>
         <p class="pain-a">→ 做一個自己能掌控的電商網站，功能照你的流程走。</p>
       </div>
-      <div class="pain-card">
+      <div class="pain-card"><Icon name="searchOff" />
         <p class="pain-q">「網站做好了，但 Google 上就是搜不到。」</p>
         <p class="pain-a">→ 從技術面檢查結構、速度與標記，讓搜尋引擎看得懂你的網站。</p>
       </div>
-      <div class="pain-card">
+      <div class="pain-card"><Icon name="alert" />
         <p class="pain-q">「自己用 AI 做了網站，但不確定安不安全。」</p>
         <p class="pain-a">→ 幫你健檢金鑰外洩、權限、輸入驗證等常見漏洞。</p>
       </div>
@@ -52,24 +55,24 @@ const projects = (
       <h2 id="services">我能幫你做什麼</h2>
     </div>
     <div class="services-grid split-grid">
-      <div class="service-card">
+      <div class="service-card"><Icon name="cart" />
         <h3><a href="/services/ecommerce/">電商網站建置</a></h3>
         <p>會員、庫存、結帳與訂單後台，依營運流程打造並逐階段驗收。</p>
       </div>
-      <div class="service-card">
+      <div class="service-card"><Icon name="card" />
         <h3><a href="/services/payment/">金流與第三方串接</a></h3>
         <p>驗證回呼、重複通知、逾時與失敗狀態，避免只測正常流程。</p>
       </div>
-      <div class="service-card">
+      <div class="service-card"><Icon name="search" />
         <h3><a href="/services/seo/">技術 SEO</a></h3>
         <p>檢查索引、網站結構、效能與結構化資料，修正後提供驗證方式。</p>
         <p><a class="case-link" href="/blog/seo-aeo-site-case-study/">本站就是實例：主要頁面 Lighthouse 四項 100 →</a></p>
       </div>
-      <div class="service-card">
+      <div class="service-card"><Icon name="shield" />
         <h3><a href="/services/ai-website-rescue/">AI 網站健檢與接手</a></h3>
         <p>檢視金鑰、權限、輸入驗證與部署問題，修復卡住的 AI 網站。</p>
       </div>
-      <div class="service-card">
+      <div class="service-card"><Icon name="browser" />
         <h3><a href="/services/website/">品牌與企業網站</a></h3>
         <p>清楚的服務架構、手機體驗與聯絡路徑，搭配可維護的 SEO 基礎。</p>
       </div>
@@ -78,10 +81,17 @@ const projects = (
 
   <section class="section">
     <div class="section-head">
+      <h2 id="pricing">費用參考</h2>
+    </div>
+    <Pricing />
+  </section>
+
+  <section class="section">
+    <div class="section-head">
       <h2 id="fit">這樣的需求適合找我嗎？</h2>
     </div>
     <div class="pain-grid">
-      <div class="pain-card">
+      <div class="pain-card"><Icon name="check" />
         <h3>適合</h3>
         <ul class="fit-list">
           <li>開店平台的月費、抽成或流程限制已經影響營運</li>
@@ -90,7 +100,7 @@ const projects = (
           <li>用 AI 做的網站卡住了，需要有人檢查和接手</li>
         </ul>
       </div>
-      <div class="pain-card">
+      <div class="pain-card"><Icon name="scale" />
         <h3>需要先評估</h3>
         <ul class="fit-list">
           <li>剛起步、商品不多：先比較開店平台和簡單購物車網站的長期總費用</li>
@@ -99,7 +109,7 @@ const projects = (
           <li>要搬移大量商品、會員或訂單資料</li>
         </ul>
       </div>
-      <div class="pain-card">
+      <div class="pain-card"><Icon name="cross" />
         <h3>目前不適合</h3>
         <ul class="fit-list">
           <li>希望保證 Google 排名：我能改善技術面，但沒有人能保證名次</li>
@@ -132,25 +142,25 @@ const projects = (
     </div>
     <ol class="flow">
       <li>
-        <span class="flow-no" aria-hidden="true">1</span>
+        <StepBadge n={1} />
         <h3>需求訪談</h3>
         <p>先聊你的生意和目標，確認真正要解決的問題。</p>
         <p class="flow-out">確認：要解決的問題與目標</p>
       </li>
       <li>
-        <span class="flow-no" aria-hidden="true">2</span>
+        <StepBadge n={2} />
         <h3>提案報價</h3>
         <p>列清楚交付範圍、時程與費用，沒寫的不會變成追加。</p>
         <p class="flow-out">產出：範圍、時程與報價</p>
       </li>
       <li>
-        <span class="flow-no" aria-hidden="true">3</span>
+        <StepBadge n={3} />
         <h3>開發與驗收</h3>
         <p>分階段交付，每一階段都能看到可以操作的版本。</p>
         <p class="flow-loop">每階段：交付 → 試用 → 回饋</p>
       </li>
       <li>
-        <span class="flow-no" aria-hidden="true">4</span>
+        <StepBadge n={4} />
         <h3>上線與維護</h3>
         <p>協助部署上線，維護範圍事先講好。</p>
         <p class="flow-out">產出：上線網站與維護約定</p>
@@ -165,7 +175,7 @@ const projects = (
     <div class="faq">
       <details>
         <summary>費用怎麼算？</summary>
-        <p>依功能範圍報價。先免費聊需求，確認範圍後再給正式報價。市場行情和比價重點，可以先看〈<a class="case-link" href="/blog/website-cost/">網站製作費用怎麼算？</a>〉。</p>
+        <p>各項服務的參考價格列在<a class="case-link" href="#pricing">費用參考</a>。先免費聊需求，確認範圍後再給正式報價。市場行情和比價重點，可以先看〈<a class="case-link" href="/blog/website-cost/">網站製作費用怎麼算？</a>〉。</p>
       </details>
       <details>
         <summary>用開店平台不就好了，為什麼要自己做？</summary>

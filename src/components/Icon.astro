@@ -1,0 +1,15 @@
+---
+import { icons, type IconName } from '../data/icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+}
+
+const { name, size = 56 } = Astro.props;
+---
+
+<svg class="icon" viewBox="0 0 56 56" width={size} height={size} fill="none" aria-hidden="true" focusable="false">
+  <circle class="icon-disc" cx="36" cy="36" r="17"></circle>
+  <g class="icon-line" transform="translate(2 2) scale(1.75)" set:html={icons[name]} />
+</svg>

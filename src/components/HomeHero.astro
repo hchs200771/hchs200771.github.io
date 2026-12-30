@@ -1,6 +1,6 @@
 ---
 import ParticlePortrait from './ParticlePortrait.astro';
-import { SITE } from '../consts';
+import HomeServices from './HomeServices.astro';
 import { getTagGroups, getTagGroupsEn, tagPath, tagPathEn } from '../blog';
 import type { Lang } from '../i18n';
 
@@ -13,26 +13,11 @@ const en = lang === 'en';
 const sub = en
   ? 'I’m Max, a backend engineer with years of e-commerce experience. I teach people to automate everyday work and build websites for businesses.'
   : '我是 Max，多年電商網站開發經驗。\n可以教你用 AI 自動化日常工作\n也可以為你的品牌打造兼顧金流、資安與 SEO 的網站。';
-const line = SITE.social.line;
-const searchHref = line || (en ? '/en/contact/' : '/contact/');
-const searchLabel = line ? (en ? 'Message me on LINE' : '加 LINE 聊聊') : en ? 'Contact me' : '聯絡我';
-const placeholder = en ? 'I want to automate ___, or I need a website that makes money…' : '想把 ＿＿ 工作自動化，或做個賺錢的網站嗎？';
 const wanted = en
   ? ['Website Management', 'SEO', 'E-commerce', 'Information Security', 'AI Agent']
   : ['網站經營', 'SEO', '電商', '資訊安全', 'AI Agent'];
 const groups = new Map(en ? await getTagGroupsEn() : await getTagGroups());
 const topics = wanted.filter((t) => (groups.get(t)?.length ?? 0) > 0).map((t) => ({ name: t, href: (en ? tagPathEn : tagPath)(t) }));
-const links = en
-  ? [
-      ['AI coaching', '/en/courses/'],
-      ['Development services', '/en/services/'],
-      ['Latest articles', '/en/blog/'],
-    ]
-  : [
-      ['了解 AI 課程', '/courses/'],
-      ['了解接案服務', '/services/'],
-      ['讀最新文章', '/blog/'],
-    ];
 ---
 
 <section class="home-hero">
@@ -56,52 +41,43 @@ const links = en
       <ParticlePortrait lang={lang} size="sm" />
       <p class="hero-sub">{sub}</p>
     </div>
-    <div class="hero-search-row">
-      <a
-        class="hero-search"
-        href={searchHref}
-        target={line ? '_blank' : undefined}
-        rel={line ? 'noopener' : undefined}
-      >
-        <span class="hero-search-text">{placeholder}</span>
-        <span class="hero-search-btn">{searchLabel}</span>
-      </a>
-      <nav class="hero-topics" aria-label={en ? 'Popular topics' : '熱門主題'}>
-        <span class="hero-topics-label" aria-hidden="true">{en ? 'Topics' : '熱門主題'}</span>
-        <ul>
-          {
-            topics.map((t) => (
-              <li>
-                <a href={t.href}>#{t.name}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-    </div>
-    <p class="hero-links">
+  </div>
+
+  <HomeServices lang={lang} />
+
+  <nav class="hero-topics" aria-label={en ? 'Popular topics' : '熱門主題'}>
+    <span class="hero-topics-label" aria-hidden="true">{en ? 'Topics' : '熱門主題'}</span>
+    <ul>
       {
-        links.map(([label, href], i) => (
-          <>
-            {i > 0 && ' · '}
-            <a href={href}>{label}</a>
-          </>
+        topics.map((t) => (
+          <li>
+            <a href={t.href}>#{t.name}</a>
+          </li>
         ))
       }
-    </p>
-  </div>
+    </ul>
+  </nav>
 </section>
 
 <style>
   .home-hero {
     position: relative;
-    padding: 1.75rem 0 0;
+    isolation: isolate;
+    padding: 3.5rem 0 3rem;
   }
   .hero-inner {
     position: relative;
     max-width: 760px;
     margin: 0 auto;
     text-align: center;
+  }
+  /* 深色滿版底往下延伸，讓兩張入口卡壓在交界上 */
+  .hero-inner::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -3.5rem calc(50% - 50vw) -9rem;
+    background: var(--dark-gradient);
   }
   .hero-h1 {
     font-size: clamp(2rem, 5.5vw, 3.4rem);
@@ -126,69 +102,20 @@ const links = en
     flex: none;
     max-width: 150px;
   }
+  /* 頭像粒子是深藍色，在深色主視覺上要墊白底才看得清楚 */
+  .hero-intro :global(.particle-box) {
+    background: var(--bg);
+  }
   .hero-sub {
     color: var(--text-muted);
     font-size: 1.06rem;
     margin: 0;
     white-space: pre-line;
   }
-  .hero-search {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 0.45rem 0.45rem 0.45rem 1.4rem;
-    background: var(--bg-soft);
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    box-shadow: 0 2px 10px rgb(34 48 74 / 0.08);
-    text-align: left;
-    text-decoration: none;
-  }
-  .hero-search:hover {
-    border-color: var(--accent);
-  }
-  .hero-search-text {
-    color: var(--text-muted);
-    font-size: 0.98rem;
-    text-wrap: balance;
-  }
-  .hero-search-btn {
-    flex: none;
-    padding: 0.7rem 1.3rem;
-    border-radius: 999px;
-    background: var(--accent);
-    color: var(--primary-text);
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  /* 連到 LINE 時按鈕用品牌綠 */
-  .hero-search[href*='lin.ee'] .hero-search-btn,
-  .hero-search[href*='line.me'] .hero-search-btn {
-    background: var(--line);
-    color: var(--line-text);
-  }
-  .hero-links {
-    margin: 1.1rem 0 0;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-  }
-  .hero-links a {
-    text-decoration: none;
-  }
-  .hero-search-row {
-    position: relative;
-    max-width: 600px;
-    margin: 0 auto;
-  }
-  .hero-search-row .hero-search {
-    margin: 0;
-  }
   .hero-topics {
-    margin-top: 0.9rem;
+    margin-top: 1.5rem;
     font-size: 0.8rem;
+    text-align: center;
   }
   .hero-topics-label {
     display: block;
@@ -231,29 +158,7 @@ const links = en
   @media (prefers-reduced-motion: reduce) {
     .hero-topics a { animation: none; }
   }
-  @media (min-width: 1100px) {
-    .hero-topics {
-      position: absolute;
-      left: 100%;
-      top: 50%;
-      transform: translateY(-50%);
-      margin: 0 0 0 1.5rem;
-      width: max-content;
-      text-align: left;
-    }
-    .hero-topics ul {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
   @media (max-width: 560px) {
-    .hero-search {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.7rem;
-      padding: 1rem;
-      border-radius: 20px;
-    }
     .hero-intro {
       gap: 0.9rem;
     }
@@ -262,12 +167,6 @@ const links = en
     }
     .hero-sub {
       font-size: 0.95rem;
-    }
-    .hero-search-text {
-      font-size: 0.92rem;
-    }
-    .hero-search-btn {
-      text-align: center;
     }
   }
 </style>
