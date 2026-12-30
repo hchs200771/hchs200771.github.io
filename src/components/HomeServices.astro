@@ -52,7 +52,7 @@ const cards = en
   : [
       {
         id: 'course',
-        title: '每天都在做一樣又繁瑣的工作嗎？',
+        title: '每天都在做<wbr>重複繁瑣的工作？',
         lead: '你需要的是工作流程自動化。',
         results: [
           {
@@ -69,7 +69,7 @@ const cards = en
       },
       {
         id: 'website',
-        title: '想做個賺錢的網站嗎？',
+        title: '想要一個幫你賺錢的網站？',
         results: [
           {
             crumb: 'services',
@@ -95,7 +95,7 @@ const line = SITE.social.line;
     cards.map((card) => (
       <section class="path" aria-labelledby={`path-${card.id}`} data-track-location={`home_${card.id}`}>
         <Icon name={card.id === 'course' ? 'robot' : 'store'} size={64} />
-        <h2 id={`path-${card.id}`}>{card.title}</h2>
+        <h2 id={`path-${card.id}`} set:html={card.title} />
         {card.lead && <p class="lead">{card.lead}</p>}
         {card.id === 'website' && (
           <p class="lead prices">
@@ -130,6 +130,12 @@ const line = SITE.social.line;
 </div>
 
 <style>
+  /* 中文標題只在 <wbr> 換行，避免拆開詞語；放不下時才強制換行 */
+  .path h2 {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
   .paths {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

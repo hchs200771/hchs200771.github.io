@@ -492,6 +492,15 @@ a.btn[href*='line.me']:hover {
   margin-bottom: 1.5rem;
 }
 
+/* 作品頁的 CTA 在 .prose 裡，避免被內文的標題間距與深色字蓋過 */
+.prose .cta-band h2 {
+  margin-top: 0;
+}
+
+.prose .cta-band p {
+  color: var(--text-muted);
+}
+
 .cta-band .cta-row {
   display: flex;
   gap: 1rem;
