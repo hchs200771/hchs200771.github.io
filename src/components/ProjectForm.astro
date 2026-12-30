@@ -1,0 +1,382 @@
+---
+import { SITE } from '../consts';
+import { UI, localizedPath, type Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+
+// value 必須和 apps-script/forms.gs 的 service 選項完全相同，否則後端會退回
+type Option = [value: string, en: string];
+type Choice = { key: string; label: string; multi?: boolean; options: Option[] };
+const steps: { title: string; choices: Choice[] }[] = [
+  {
+    title: en ? 'What do you need?' : '你需要什麼？',
+    choices: [
+      {
+        key: 'needs', label: en ? 'Services (choose any)' : '需求類型（可複選）', multi: true,
+        options: [['形象網站', 'Business website'], ['電商網站', 'E-commerce website'], ['金流串接', 'Payment integration'], ['技術 SEO', 'Technical SEO'], ['資安健檢', 'Security review'], ['既有網站改版或維護', 'Redesign or maintenance'], ['其他', 'Something else']],
+      },
+      {
+        key: 'status', label: en ? 'Where are you now?' : '目前狀況',
+        options: [['還沒有網站', 'No website yet'], ['有網站，想改版', 'Have a site, want a redesign'], ['用開店平台，想換自架', 'Moving off a store platform'], ['只需要單一功能', 'Need one specific feature'], ['其他', 'Other']],
+      },
+      {
+        key: 'goal', label: en ? 'Main goal' : '最重要的目標',
+        options: [['建立品牌信任', 'Build trust in the brand'], ['接到詢問或預約', 'Get inquiries or bookings'], ['線上銷售', 'Sell online'], ['其他', 'Other']],
+      },
+    ],
+  },
+  {
+    title: en ? 'Budget and timeline' : '預算與時程',
+    choices: [
+      {
+        key: 'budget', label: en ? 'Budget (NT$)' : '預算區間（新台幣）',
+        options: [['2 萬以下', 'Under 20,000'], ['2–5 萬', '20,000–50,000'], ['5–15 萬', '50,000–150,000'], ['15 萬以上', 'Over 150,000'], ['還不確定', 'Not sure yet']],
+      },
+      {
+        key: 'timeline', label: en ? 'Launch' : '希望上線時間',
+        options: [['1 個月內', 'Within 1 month'], ['1–3 個月', '1–3 months'], ['3 個月以上', '3 months or more'], ['還不確定', 'Not sure yet']],
+      },
+    ],
+  },
+];
+const total = steps.length + 1;
+const text = en
+  ? {
+      heading: 'Tell me about your website project', intro: 'Three short steps, mostly taps.', step: (n: number) => `Step ${n} of ${total}`,
+      contact: 'How do I reach you?', name: 'Name', email: 'Email', url: 'Current website (optional)', detail: 'Anything else? (optional)',
+      back: 'Back', next: 'Next', submit: 'Send inquiry', privacy: 'I use these details only to reply to you. See the ', policy: 'Privacy Policy',
+      noscript: 'This form needs JavaScript. Please email me instead: ',
+      messages: { missing: 'Please choose one option for: ', contact: 'Please enter your name and a valid email.', sending: 'Sending…', error: 'Your inquiry did not go through. Please try again, or contact me on LINE or by email.', busy: 'Too many inquiries right now. Please try again in 10 minutes, or contact me on LINE.', ref: 'Reference: ' },
+      doneTitle: 'Inquiry received', done: 'I reply by email within 1 business day with questions about the scope or a suggested next step. There is no charge or commitment at this stage.',
+    }
+  : {
+      heading: '填需求表單', intro: '3 個步驟，大多點選就好。', step: (n: number) => `第 ${n} 步，共 ${total} 步`,
+      contact: '怎麼聯絡你？', name: '稱呼', email: 'Email', url: '現有網站網址（選填）', detail: '想補充的事（選填）',
+      back: '上一步', next: '下一步', submit: '送出詢問', privacy: '這些資料只用來回覆你的詢問，詳見', policy: '隱私權政策',
+      noscript: '這份表單需要啟用 JavaScript，也可以直接寄信給我：',
+      messages: { missing: '還沒選：', contact: '請填寫稱呼和正確的 Email。', sending: '傳送中…', error: '沒有送出成功，請再試一次，或改用 LINE、Email 聯絡我。', busy: '目前詢問較多，請 10 分鐘後再試，或改用 LINE 聯絡我。', ref: '詢問編號：' },
+      doneTitle: '收到你的詢問了', done: '我會在 1 個工作天內用 Email 回覆，跟你確認需求範圍或建議下一步。這個階段不收費，也不用先決定要不要合作。',
+    };
+---
+
+<section id="project-form" class="project-form" aria-labelledby="project-form-heading" data-track-location="project-form">
+  <h2 id="project-form-heading">{text.heading}</h2>
+  <p>{text.intro}{en && ' '}{UI[lang].replyNote}</p>
+  <noscript><p>{text.noscript}<a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></noscript>
+
+  <form novalidate hidden data-endpoint={SITE.formEndpoint} data-messages={JSON.stringify(text.messages)}>
+    {
+      steps.map((step, i) => (
+        <div class="step" data-step hidden={i > 0}>
+          <h3 tabindex="-1"><span class="step-count">{text.step(i + 1)}</span>{step.title}</h3>
+          {step.choices.map((c) => (
+            <fieldset data-label={c.label}>
+              <legend>{c.label}</legend>
+              <div class="chips">
+                {c.options.map(([value, label]) => (
+                  <label>
+                    <input type={c.multi ? 'checkbox' : 'radio'} name={c.key} value={value} />
+                    <span>{en ? label : value}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+        </div>
+      ))
+    }
+    <div class="step" data-step hidden>
+      <h3 tabindex="-1"><span class="step-count">{text.step(total)}</span>{text.contact}</h3>
+      <div class="fields">
+        <label>{text.name}<input name="name" autocomplete="name" maxlength="50" required /></label>
+        <label>{text.email}<input name="email" type="email" autocomplete="email" maxlength="120" required /></label>
+        <label>{text.url}<input name="url" inputmode="url" autocomplete="url" maxlength="300" /></label>
+        <label>{text.detail}<textarea name="detail" rows="4" maxlength="2000"></textarea></label>
+      </div>
+      <div class="trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="website" /></div>
+      <p class="privacy">{text.privacy}<a href={localizedPath('/privacy/', lang)}>{text.policy}</a>{en ? '.' : '。'}</p>
+    </div>
+    <p class="form-status" role="status"></p>
+    <div class="form-actions">
+      <button type="button" class="btn" data-back hidden>{text.back}</button>
+      <button type="submit" class="btn primary" data-next={text.next} data-submit={text.submit}>{text.next}</button>
+    </div>
+  </form>
+
+  <div class="form-done" hidden>
+    <h3 tabindex="-1">{text.doneTitle}</h3>
+    <p>{text.done}</p>
+    <p data-ref></p>
+  </div>
+</section>
+
+<script>
+  function setupForm() {
+    const root = document.getElementById('project-form');
+    const form = root?.querySelector('form');
+    if (!root || !form || form.dataset.ready) return;
+    form.dataset.ready = 'true';
+    form.hidden = false;
+
+    const messages = JSON.parse(form.dataset.messages!) as Record<string, string>;
+    const steps = [...form.querySelectorAll<HTMLElement>('[data-step]')];
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
+    const next = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    let current = 0;
+
+    const show = (index: number) => {
+      current = index;
+      steps.forEach((step, i) => (step.hidden = i !== index));
+      back.hidden = index === 0;
+      next.textContent = (index === steps.length - 1 ? next.dataset.submit : next.dataset.next) ?? '';
+      status.textContent = '';
+      steps[index].querySelector('h3')?.focus();
+    };
+
+    /** 回傳錯誤訊息；沒有錯誤就是空字串 */
+    const check = () => {
+      const missing = [...steps[current].querySelectorAll('fieldset')].filter((f) => !f.querySelector(':checked'));
+      if (missing.length) {
+        missing[0].querySelector('input')?.focus();
+        return messages.missing + missing.map((f) => f.dataset.label).join(document.documentElement.lang === 'en' ? ', ' : '、');
+      }
+      const invalid = [...steps[current].querySelectorAll<HTMLInputElement>('input[required]')].find(
+        (input) => !input.value.trim() || !input.checkValidity(),
+      );
+      invalid?.focus();
+      return invalid ? messages.contact : '';
+    };
+
+    back.addEventListener('click', () => show(current - 1));
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (next.disabled) return;
+      const problem = check();
+      if (problem) {
+        status.textContent = problem;
+        return;
+      }
+      if (current < steps.length - 1) {
+        show(current + 1);
+        return;
+      }
+
+      const data = new FormData(form);
+      const fields: Record<string, unknown> = { needs: data.getAll('needs') };
+      for (const key of ['status', 'goal', 'budget', 'timeline', 'name', 'email', 'url', 'detail']) fields[key] = data.get(key);
+
+      next.disabled = back.disabled = true;
+      status.textContent = messages.sending;
+      try {
+        // text/plain 避免瀏覽器先送 CORS 預檢，Apps Script 不支援
+        const response = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ type: 'service', website: data.get('website'), fields }),
+          signal: AbortSignal.timeout(30000),
+        });
+        const result = await response.json();
+        if (!result.ok) throw new Error(result.error);
+        form.hidden = true;
+        const done = root.querySelector<HTMLElement>('.form-done')!;
+        done.hidden = false;
+        if (result.ref) done.querySelector('[data-ref]')!.textContent = messages.ref + result.ref;
+        done.querySelector('h3')?.focus();
+        // 訪客同意分析後才會有 gtag；只記事件，不帶表單內容
+        (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.('event', 'generate_lead', { form: 'service' });
+      } catch (error) {
+        status.textContent = error instanceof Error && error.message === 'rate_limited' ? messages.busy : messages.error;
+      } finally {
+        next.disabled = back.disabled = false;
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupForm);
+</script>
+
+<style>
+  .project-form {
+    margin-bottom: 3rem;
+    scroll-margin-top: 6rem;
+  }
+
+  form,
+  .form-done {
+    margin-top: 1.25rem;
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: 0 2px 8px rgba(31, 41, 51, 0.06);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  /* 切換步驟時會捲到標題，要避開固定在上方的導覽列 */
+  h3,
+  input,
+  textarea {
+    scroll-margin-top: 7rem;
+  }
+
+  h3:focus {
+    outline: none;
+  }
+
+  .step-count {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--accent-dim);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+  }
+
+  fieldset {
+    margin-top: 1.25rem;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .chips label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .chips input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .chips span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--bg);
+  }
+
+  .chips input:checked + span {
+    border-color: var(--text);
+    background: var(--accent);
+    color: var(--primary-text);
+    font-weight: 600;
+  }
+
+  .chips input:focus-visible + span {
+    outline: 3px solid var(--serp-link);
+    outline-offset: 2px;
+  }
+
+  .fields {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .fields label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+  }
+
+  .fields :is(input, textarea) {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--plate-faint);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-weight: 400;
+  }
+
+  .trap {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .privacy {
+    margin-top: 1rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .privacy a {
+    text-decoration: underline;
+  }
+
+  .form-status {
+    min-height: 1.75em;
+    margin-top: 1rem;
+    color: var(--accent-dim);
+    font-weight: 600;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+  }
+
+  .form-actions .btn {
+    min-height: 44px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .form-actions .btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  @media (min-width: 700px) {
+    .fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fields label:nth-child(n + 3) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .project-form,
+    h3,
+    input,
+    textarea {
+      scroll-margin-top: 11.5rem;
+    }
+
+    form,
+    .form-done {
+      padding: 1.25rem;
+    }
+  }
+</style>

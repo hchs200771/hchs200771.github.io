@@ -5,6 +5,11 @@ url: https://maxdoit.com/slope-monitor-demo/
 cover: ../../assets/portfolio/slope-monitor.jpg
 tags: [Monitoring Alerts, 3D Digital Twin, Data Visualization, Web App]
 order: 1
+summary:
+  problem: "Monitoring data sits in different vendors’ systems and spreadsheets, so engineers piece it together before deciding whether to raise an alert."
+  solution: "Instruments, maps, rainfall and 3D point clouds share one platform with three-level threshold alerts."
+  result: "You can see at once which instrument passed its threshold, which way it is moving and whether rainfall is related."
+  status: "Public demo site. The work sites and monitoring data are fictional."
 ---
 
 ## The problem this project solves

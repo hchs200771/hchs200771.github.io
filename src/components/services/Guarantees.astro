@@ -1,0 +1,24 @@
+---
+import Icon from '../Icon.astro';
+import { guarantees } from '../../data/guarantees';
+import type { Lang } from '../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+---
+
+<div class="services-grid split-grid">
+  {
+    guarantees.map((g) => (
+      <div class="service-card">
+        <Icon name={g.icon} />
+        <h3>{en ? g.titleEn : g.title}</h3>
+        <p>{en ? g.textEn : g.text}</p>
+      </div>
+    ))
+  }
+</div>

@@ -38,6 +38,8 @@ const portfolioSchema = ({ image }: SchemaContext) => z.object({
   // 從作品檔案指向 src/assets/portfolio/ 的相對路徑
   // 沒有可公開的截圖就省略，卡片與作品頁不顯示圖片
   cover: image().optional(),
+  // 每個案例固定用同一組摘要：難題、做法、成果、現況
+  summary: z.object({ problem: z.string(), solution: z.string(), result: z.string(), status: z.string() }),
   tags: z.array(z.string()).default([]),
   // 數字越小排越前面
   order: z.number().default(99),

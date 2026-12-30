@@ -2,11 +2,14 @@
 import Icon from '../../components/Icon.astro';
 import StepBadge from '../../components/StepBadge.astro';
 import Pricing from '../../components/services/Pricing.astro';
+import Guarantees from '../../components/services/Guarantees.astro';
+import ServicesHero from '../../components/services/ServicesHero.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PortfolioCard from '../../components/PortfolioCard.astro';
 import { SITE } from '../../consts';
+import { UI } from '../../i18n';
 
 const projects = (
   await getCollection(
@@ -22,17 +25,7 @@ const projects = (
   bodyClass="theme-services"
   description="A website should look polished and handle real customer orders. Engineering-led e-commerce, business websites, payment integration and technical SEO."
 >
-  <section class="hero" data-track-location={SITE.ga4Id ? 'hero' : undefined}>
-    <p class="kicker">Website Development · E-commerce Website Development</p>
-    <h1>A website should look polished<br /><span>and handle real customer orders.</span></h1>
-    <p class="lede">
-      From product and member data to payment callbacks, order states and admin permissions, every layer is designed to production engineering standards. AI speeds up development; testing, acceptance and maintainable architecture complete the delivery.
-    </p>
-    <div class="cta-row">
-      <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">Book a consultation</a>
-      <a class="btn" href="/en/portfolio/">View my work</a>
-    </div>
-  </section>
+  <ServicesHero lang="en" />
 
   <section class="section">
     <div class="section-head">
@@ -65,7 +58,7 @@ const projects = (
       </div>
       <div class="service-card"><Icon name="card" />
         <h3><a href="/en/services/payment/">Payment & Third-Party Integration</a></h3>
-        <p>Handle callback verification, duplicate notifications, timeouts and failures beyond the happy path.</p>
+        <p>Failed payments, duplicate notifications and timeouts are handled and tested, so orders match the money received.</p>
       </div>
       <div class="service-card"><Icon name="search" />
         <h3><a href="/en/services/seo/">Technical SEO</a></h3>
@@ -88,6 +81,13 @@ const projects = (
       <h2 id="pricing">Pricing</h2>
     </div>
     <Pricing lang="en" />
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 id="guarantees">What You Can Count On</h2>
+    </div>
+    <Guarantees lang="en" />
   </section>
 
   <section class="section">
@@ -187,7 +187,7 @@ const projects = (
       </details>
       <details>
         <summary>Who do I contact if something goes wrong after launch?</summary>
-        <p>Me. What maintenance covers and how I respond will be spelled out clearly before we start working together.</p>
+        <p>Me. Website builds come with a 2-year warranty: defects in the agreed scope are fixed free of charge. Ongoing maintenance beyond that is spelled out before we start.</p>
       </details>
       <details>
         <summary>Who owns the website once it's built?</summary>
@@ -213,8 +213,9 @@ const projects = (
     <p>Add me on LINE and briefly describe your situation — I'll first help you assess the right approach.</p>
     <div class="cta-row">
       <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">Book a consultation</a>
-      <a class="btn" href="/en/contact/">Other ways to contact me</a>
+      <a class="btn" href="/en/contact/#project-form">Fill in the project form</a>
     </div>
+    <p class="reply-note">{UI.en.replyNote}</p>
   </section>
 </Base>
 

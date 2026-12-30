@@ -2,11 +2,14 @@
 import Icon from '../components/Icon.astro';
 import StepBadge from '../components/StepBadge.astro';
 import Pricing from '../components/services/Pricing.astro';
+import Guarantees from '../components/services/Guarantees.astro';
+import ServicesHero from '../components/services/ServicesHero.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PortfolioCard from '../components/PortfolioCard.astro';
 import { SITE } from '../consts';
+import { UI } from '../i18n';
 
 const projects = (
   await getCollection('portfolio', ({ data }) => data.tags.includes('電商') || data.client)
@@ -18,17 +21,7 @@ const projects = (
   bodyClass="theme-services"
   description="網站做得漂亮，也要經得起真正的客戶下單。以正式工程方法建置電商、品牌網站、金流串接與技術 SEO。"
 >
-  <section class="hero" data-track-location={SITE.ga4Id ? 'hero' : undefined}>
-    <p class="kicker">網站製作・電商網站架設</p>
-    <h1>網站做得漂亮，<br /><span>也要經得起真正的客戶下單。</span></h1>
-    <p class="lede">
-      從商品與會員資料，到付款回呼、訂單狀態和管理權限，每個環節都按正式工程標準設計。用 AI 加速開發，並以測試、驗收和可維護的架構交付。
-    </p>
-    <div class="cta-row">
-      <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">預約需求諮詢</a>
-      <a class="btn" href="/portfolio/">看作品</a>
-    </div>
-  </section>
+  <ServicesHero />
 
   <section class="section">
     <div class="section-head">
@@ -61,7 +54,7 @@ const projects = (
       </div>
       <div class="service-card"><Icon name="card" />
         <h3><a href="/services/payment/">金流與第三方串接</a></h3>
-        <p>驗證回呼、重複通知、逾時與失敗狀態，避免只測正常流程。</p>
+        <p>付款失敗、重複通知、連線逾時都會處理和測試，讓訂單與收款對得上。</p>
       </div>
       <div class="service-card"><Icon name="search" />
         <h3><a href="/services/seo/">技術 SEO</a></h3>
@@ -84,6 +77,13 @@ const projects = (
       <h2 id="pricing">費用參考</h2>
     </div>
     <Pricing />
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 id="guarantees">合作保障</h2>
+    </div>
+    <Guarantees />
   </section>
 
   <section class="section">
@@ -183,7 +183,7 @@ const projects = (
       </details>
       <details>
         <summary>上線後有問題找誰？</summary>
-        <p>找我。維護內容和回應方式會在合作前寫清楚。</p>
+        <p>找我。網站建置案保固 2 年，約定範圍內的功能出錯會免費修好。保固以外的維護內容，會在合作前寫清楚。</p>
       </details>
       <details>
         <summary>網站做好後，所有權歸誰？</summary>
@@ -209,8 +209,9 @@ const projects = (
     <p>加 LINE 簡單說明狀況，我會先幫你評估適合的做法。</p>
     <div class="cta-row">
       <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">預約需求諮詢</a>
-      <a class="btn" href="/contact/">其他聯絡方式</a>
+      <a class="btn" href="/contact/#project-form">填需求表單</a>
     </div>
+    <p class="reply-note">{UI.zh.replyNote}</p>
   </section>
 </Base>
 

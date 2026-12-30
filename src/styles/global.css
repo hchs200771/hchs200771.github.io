@@ -151,6 +151,21 @@ a:hover {
   color: var(--accent-dim);
 }
 
+/* 「聯絡我」做成按鈕，每頁都看得到詢問入口 */
+.nav-links .nav-cta,
+.nav-links .nav-cta:hover,
+.nav-links .nav-cta.active {
+  padding-inline: 1.1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+.nav-links .nav-cta:hover {
+  background: var(--accent-hover);
+}
+
 /* ---- 導覽列子選單：滑過時像翻蓋一樣從上緣往下翻開 ---- */
 .nav-links > li {
   position: relative;
@@ -844,6 +859,27 @@ a.btn[href*='line.me']:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
+}
+
+.footer-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.footer-services a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.reply-note {
+  margin-top: 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
 }
 
 .footer-policy {

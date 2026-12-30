@@ -30,9 +30,9 @@ export const services = [
     faqsEn: [['Do you guarantee rankings?', 'No. Rankings depend on many factors; this service focuses on verifiable technical and indexing issues.'], ['Will you need Search Console access?', 'To review indexing and search performance, you will need to grant appropriate Search Console access.']],
   },
   {
-    slug: 'payment', seoTitle: '金流串接｜付款回呼、重複通知與對帳處理', seoTitleEn: 'Payment Integration: Callbacks, Retries and Reconciliation', category: '金流與第三方串接', categoryEn: 'Payment & API Integration',
+    slug: 'payment', seoTitle: '金流串接｜付款通知、訂單狀態與對帳處理', seoTitleEn: 'Payment Integration: Notifications, Orders and Reconciliation', category: '金流與第三方串接', categoryEn: 'Payment & API Integration',
     title: '讓付款通知與訂單狀態一致，例外情況也有清楚處理方式', titleEn: 'Keep payment notifications and order states in sync, including edge cases',
-    description: '整合金流、登入、簡訊與通知服務，並處理回呼驗證、重送與錯誤紀錄。', descriptionEn: 'Integrate payment, login, SMS and notification services with verified callbacks, retries and error logs.',
+    description: '整合金流、登入、簡訊與通知服務，付款失敗、重複通知也有對應處理與紀錄。', descriptionEn: 'Integrate payment, login, SMS and notification services with handling and logs for failed payments and duplicate notifications.',
     problem: '付款成功卻沒有建立訂單、重複回呼造成重複處理，或串接只在正常流程測得通。', problemEn: 'A successful payment fails to create an order, duplicate callbacks trigger repeat actions, or integrations are tested only on the happy path.',
     deliverables: ['依服務商文件設計 API 串接', '驗證回呼簽章與付款狀態', '處理逾時、重試、重複通知與失敗紀錄', '測試情境、部署與維護交接說明'], deliverablesEn: ['Integrate APIs against provider documentation', 'Verify callback signatures and payment states', 'Handle timeouts, retries, duplicate notices and failure logs', 'Test scenarios, deployment and maintenance handover'],
     evidence: '以後端工程方式處理資料驗證、狀態轉換與可追蹤紀錄；實際服務商與環境依需求確認。', evidenceEn: 'Backend engineering practices cover data validation, state transitions and traceable logs. Providers and environments are confirmed per project.',

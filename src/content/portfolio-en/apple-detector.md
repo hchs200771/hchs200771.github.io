@@ -5,6 +5,11 @@ url: https://maxdoit.com/apple-detector/
 cover: ../../assets/portfolio/apple-detector.jpg
 tags: [Real Estate, Web Scraping, Automation]
 order: 5
+summary:
+  problem: "Hundreds of listings appear on 591 every day, good ones go fast and it is hard to tell whether a price is fair."
+  solution: "A daily scan of new and reduced listings, each compared with registered sale prices, with risky ones filtered out."
+  result: "An email goes out only when the discount passes a threshold, with the sales used for comparison."
+  status: "Personal project with a public site."
 ---
 
 ## The problem this project solves

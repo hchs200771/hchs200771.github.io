@@ -5,6 +5,11 @@ url: https://maxdoit.com/slope-monitor-demo/
 cover: ../../assets/portfolio/slope-monitor.jpg
 tags: [監測預警, 3D 數位孿生, 資料視覺化, Web App]
 order: 1
+summary:
+  problem: "監測資料散在不同廠商的系統與 Excel，工程師得自己拼湊才能判斷要不要通報。"
+  solution: "把儀器、地圖、降雨與 3D 點雲放進同一個平台，加上三級管理值預警。"
+  result: "哪支儀器超過管理值、位移往哪個方向、跟降雨有沒有關係，打開就看得到。"
+  status: "公開示範站，工區與監測資料都是虛構的。"
 ---
 
 ## 這個專案在解決什麼

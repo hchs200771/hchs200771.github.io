@@ -191,6 +191,7 @@ const footerSocialLinks = [
                 <a
                   href={item.href}
                   class:list={{
+                    'nav-cta': item.href === lp('/contact/'),
                     active:
                       item.href === lp('/')
                         ? currentPath === lp('/')
@@ -232,6 +233,11 @@ const footerSocialLinks = [
     </main>
 
     <footer class="site-footer" data-track-location={SITE.ga4Id ? 'footer' : undefined}>
+      <nav class="container footer-services" aria-label={t.footerServices}>
+        <a href={lp('/courses/')}>{t.nav.courses}</a>
+        {services.map((s) => <a href={lp(`/services/${s.slug}/`)}>{lang === 'en' ? s.categoryEn : s.category}</a>)}
+        <a href={lp('/services/#pricing')}>{lang === 'en' ? 'Pricing' : '費用參考'}</a>
+      </nav>
       <div class="container footer-inner">
         <p>© {new Date().getFullYear()} {SITE.author}</p>
         <div class="footer-policy">

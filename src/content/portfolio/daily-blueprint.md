@@ -5,6 +5,11 @@ url: https://habit.maxdoit.com/
 cover: ../../assets/portfolio/daily-blueprint.jpg
 tags: [習慣養成, 目標管理, Web App]
 order: 4
+summary:
+  problem: "目標太大不知道今天做什麼，漏掉一天就放棄，也看不到進步。"
+  solution: "把目標拆成今天的一步，搭配每日打卡、挑戰與定期回顧。"
+  result: "同一個畫面看得到連續天數、累積天數與目標進度；漏掉一天，挑戰不會歸零。"
+  status: "已上線，開放免費註冊。"
 ---
 
 ## 這個專案在解決什麼

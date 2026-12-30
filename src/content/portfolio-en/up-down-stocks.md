@@ -5,6 +5,11 @@ url: https://maxdoit.com/100-up-and-down-stocks/
 cover: ../../assets/portfolio/up-down-stocks.jpg
 tags: [Investing Tool, AI Analysis, Data Visualization, Automation]
 order: 3
+summary:
+  problem: "Sorting strong and weak stocks after each market close takes over an hour, and things still get missed."
+  solution: "One command gathers the data, has AI explain sector moves, then adds holdings and money rotation."
+  result: "One report, sent by email and published as an interactive web page."
+  status: "Personal project with a public web report."
 ---
 
 ## The problem this project solves

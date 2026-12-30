@@ -5,6 +5,11 @@ url: https://maxdoit.com/rrg-radar/
 cover: ../../assets/portfolio/rrg-radar.jpg
 tags: [Investing Tool, Data Visualization, Automation]
 order: 6
+summary:
+  problem: "Signals of money rotating between markets are scattered across dozens of tickers."
+  solution: "Data is fetched automatically and each asset’s strength and momentum against its benchmark is plotted in four quadrants."
+  result: "Three views and three time frames, updated automatically at 6:30 a.m. every trading day."
+  status: "Personal project with a public site."
 ---
 
 ## The problem this project solves

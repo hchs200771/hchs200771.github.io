@@ -5,6 +5,11 @@ url: https://maxdoit.com/apple-detector/
 cover: ../../assets/portfolio/apple-detector.jpg
 tags: [房地產, 爬蟲, 自動化]
 order: 5
+summary:
+  problem: "591 每天新刊登幾百筆，好物件很快被買走，也很難判斷開價貴不貴。"
+  solution: "每天自動掃描新刊登與降價物件，逐筆跟實價登錄比對，並擋下有風險的物件。"
+  result: "只有折扣達到門檻才寄信通知，附上比價依據的成交明細。"
+  status: "個人專案，可以打開網站查看。"
 ---
 
 ## 這個專案在解決什麼

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import ProjectSummary from '../../../components/ProjectSummary.astro';
 import { authorRef, breadcrumbLd } from '../../../seo';
 import { getShareImage } from '../../../og';
 import { SITE } from '../../../consts';
@@ -75,13 +76,15 @@ const crumbs = breadcrumbLd(site, [
     />
     )}
 
+    <ProjectSummary summary={project.data.summary} lang="en" />
+
     <Content />
     <section class="cta-band" data-track-location="project">
       <h2>{client ? 'Ready to replace paper records or spreadsheets?' : project.id === 'ecommerce-shop' ? 'How should your store handle orders?' : 'Interested in building a similar tool?'}</h2>
       <p>Tell me how you work today and which step takes the most time. We can explore your options together.</p>
       <div class="cta-row">
         <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">Discuss your project on LINE</a>
-        <a class="btn" href="/en/contact/">Other contact options</a>
+        <a class="btn" href="/en/contact/#project-form">Fill in the project form</a>
       </div>
     </section>
   </article>

@@ -1,5 +1,5 @@
 ---
-import type { Lang } from '../i18n';
+import { UI, type Lang } from '../i18n';
 import { SITE } from '../consts';
 
 interface Props {
@@ -11,13 +11,6 @@ const en = lang === 'en';
 const templates = en
   ? [
       {
-        id: 'website',
-        title: 'Website project',
-        text: 'Hi Max, I’m interested in a website project.\n\nBusiness / website: \nWhat I need: \nGoals or key features: \nTimeline: \nWebsites I like: \nBudget range (not sure yet is fine): \n\nCould you let me know the next steps?',
-        button: 'Copy website inquiry',
-        copied: 'Website inquiry copied.',
-      },
-      {
         id: 'course',
         title: 'AI course or coaching',
         text: 'Hi Max, I’m interested in your AI course or coaching.\n\nWhat I do: \nA task I’d like to automate: \nMy experience with AI: \nWhat I’d like to learn: \n\nCould you share which option might fit?',
@@ -26,13 +19,6 @@ const templates = en
       },
     ]
   : [
-      {
-        id: 'website',
-        title: '網站合作',
-        text: '嗨 Max，我想詢問網站合作。\n\n品牌／目前網站：\n需求或遇到的問題：\n預期目標／重要功能：\n預計時程：\n喜歡的參考網站：\n預算範圍（還沒概念也可以）：\n\n想請你協助評估接下來怎麼進行，謝謝。',
-        button: '複製網站合作範本',
-        copied: '已複製網站合作範本。',
-      },
       {
         id: 'course',
         title: 'AI 課程或陪跑',
@@ -44,8 +30,8 @@ const templates = en
 ---
 
 <section class="inquiry-templates" aria-labelledby="inquiry-heading">
-  <h2 id="inquiry-heading">{en ? 'Start with a message' : '複製範本，開始詢問'}</h2>
-  <p>{en ? 'Fill in what you know, then copy your message to LINE. A single question is enough to start.' : '可以先填寫再複製，用 LINE 傳給我。還沒想清楚也沒關係，先說最想解決的問題就好。'}</p>
+  <h2 id="inquiry-heading">{en ? 'Ask about a course' : '詢問課程'}</h2>
+  <p>{en ? 'Fill in what you know, then copy your message to LINE. A single question is enough to start.' : '可以先填寫再複製，用 LINE 傳給我。還沒想清楚也沒關係，先說最想解決的問題就好。'}{en && ' '}{UI[lang].replyNote}</p>
   <div class="inquiry-grid">
     {templates.map((template) => (
       <article class="inquiry-card">
@@ -65,23 +51,26 @@ const templates = en
 </section>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach((button) => {
-    button.addEventListener('click', async () => {
-      const targetId = button.dataset.copyTarget;
-      const textarea = targetId ? document.getElementById(targetId) as HTMLTextAreaElement | null : null;
-      const status = button.parentElement?.querySelector<HTMLElement>('.copy-status');
-      if (!textarea || !status) return;
-      try {
-        await navigator.clipboard.writeText(textarea.value);
-      } catch {
-        textarea.focus();
-        textarea.select();
-        status.textContent = document.documentElement.lang === 'en'
-          ? 'Text selected. Copy it manually.'
-          : '已選取文字，請手動複製。';
-        return;
-      }
-      status.textContent = button.dataset.copied ?? '';
+  // ClientRouter 換頁後要重新綁定
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const targetId = button.dataset.copyTarget;
+        const textarea = targetId ? document.getElementById(targetId) as HTMLTextAreaElement | null : null;
+        const status = button.parentElement?.querySelector<HTMLElement>('.copy-status');
+        if (!textarea || !status) return;
+        try {
+          await navigator.clipboard.writeText(textarea.value);
+        } catch {
+          textarea.focus();
+          textarea.select();
+          status.textContent = document.documentElement.lang === 'en'
+            ? 'Text selected. Copy it manually.'
+            : '已選取文字，請手動複製。';
+          return;
+        }
+        status.textContent = button.dataset.copied ?? '';
+      });
     });
   });
 </script>

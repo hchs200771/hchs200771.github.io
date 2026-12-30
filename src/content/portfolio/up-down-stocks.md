@@ -5,6 +5,11 @@ url: https://maxdoit.com/100-up-and-down-stocks/
 cover: ../../assets/portfolio/up-down-stocks.jpg
 tags: [投資工具, AI 分析, 資料視覺化, 自動化]
 order: 3
+summary:
+  problem: "每天收盤後要花一小時以上整理強弱股與族群，還容易漏看。"
+  solution: "一條指令抓資料、讓 AI 歸納族群原因，再疊上籌碼與資金輪動。"
+  result: "產出一份報告，寄到信箱，也發佈成可以互動的網頁。"
+  status: "個人專案，可以打開網頁版報告。"
 ---
 
 ## 這個專案在解決什麼

@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import shop from '../../assets/portfolio/ecommerce-shop.jpg';
+import { SITE } from '../../consts';
+import { UI, localizedPath, type Lang } from '../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+---
+
+<section class="hero" data-track-location={SITE.ga4Id ? 'hero' : undefined}>
+  <div class="hero-cols">
+    <div>
+      <p class="kicker">{en ? 'Website Development · E-commerce Website Development' : '網站製作・電商網站架設'}</p>
+      {
+        en ? (
+          <h1>A website should look polished <span>and handle real customer orders.</span></h1>
+        ) : (
+          <h1>網站做得漂亮，<br /><span>也要經得起真正的客戶下單。</span></h1>
+        )
+      }
+      <p class="lede">
+        {
+          en
+            ? 'When a customer pays, the order has to match. Products, members, stock and admin permissions are built to production engineering standards and tested before handover.'
+            : '客人付了錢，訂單就要對得上。商品、會員、庫存到後台權限，都按正式工程標準設計，測試過才交到你手上。'
+        }
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">{en ? 'Book a consultation' : '預約需求諮詢'}</a>
+        <a class="btn" href={localizedPath('/portfolio/', lang)}>{en ? 'View my work' : '看作品'}</a>
+      </div>
+      <p class="reply-note">{UI[lang].replyNote}</p>
+    </div>
+    <figure>
+      <Image
+        src={shop}
+        alt={en ? 'Homepage of the Haifeng Daily demo store, with search, categories and a cart' : '海風日常電商示範站首頁，有搜尋、商品分類與購物車'}
+        widths={[400, 640, 960, shop.width]}
+        sizes="(max-width: 900px) calc(100vw - 3rem), 460px"
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <figcaption>
+        {en ? 'A demo store I built from scratch. ' : '我從零打造的電商示範站。'}
+        <a href={localizedPath('/portfolio/ecommerce-shop/', lang)}>{en ? 'See how it prevents overselling' : '看它怎麼防止超賣'}</a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero-cols {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.15rem, 6vw, 2.5rem);
+  }
+
+  figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  figcaption a {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  @media (min-width: 901px) {
+    .hero-cols {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+
+    /* 中文第二行 13 個字要放得進左欄，避免最後一個字單獨換行 */
+    .hero h1 {
+      font-size: min(3.6vw, 2.25rem);
+    }
+  }
+</style>

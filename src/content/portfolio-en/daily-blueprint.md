@@ -5,6 +5,11 @@ url: https://habit.maxdoit.com/
 cover: ../../assets/portfolio/daily-blueprint.jpg
 tags: [Habit Building, Goal Tracking, Web App]
 order: 4
+summary:
+  problem: "Big goals leave you unsure what to do today, one missed day ends the effort and progress is invisible."
+  solution: "Goals are broken into one step for today, with daily check-ins, challenges and regular reviews."
+  result: "Streak, total days and goal progress sit on one screen, and a missed day does not reset the challenge."
+  status: "Live, with free sign-up."
 ---
 
 ## The problem this project solves

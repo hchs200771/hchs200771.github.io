@@ -4,6 +4,12 @@ description: A student reward system built for a piano teacher that turns practi
 tags: [Client Work, Education, Web App]
 client: true
 order: 7
+cover: ../../assets/portfolio/reward-studio.jpg
+summary:
+  problem: "Paper point cards get lost, totals are hard to track and the teacher keeps the books by hand."
+  solution: "The student roster, coin awards and reward shop moved online, managed from one screen."
+  result: "The teacher adds or deducts coins in one click and sees every balance at a glance. Students trade coins for gear and learn to save and spend."
+  status: "Client project, used inside the studio and not open to the public."
 ---
 
 ## The problem this project solves
@@ -31,7 +37,7 @@ Move the whole reward system online as a management tool built for the teacher:
 
 ## About this project
 
-This system is a private project custom-built for the client and used only inside the studio, so no demo site or source code is available. If your studio or cram school wants a management tool of its own, feel free to reach out and talk through your needs.
+This system is a private project custom-built for the client and used only inside the studio, so no demo site or source code is available, and student names in the screenshot are replaced with placeholders. If your studio or cram school wants a management tool of its own, feel free to reach out and talk through your needs.
 
 ## Behind the scenes
 

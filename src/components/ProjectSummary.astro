@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '../i18n';
+
+interface Props {
+  summary: CollectionEntry<'portfolio'>['data']['summary'];
+  lang?: Lang;
+}
+
+const { summary, lang = 'zh' } = Astro.props;
+const labels = lang === 'en'
+  ? { problem: 'Problem', solution: 'Approach', result: 'Result', status: 'Status' }
+  : { problem: '難題', solution: '做法', result: '成果', status: '現況' };
+const keys = ['problem', 'solution', 'result', 'status'] as const;
+---
+
+<dl class="project-summary">
+  {keys.map((key) => (
+    <div>
+      <dt>{labels[key]}</dt>
+      <dd>{summary[key]}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .project-summary {
+    margin: 1.5rem 0 2rem;
+    border-block: 1px solid var(--border-strong);
+  }
+
+  .project-summary div {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.8rem 0;
+  }
+
+  .project-summary div + div {
+    border-top: 1px solid var(--border);
+  }
+
+  dt {
+    color: var(--accent-dim);
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+  }
+</style>

@@ -5,6 +5,11 @@ url: https://ecommerce-storefront.ecommerce-api.workers.dev/
 cover: ../../assets/portfolio/ecommerce-shop.jpg
 tags: [電商, Cloudflare, Vibe Coding, 資訊安全, TypeScript]
 order: 2
+summary:
+  problem: "小型網店常遇到超賣、重複下單、庫存卡死與資安漏洞。"
+  solution: "從零打造前台、後台與 API，庫存、訂單與付款通知都在伺服器端把關。"
+  result: "測試 30 個請求搶 5 件商品，剛好成功 5 筆；重複送出結帳只會有一張訂單。"
+  status: "示範站可以逛商品、加購物車與下單；綠界付款已在測試環境驗證，尚未部署到示範站。"
 ---
 
 ## 這個專案在解決什麼

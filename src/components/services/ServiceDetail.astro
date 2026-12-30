@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Pricing from './Pricing.astro';
 import { SITE } from '../../consts';
+import { UI, localizedPath } from '../../i18n';
+import { authorRef } from '../../seo';
 import { pricing } from '../../data/pricing';
 import type { services } from '../../data/services';
 
@@ -17,7 +19,7 @@ const problem = local(service.problem, service.problemEn);
 const deliverables = local(service.deliverables, service.deliverablesEn);
 const faqs = local(service.faqs, service.faqsEn);
 const hasPrice = pricing.some((item) => item.service === service.slug);
-const href = en ? '/en/contact/' : '/contact/';
+const href = localizedPath('/contact/#project-form', lang);
 const resources = {
   ecommerce: [[`/portfolio/ecommerce-shop/`, en ? 'E-commerce implementation project' : '電商系統實作案例'], [`/blog/cloudflare-ecommerce-security/`, en ? 'E-commerce security and performance' : '電商資安與效能文章']],
   website: [[`/blog/seo-aeo-site-case-study/`, en ? 'How this site was built and tested' : '本站建置與 SEO 實測案例']],
@@ -27,7 +29,33 @@ const resources = {
 } as const;
 const deepLinks = resources[service.slug].map(([url, label]) => [en ? `/en${url}` : url, label] as const);
 const breadcrumbPath = en ? `/en${path}` : path;
-const jsonLd = {
+const pageUrl = new URL(breadcrumbPath, Astro.site).href;
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: title,
+  serviceType: title,
+  description,
+  url: pageUrl,
+  areaServed: { '@type': 'Country', name: en ? 'Taiwan' : '台灣' },
+  provider: authorRef(Astro.site!),
+  ...(hasPrice && {
+    offers: pricing.filter((item) => item.service === service.slug).map((item) => ({
+      '@type': 'Offer',
+      name: local(item.name, item.nameEn),
+      description: local(item.scope, item.scopeEn),
+      url: `${pageUrl}#pricing`,
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        priceCurrency: 'TWD',
+        minPrice: item.from,
+        ...(item.to && { maxPrice: item.to }),
+      },
+    })),
+  }),
+};
+const breadcrumb = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
@@ -38,7 +66,7 @@ const jsonLd = {
 };
 ---
 
-<Base title={local(service.seoTitle, service.seoTitleEn)} description={description} canonicalPath={breadcrumbPath} bodyClass="theme-services" jsonLd={jsonLd}>
+<Base title={local(service.seoTitle, service.seoTitleEn)} description={description} canonicalPath={breadcrumbPath} bodyClass="theme-services" jsonLd={[serviceLd, breadcrumb]}>
   <div class="service-detail">
     <nav aria-label={en ? 'Breadcrumb' : '麵包屑'} class="crumb"><a href={en ? '/en/services/' : '/services/'}>{en ? 'Services' : '接案服務'}</a><span aria-hidden="true"> / </span>{title}</nav>
     <header class="hero" data-track-location="hero">
@@ -47,8 +75,9 @@ const jsonLd = {
       <p class="lede">{description}</p>
       <div class="cta-row">
         <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">{en ? 'Discuss your project on LINE' : '加 LINE 討論需求'}</a>
-        <a class="btn" href={href}>{en ? 'Other contact options' : '其他聯絡方式'}</a>
+        <a class="btn" href={href}>{en ? 'Fill in the project form' : '填需求表單'}</a>
       </div>
+      <p class="reply-note">{UI[lang].replyNote}</p>
     </header>
     <section class="section">
       <h2>{en ? 'The problem this service solves' : '這項服務解決什麼問題'}</h2>
@@ -77,7 +106,8 @@ const jsonLd = {
     <section class="cta-band" data-track-location="cta">
       <h2>{en ? 'Tell me what you are trying to solve' : '說說你目前想解決的問題'}</h2>
       <p>{en ? 'Share the current setup and desired outcome. Scope and quote are discussed before work begins.' : '簡單說明現況與目標，確認範圍後再提供正式報價。'}</p>
-      <div class="cta-row"><a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">{en ? 'Contact on LINE' : 'LINE 洽詢'}</a><a class="btn" href={href}>{en ? 'Other contact options' : '其他聯絡方式'}</a></div>
+      <div class="cta-row"><a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">{en ? 'Contact on LINE' : 'LINE 洽詢'}</a><a class="btn" href={href}>{en ? 'Fill in the project form' : '填需求表單'}</a></div>
+      <p class="reply-note">{UI[lang].replyNote}</p>
     </section>
   </div>
 </Base>

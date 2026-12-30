@@ -5,6 +5,11 @@ url: https://ecommerce-storefront.ecommerce-api.workers.dev/
 cover: ../../assets/portfolio/ecommerce-shop.jpg
 tags: [E-commerce, Cloudflare, Vibe Coding, Information Security, TypeScript]
 order: 2
+summary:
+  problem: "Small stores run into overselling, duplicate orders, locked stock and security holes."
+  solution: "Storefront, admin and API built from scratch, with stock, orders and payment notices checked on the server."
+  result: "In a test, 30 requests competed for 5 items and exactly 5 succeeded. Resubmitting checkout still creates one order."
+  status: "The demo store supports browsing, cart and ordering. ECPay payment is verified in the test environment and not yet deployed to the demo."
 ---
 
 ## The problem this project solves

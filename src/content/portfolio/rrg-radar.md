@@ -5,6 +5,11 @@ url: https://maxdoit.com/rrg-radar/
 cover: ../../assets/portfolio/rrg-radar.jpg
 tags: [投資工具, 資料視覺化, 自動化]
 order: 6
+summary:
+  problem: "資金輪動的訊號散落在幾十個標的裡，靠肉眼盯盤看不出全貌。"
+  solution: "自動抓取資料，算出每個資產相對大盤的強弱與動能，畫成四象限圖。"
+  result: "三組視角、三個週期，每個交易日早上 6:30 自動更新。"
+  status: "個人專案，可以打開網站查看。"
 ---
 
 ## 這個專案在解決什麼

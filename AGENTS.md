@@ -11,7 +11,9 @@
 ## 內容規則
 
 - 不編造任何見證、客戶名、學員數、價格、排名、證照或數據。沒有真實資料的區塊就不放（不留佔位文字、不做假工具）。
-- 接案價格只在 `src/data/pricing.ts` 維護，頁面與 `llms.txt` 都從那裡讀取；沒列在裡面的項目與課程費用一律「洽詢」。CTA 導到 LINE（`SITE.social.line`）或 `/contact/`。
+- 接案價格只在 `src/data/pricing.ts` 維護，頁面與 `llms.txt` 都從那裡讀取；沒列在裡面的項目與課程費用一律「洽詢」。CTA 導到 LINE（`SITE.social.line`）或 `/contact/#project-form`。
+- 合作保障（回覆時間、保固、簽約前草稿）只在 `src/data/guarantees.ts` 與 `src/i18n.ts` 的 `replyNote` 維護，不自行增加承諾。
+- 需求表單的選項值要和 `apps-script/forms.gs` 完全一致，否則後端會退回。
 - 作品集只放主導、從零做的專案；只參與部分的大型專案（誠品線上、CYBERBIZ）不放。
 - 日期只標在需要查證的實測數據上；一般設定與狀態變更直接寫現況，不加日期。
 - 繁體中文、全形標點，中英文之間留半形空格。要計算或比較的數字與 10 以上的數字用阿拉伯數字。

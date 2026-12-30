@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ProjectSummary from '../../components/ProjectSummary.astro';
 import { authorRef, breadcrumbLd } from '../../seo';
 import { getShareImage } from '../../og';
 import { SITE } from '../../consts';
@@ -75,13 +76,15 @@ const crumbs = breadcrumbLd(site, [
     />
     )}
 
+    <ProjectSummary summary={project.data.summary} />
+
     <Content />
     <section class="cta-band" data-track-location="project">
       <h2>{client ? '想把紙本或試算表換成管理系統嗎？' : project.id === 'ecommerce-shop' ? '想討論你的商店怎麼處理訂單？' : '想做一個類似的工具嗎？'}</h2>
       <p>告訴我你現在怎麼做、哪一步最費時間，我們一起評估適合的做法。</p>
       <div class="cta-row">
         <a class="btn primary" href={SITE.social.line} target="_blank" rel="noopener">加 LINE 討論需求</a>
-        <a class="btn" href="/contact/">其他聯絡方式</a>
+        <a class="btn" href="/contact/#project-form">填需求表單</a>
       </div>
     </section>
   </article>

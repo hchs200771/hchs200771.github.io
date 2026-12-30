@@ -2,6 +2,7 @@
 // 由內容集合自動產生，新增文章或作品不用另外維護。
 import { getCollection } from 'astro:content';
 import { formatPrice, pricing } from './data/pricing';
+import { guarantees } from './data/guarantees';
 import { services } from './data/services';
 import { getPosts } from './blog';
 import { SITE } from './consts';
@@ -33,10 +34,15 @@ export function header(site: URL) {
     '',
     ...pricing.map((p) => `- ${p.name}：${formatPrice(p)}。${p.scope}${p.more ?? ''}另外報價：${p.extra}。`),
     '',
+    '## 合作保障',
+    '',
+    '- 1 個工作天內回覆詢問。',
+    ...guarantees.map((g) => `- ${g.title}：${g.text}`),
+    '',
     '## 主要頁面',
     '',
     `- [關於我](${absolute('/about/', site)})：技術背景與服務項目`,
-    `- [聯絡](${absolute('/contact/', site)})：LINE 官方帳號、Email 與社群媒體連結`,
+    `- [聯絡](${absolute('/contact/', site)})：需求表單、LINE 官方帳號、Email 與社群媒體連結`,
     `- [隱私權政策](${absolute('/privacy/', site)})：網站分析資料與 Cookie 選擇`,
     `- [RSS](${absolute('/rss.xml', site)})：部落格文章訂閱`,
     `- [${podcastTitle}](${absolute(podcastPath, site)})：Podcast RSS 訂閱`,
