@@ -16,10 +16,10 @@
   --primary-text: #1f2933;
   --dark: #14181d;
   --dark-gradient: linear-gradient(135deg, #0f1215 0%, #2a333d 55%, #434f5c 100%);
-  /* LINE 品牌綠：加 LINE 的按鈕一律用 LINE 官方配色，綠底白字 */
+  /* LINE 品牌綠：加 LINE 的按鈕一律用 LINE 官方綠底，配深色字（對比 6.5:1） */
   --line: #06c755;
   --line-dim: #04a647;
-  --line-text: #ffffff;
+  --line-text: #1f2933;
   --plate-faint: #5d6875;
   /* 搜尋結果標題藍 */
   --serp-link: #1a4bb8;
@@ -1200,14 +1200,19 @@ main.container:has(> .cta-band, > .service-detail) {
 
 /* 段落白、灰交替 */
 :is(main, .service-detail) > .section {
-  margin-top: 0;
+  margin: 0 calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
   padding-block: 3.5rem;
 }
 
 :is(main, .service-detail) > .section:nth-of-type(even) {
   background: var(--bg-soft);
-  box-shadow: 0 0 0 100vmax var(--bg-soft);
-  clip-path: inset(0 -100vmax);
+}
+
+/* 首頁首屏以下的段落捲到附近才排版，縮短開頁時的主執行緒時間 */
+.home-hero ~ .section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
 }
 
 /* 圖示：深色線條疊品牌黃圓 */

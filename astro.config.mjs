@@ -9,6 +9,8 @@ let buildDir;
 
 export default defineConfig({
   site: 'https://maxdoit.com',
+  // 全站 CSS 壓縮後不到 10 KB，直接內嵌，首屏少等一趟請求
+  build: { inlineStylesheets: 'always' },
   // 舊的健檢文章已併入 SEO／AEO 健檢表，舊網址導向新文章
   redirects: {
     '/portfolio/dragon-boat-game/': '/portfolio/',

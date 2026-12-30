@@ -172,7 +172,12 @@ const text =
 
   document.addEventListener('astro:page-load', trackPage);
   if (consent === 'granted') enableAnalytics();
-  else if (consent !== 'denied') banner.hidden = false;
+  else if (consent !== 'denied') {
+    // 等首屏畫好再顯示，避免開頁時重複排版
+    requestAnimationFrame(() => setTimeout(() => {
+      if (!consent) banner.hidden = false;
+    }));
+  }
 </script>
 
 <style>

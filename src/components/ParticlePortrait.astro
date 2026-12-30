@@ -33,7 +33,7 @@ const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
       loading="eager"
       fetchpriority="high"
     />
-    <canvas class="particle-canvas" width="760" height="760" aria-hidden="true" data-src={sample.src}></canvas>
+    <canvas class="particle-canvas" width={small ? 280 : 760} height={small ? 280 : 760} aria-hidden="true"></canvas>
   </div>
   <figcaption class="plate-label">
     <span class="cap-mouse">{caption}</span>
@@ -42,140 +42,157 @@ const alt = lang === 'en' ? 'Portrait of Max' : 'Max 的照片';
 </figure>
 
 <script>
-  // 粒子肖像：照片採樣成深藍光點＋橘色點綴，滑鼠靠近散開、離開重組。
-  // 效能：IntersectionObserver 離開畫面暫停；prefers-reduced-motion 只畫靜態一幀；
+  // 粒子肖像：照片採樣成藍色光點，滑鼠靠近散開、離開重組。
+  // 效能：頁面載入完、瀏覽器有空才啟動；像素直接寫進 ImageData，不逐點畫圓；
+  // 粒子歸位後停止動畫迴圈，碰到指標才再啟動；離開畫面也會停。
+  // prefers-reduced-motion 只畫靜態一幀。
   // 觸控：點按／左右滑動會散開，放開後重組；touch-action: pan-y 讓上下滑仍可捲動頁面。
-  document.querySelectorAll<HTMLCanvasElement>('.particle-canvas').forEach((cv) => {
-    const ctx = cv.getContext('2d');
-    if (!ctx) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const img = new Image();
-    img.onload = () => {
-      const S = 140;
-      const off = document.createElement('canvas');
-      off.width = off.height = S;
-      const octx = off.getContext('2d');
-      if (!octx) return;
-      octx.drawImage(img, 0, 0, S, S);
-      const data = octx.getImageData(0, 0, S, S).data;
-      const scale = cv.width / S;
-      // 小圖（140px 圓圖）顯示時畫布縮小 5 倍多，粒子要加粗、顏色加深才看得見
-      const small = cv.closest('.particle-fig')?.classList.contains('sm') ?? false;
-      type Pt = { hx: number; hy: number; x: number; y: number; r: number; c: string };
-      const pts: Pt[] = [];
-      for (let y = 0; y < S; y++) {
-        for (let x = 0; x < S; x++) {
-          const i = (y * S + x) * 4;
-          const lum = (data[i] * 0.3 + data[i + 1] * 0.59 + data[i + 2] * 0.11) / 255;
-          if (lum < 0.93 && Math.random() < 0.95) {
-            pts.push({
-              hx: x * scale,
-              hy: y * scale,
-              x: reduced ? x * scale : Math.random() * cv.width,
-              y: reduced ? y * scale : Math.random() * cv.height,
-              r: (0.9 + (1 - lum) * 2.2) * (small ? 1.9 : 1),
-              // 小圖分三階：最暗（頭髮、眼鏡、五官）維持深藍保輪廓，中間調和亮部調淡，
-              // 整體不要變成實心深色塊
-              c: small
-                ? lum < 0.3
-                  ? '#2c3d5c'
-                  : lum < 0.55
-                    ? '#546b8c'
-                    : '#7e97b5'
-                : lum < 0.35
-                  ? '#22304a'
-                  : Math.random() < 0.16
-                    ? '#f0a500'
-                    : '#8fa3bd',
-            });
-          }
+  const COLS = 140;
+
+  // ImageData 的 32 位元像素（little-endian：ABGR）
+  const rgb = (r: number, g: number, b: number) => ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+
+  // 讓出主執行緒，把啟動拆成幾段短工作
+  const pause = () => new Promise((done) => setTimeout(done));
+
+  async function start(cv: HTMLCanvasElement, img: HTMLImageElement) {
+    // willReadFrequently：畫布留在 CPU，省掉與 GPU 來回同步的等待
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    const octx = Object.assign(document.createElement('canvas'), { width: COLS, height: COLS }).getContext('2d', {
+      willReadFrequently: true,
+    });
+    if (!ctx || !octx) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    octx.drawImage(img, 0, 0, COLS, COLS);
+    const { data } = octx.getImageData(0, 0, COLS, COLS);
+    await pause();
+
+    const W = cv.width;
+    const scale = W / COLS;
+    const dot = Math.ceil(scale);
+    const homeX: number[] = [];
+    const homeY: number[] = [];
+    const colors: number[] = [];
+    for (let y = 0; y < COLS; y++) {
+      for (let x = 0; x < COLS; x++) {
+        const i = (y * COLS + x) * 4;
+        const lum = (data[i] * 0.3 + data[i + 1] * 0.59 + data[i + 2] * 0.11) / 255;
+        if (lum >= 0.93) continue;
+        homeX.push(x * scale);
+        homeY.push(y * scale);
+        // 分三階：最暗（頭髮、眼鏡、五官）維持深藍保輪廓，中間調和亮部調淡
+        colors.push(lum < 0.3 ? rgb(44, 61, 92) : lum < 0.55 ? rgb(84, 107, 140) : rgb(126, 151, 181));
+      }
+    }
+    await pause();
+    const n = colors.length;
+    const hx = Float32Array.from(homeX);
+    const hy = Float32Array.from(homeY);
+    const px = reduced ? hx : hx.map(() => Math.random() * W);
+    const py = reduced ? hy : hy.map(() => Math.random() * W);
+    const frame = ctx.createImageData(W, W);
+    const pixels = new Uint32Array(frame.data.buffer);
+
+    const draw = () => {
+      pixels.fill(0);
+      for (let i = 0; i < n; i++) {
+        const x0 = Math.round(px[i]);
+        const y0 = Math.round(py[i]);
+        for (let y = Math.max(y0, 0); y < Math.min(y0 + dot, W); y++) {
+          for (let x = Math.max(x0, 0); x < Math.min(x0 + dot, W); x++) pixels[y * W + x] = colors[i];
         }
       }
-      const draw = () => {
-        ctx.clearRect(0, 0, cv.width, cv.height);
-        for (const p of pts) {
-          ctx.fillStyle = p.c;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, 7);
-          ctx.fill();
-        }
-      };
-      // canvas 就緒後才隱藏 fallback 照片（無 JS 時仍看得到照片）
-      cv.classList.add('ready');
-      cv.closest('.particle-fig')?.classList.add('ready');
-      if (reduced) {
-        draw();
-        return;
-      }
-      let mx = -9999;
-      let my = -9999;
-      const setPos = (e: PointerEvent) => {
-        const r = cv.getBoundingClientRect();
-        mx = ((e.clientX - r.left) * cv.width) / r.width;
-        my = ((e.clientY - r.top) * cv.height) / r.height;
-      };
-      const clear = () => {
-        mx = my = -9999;
-      };
-      let touchTimer = 0;
-      cv.addEventListener('pointerdown', (e) => {
-        if (e.pointerType !== 'touch') return;
-        clearTimeout(touchTimer);
-        setPos(e);
-      });
-      cv.addEventListener('pointermove', setPos);
-      cv.addEventListener('pointerleave', (e) => {
-        if (e.pointerType !== 'touch') clear();
-      });
-      // 手指放開後留一下再重組，點一下也看得到散開效果
-      const touchEnd = (e: PointerEvent) => {
-        if (e.pointerType !== 'touch') return;
-        clearTimeout(touchTimer);
-        touchTimer = window.setTimeout(clear, 350);
-      };
-      cv.addEventListener('pointerup', touchEnd);
-      cv.addEventListener('pointercancel', touchEnd);
-      let running = false;
-      let raf = 0;
-      const anim = () => {
-        if (!running) return;
-        for (const p of pts) {
-          p.x += (p.hx - p.x) * 0.055;
-          p.y += (p.hy - p.y) * 0.055;
-          const ddx = p.x - mx;
-          const ddy = p.y - my;
-          const d2 = ddx * ddx + ddy * ddy;
-          if (d2 < 9000) {
-            const d = Math.sqrt(d2) || 1;
-            const f = ((95 - d) / 95) * 7;
-            p.x += (ddx / d) * f;
-            p.y += (ddy / d) * f;
-          }
-        }
-        draw();
-        raf = requestAnimationFrame(anim);
-      };
-      window.addEventListener('pageshow', () => {
-        if (!running) {
-          running = true;
-          raf = requestAnimationFrame(anim);
-        }
-      });
-      new IntersectionObserver(
-        (entries) => {
-          const visible = entries[0].isIntersecting && !document.hidden;
-          if (visible && !running) {
-            running = true;
-            raf = requestAnimationFrame(anim);
-          } else if (!visible && running) {
-            running = false;
-            cancelAnimationFrame(raf);
-          }
-        },
-        { threshold: 0.05 },
-      ).observe(cv);
+      ctx.putImageData(frame, 0, 0);
     };
-    img.src = cv.dataset.src ?? '';
+
+    draw();
+    // canvas 就緒後才隱藏 fallback 照片（無 JS 時仍看得到照片）
+    cv.classList.add('ready');
+    cv.closest('.particle-fig')?.classList.add('ready');
+    if (reduced) return;
+
+    const radius = W / 8;
+    let mx = -9999;
+    let my = -9999;
+    let visible = false;
+    let raf = 0;
+    const step = () => {
+      raf = 0;
+      let moving = false;
+      for (let i = 0; i < n; i++) {
+        const ox = px[i];
+        const oy = py[i];
+        let x = ox + (hx[i] - ox) * 0.055;
+        let y = oy + (hy[i] - oy) * 0.055;
+        const dx = x - mx;
+        const dy = y - my;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < radius * radius) {
+          const d = Math.sqrt(d2) || 1;
+          const f = ((radius - d) / radius) * (W / 108);
+          x += (dx / d) * f;
+          y += (dy / d) * f;
+        }
+        if (Math.abs(x - ox) > 0.02 || Math.abs(y - oy) > 0.02) moving = true;
+        px[i] = x;
+        py[i] = y;
+      }
+      draw();
+      if (moving) wake();
+    };
+    const wake = () => {
+      if (visible && !raf) raf = requestAnimationFrame(step);
+    };
+
+    const setPos = (e: PointerEvent) => {
+      const r = cv.getBoundingClientRect();
+      mx = ((e.clientX - r.left) * W) / r.width;
+      my = ((e.clientY - r.top) * W) / r.height;
+      wake();
+    };
+    const clear = () => {
+      mx = my = -9999;
+      wake();
+    };
+    let touchTimer = 0;
+    cv.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch') return;
+      clearTimeout(touchTimer);
+      setPos(e);
+    });
+    cv.addEventListener('pointermove', setPos);
+    cv.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'touch') clear();
+    });
+    // 手指放開後留一下再重組，點一下也看得到散開效果
+    const touchEnd = (e: PointerEvent) => {
+      if (e.pointerType !== 'touch') return;
+      clearTimeout(touchTimer);
+      touchTimer = window.setTimeout(clear, 350);
+    };
+    cv.addEventListener('pointerup', touchEnd);
+    cv.addEventListener('pointercancel', touchEnd);
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) {
+          wake();
+        } else {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      },
+      { threshold: 0.05 },
+    ).observe(cv);
+  }
+
+  // astro:page-load 在首次載入完成與每次換頁後都會觸發
+  document.addEventListener('astro:page-load', () => {
+    const cv = document.querySelector<HTMLCanvasElement>('.particle-canvas:not(.ready)');
+    const img = cv?.parentElement?.querySelector('img');
+    if (!cv || !img) return;
+    const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 200));
+    idle(() => void img.decode().then(() => start(cv, img), () => {}));
   });
 </script>
 
