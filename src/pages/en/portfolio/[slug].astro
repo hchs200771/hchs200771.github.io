@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import ProjectSummary from '../../../components/ProjectSummary.astro';
+import VideoEmbed from '../../../components/VideoEmbed.astro';
 import { authorRef, breadcrumbLd } from '../../../seo';
 import { getShareImage } from '../../../og';
 import { SITE } from '../../../consts';
@@ -16,7 +17,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, description, url, cover, tags, client } = project.data;
+const { title, description, url, cover, video, tags, client } = project.data;
 const { Content } = await render(project);
 
 const site = Astro.site!;
@@ -77,6 +78,8 @@ const crumbs = breadcrumbLd(site, [
     )}
 
     <ProjectSummary summary={project.data.summary} lang="en" />
+
+    {video && <VideoEmbed video={video} title={title} lang="en" />}
 
     <Content />
     <section class="cta-band" data-track-location="project">

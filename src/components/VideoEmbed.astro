@@ -1,0 +1,102 @@
+---
+/** YouTube 影片：先顯示封面，按下播放才載入播放器。沒有 JavaScript 時直接連到 YouTube */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '../i18n';
+
+interface Props {
+  video: NonNullable<CollectionEntry<'portfolio'>['data']['video']>;
+  title: string;
+  lang?: Lang;
+}
+
+const { video, title, lang = 'zh' } = Astro.props;
+const t = lang === 'en'
+  ? { play: `Play video: ${title}`, note: 'The video loads from YouTube only after you press play.' }
+  : { play: `播放影片：${title}`, note: '按下播放後，才會從 YouTube 載入影片。' };
+---
+
+<figure class="video-embed">
+  <a href={`https://youtu.be/${video.id}`} target="_blank" rel="noopener" aria-label={t.play} data-video-id={video.id} data-video-title={title}>
+    <Image
+      src={video.poster}
+      alt=""
+      format="webp"
+      widths={[480, 768, 1200, video.poster.width]}
+      sizes="(max-width: 752px) calc(100vw - 3rem), 704px"
+      loading="lazy"
+    />
+    <svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12" /><path d="M27 14v20l18-10z" /></svg>
+  </a>
+  <figcaption>{t.note}</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-video-id]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.videoId}?autoplay=1`;
+      frame.title = link.dataset.videoTitle ?? '';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      // YouTube 需要來源網域才肯播放
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      link.replaceWith(frame);
+      frame.focus();
+    });
+  });
+</script>
+
+<style>
+  .video-embed {
+    margin: 2rem 0;
+  }
+
+  .video-embed a {
+    position: relative;
+    display: block;
+  }
+
+  .video-embed img {
+    width: 100%;
+    margin: 0;
+  }
+
+  .video-embed svg {
+    position: absolute;
+    inset: 0;
+    width: 76px;
+    margin: auto;
+    transition: transform 0.2s;
+  }
+
+  .video-embed rect {
+    fill: var(--text);
+  }
+
+  .video-embed path {
+    fill: var(--bg);
+  }
+
+  .video-embed a:is(:hover, :focus-visible) svg {
+    transform: scale(1.1);
+  }
+
+  /* iframe 由 JavaScript 建立，不會有 Astro 的範圍標記 */
+  .video-embed :global(iframe) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 8px;
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+</style>
