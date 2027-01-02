@@ -23,7 +23,7 @@ export async function renderPng(markup: Parameters<typeof satori>[0], size: { wi
 
 /**
  * 全站共用 OG 分享圖版型（1200×630）：暖米底＋品牌橘、右側 Max 頭像（橘框圓形）、
- * 左側站名／主標／定位句。首頁預設圖與無封面文章圖共用，確保分享出去一眼認得出 maxdoit.com。
+ * 左側站名／主標／定位句。無封面文章圖使用，確保分享出去一眼認得出 maxdoit.com。
  */
 export function ogCard({ title, footer }: { title: string; footer: string }) {
   // 長標題自動縮小字級，避免溢出左欄
@@ -132,6 +132,22 @@ export function ogCard({ title, footer }: { title: string; footer: string }) {
             children: footer,
           },
         },
+      ],
+    },
+  };
+}
+
+// 首頁分享圖：內容全部留在中間 630×630，Facebook 手機版留言裁成正方形也完整
+export function homeOgCard(line1: string, line2: string) {
+  const gradient = colors.match(/--dark-gradient: (.+);/)![1]!;
+  return {
+    type: 'div',
+    props: {
+      style: { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: 1200, height: 630, backgroundImage: gradient, color: color('bg'), fontFamily: 'Noto Sans TC' },
+      children: [
+        { type: 'img', props: { src: avatar, width: 320, height: 320, style: { width: 320, height: 320, borderRadius: 168, border: `8px solid ${color('accent')}` } } },
+        { type: 'div', props: { style: { marginTop: 24, fontSize: 70, lineHeight: 1.25 }, children: line1 } },
+        { type: 'div', props: { style: { fontSize: 70, lineHeight: 1.25, color: color('accent') }, children: line2 } },
       ],
     },
   };
