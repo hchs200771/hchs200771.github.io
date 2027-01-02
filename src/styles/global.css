@@ -855,6 +855,20 @@ a.btn[href*='line.me']:hover {
   font-size: 0.88rem;
 }
 
+.footer-copyright {
+  margin-top: 0.8rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.footer-copyright a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;
