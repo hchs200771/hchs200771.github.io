@@ -21,10 +21,14 @@ Hsinchu has an old street, grassland, a lake, a city gate and a fishing harbor, 
 
 ## How to play
 
-- **Pick a car**: 6 vehicles, from a sports car to a small truck piled with rice noodles, plus driver outfits such as Hakka indigo, a cleanroom suit or a baseball jersey
-- **Collect along the way**: every stop has its own item, such as Beipu's dried persimmons for repairs or a clock tower ticket for speed at Hsinchu Station
-- **Watch the wind**: Hsinchu's seasonal monsoon pushes your car sideways, so steer against it, and dodge the convoy that cuts across lanes
-- **Choose a route**: at the East Gate roundabout, take Zhongzheng Road for supplies or Minzu Road for the shortcut
+Pair any of the **6 drivers with any of the 6 vehicles**. Try putting Mimi in a Hakka indigo outfit behind the wheel of the rice noodle truck. The other 5 drivers each take a different vehicle to the starting line.
+
+![Mimi in Hakka indigo at the wheel of the rice noodle truck, with the 6 drivers and outfit selector on the left](../../assets/portfolio/hsinchu-rally-crew.jpg)
+
+- Pick up **matcha** to repair your vehicle and recharge your boost. Spend **dried persimmons from Beipu** to fire a missile at a racer ahead, raise a shield or send out a shockwave.
+- Steer into **Hsinchu’s seasonal crosswinds** and watch for cars suddenly cutting into your lane.
+- Collect the clock tower ticket at **Hsinchu Station** for 3 seconds of invincible boost.
+- Drive through **Yingxi Gate**, then keep left for supplies on Zhongzheng Road or take the shortcut to the right on Minzu Road.
 
 ![Route map with 10 stops from Beipu Old Street to Nanliao Harbor](../../assets/portfolio/hsinchu-rally-map.jpg)
 
@@ -34,7 +38,7 @@ The route follows real roads from OpenStreetMap, with about 47.7 km compressed i
 
 The 3D tour lets you step through each landmark model, with its street and the details to look for.
 
-![Yingxi Gate in the 3D tour, with a caption noting that it stands in the middle of the East Gate roundabout](../../assets/portfolio/hsinchu-rally-gate.jpg)
+![The 3D tour shows the track passing through the arch beneath the red tower of Yingxi Gate](../../assets/portfolio/hsinchu-rally-gate.jpg)
 
 Positions, scale and buildings are adapted for gameplay, so use it to get to know the area, not to navigate.
 
